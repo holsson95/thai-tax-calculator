@@ -614,7 +614,7 @@ For what actually counts as a "remittance," how capital is distinguished from in
 A blanket "some exemptions apply" isn't useful on its own, so here are the specific ones this project has verified:
 
 - **Qualifying LTR visa holders.** The Wealthy Global Citizen, Wealthy Pensioner, and Work-from-Thailand Professional LTR visa categories are exempt from Thai tax on foreign-sourced income that is remitted to Thailand, subject to maintaining the visa's BOI-prescribed qualifications. This is specific to these three LTR categories — it does not extend to other visa types, and it applies to remitted income, not to foreign income regardless of remittance.
-- **Certain treaty pension provisions.** Some pensions are taxable only in the country paying them, under the pension article of the relevant Double Tax Agreement — but this is not uniform. Under the US-Thailand treaty, for example, government and social-security pensions are taxable only in the source country, while ordinary private pensions are taxable only in the country of residence (Thailand, for a Thai resident) — the opposite treatment. Whether a given pension is exempt depends on the pension type and the specific treaty. See [How Foreign Pensions Are Taxed in Thailand](/articles/foreign-pension-income-thailand-tax) for country- and pension-type-specific detail.
+- **Certain treaty pension provisions.** Some pensions are taxable only in the country paying them, under the pension article of the relevant Double Tax Agreement — but this is not uniform. Under the US-Thailand treaty, for example, government and social-security pensions are taxable only in the source country, while ordinary private pensions are taxable only in the country of residence (Thailand, for a Thai resident) — the opposite treatment. Canada's treaty makes even private employment pensions taxable only in Canada, while Norway's makes every pension, government ones included, taxable only in Thailand. Several treaties also drop the government-pension exemption for Thai nationals. Whether a given pension is exempt depends on the pension type, the specific treaty and sometimes your nationality. See [How Foreign Pensions Are Taxed in Thailand](/articles/foreign-pension-income-thailand-tax) for country- and pension-type-specific detail.
 - **Capital, as distinct from income.** Money that is capital rather than income was never subject to income tax in the first place — this isn't an exemption, it's a different concept. Savings accumulated before you became a Thai tax resident, for instance, are capital. Whether a specific amount is capital or income can require factual analysis and documentation; the [remittance rules article](/articles/transferring-money-to-thailand-tax-rules) covers this distinction in more depth.
 
 ## Foreign Tax Credits
@@ -637,10 +637,10 @@ Two Thai tax residents each remit foreign pension income. One holds a qualifying
 
 For money you bring into Thailand, start with the [foreign income calculator](/foreign-income-tax-calculator/). You list each transfer and it asks the questions this page describes (when the money was earned, whether you were resident that year, and whether it is savings or income), then estimates the Thai tax with a bracket breakdown.
 
-Once you know which of your income is foreign-sourced and have a sense of whether the rules above apply to it, the [Annual Tax Calculator](/annual-tax/) can estimate your Thai tax position. It accepts foreign-income entries with the country, date earned, date remitted, and foreign tax paid, and applies the 2024+ earned-date rule, DTA foreign tax credit logic, and the LTR exemption where applicable, automatically. The calculator computes tax on what you tell it is income — it doesn't determine for you whether a particular transfer is capital or income, and it doesn't resolve treaty pension classification beyond the country/pension-type combinations it already recognizes. Those judgment calls are yours to make first.
+Once you know which of your income is foreign-sourced and have a sense of whether the rules above apply to it, the [Annual Tax Calculator](/annual-tax/) can estimate your Thai tax position. It accepts foreign-income entries with the country, date earned, date remitted, and foreign tax paid, and applies the 2024+ earned-date rule, DTA foreign tax credit logic, and the LTR exemption where applicable, automatically. Both calculators ask for the paying country and pension type of a pension and apply the treaty rules for the nine treaties covered in [How Foreign Pensions Are Taxed in Thailand](/articles/foreign-pension-income-thailand-tax) (UK, US, Australia, Canada, Germany, Norway, Poland, Sweden, Austria). For other countries, and for the few cases those treaties leave unsettled, they count the pension as taxable and say so. The calculators compute tax on what you tell them is income — they don't determine for you whether a particular transfer is capital or income. That judgment call is yours to make first.
     `,
     publishedAt: '2024-03-15',
-    updatedAt: '2026-11-24',
+    updatedAt: '2026-11-28',
     readTime: 7,
     calculatorCta: REMITTANCE_CALCULATOR_CTA,
     category: 'International',
@@ -1635,7 +1635,7 @@ For context, 400,000 THB is approximately £9,000, $11,000 USD, or AUD 17,000 at
 Since **1 January 2024** (Order Por. 161/2566), foreign income, including pension income, is taxable when you bring it into Thailand if it was paid on or after that date in a year you were a Thai tax resident. Income from before 2024 keeps the old rule (Por. 162/2566). Whether a particular pension is actually taxed in Thailand also depends on the tax treaty with the paying country and the type of pension.
 
 This can apply to:
-- **UK State Pension**: if you transfer it to Thailand, subject to the UK-Thailand treaty
+- **UK State Pension**: taxable in Thailand if you transfer it here (the UK-Thailand treaty has no article that covers it); UK government service pensions are taxable only in the UK unless you are a Thai national
 - **US Social Security**: under the US-Thailand treaty (Article 20(2)), social security benefits are taxable only in the US, so not in Thailand
 - **Australian Superannuation payments** — if remitted to Thailand
 - **Private or occupational pensions** — same rules apply
@@ -1765,7 +1765,7 @@ If you have substantial overseas income and qualify, the LTR Wealthy Pensioner v
 For complex situations — particularly those involving multiple countries, government pensions, or large investment portfolios — consider consulting a Thai tax advisor with experience in expat and retirement matters.
     `,
     publishedAt: '2026-03-03',
-    updatedAt: '2026-11-24',
+    updatedAt: '2026-11-28',
     readTime: 10,
     category: 'Retirement',
     sources: [
@@ -1779,7 +1779,7 @@ For complex situations — particularly those involving multiple countries, gove
   {
     slug: 'foreign-pension-income-thailand-tax',
     title: 'How Foreign Pensions Are Taxed in Thailand',
-    excerpt: 'How UK State Pension, US Social Security, Australian superannuation, and other foreign pensions are taxed when you retire in Thailand.',
+    excerpt: 'How UK, US, Australian, Canadian, German and other foreign pensions are taxed when you retire in Thailand, treaty article by treaty article.',
     content: `
 ## The Core Question for Expat Retirees
 
@@ -1800,111 +1800,113 @@ Before 2024, Thailand had a useful planning tool: foreign income was only taxabl
 
 ---
 
-## UK State Pension and Occupational Pensions
+## How to Read Your Treaty: Four Possible Answers
 
-### The UK-Thailand Double Tax Agreement
+Each of Thailand's tax treaties decides pensions its own way, and the answer often differs by pension type within the same treaty. For a Thai tax resident, a treaty can say one of four things about a pension:
 
-The UK and Thailand have a comprehensive Double Tax Agreement (DTA) that specifically addresses pension taxation.
+1. **Taxable only in the paying country.** Thailand does not tax it, even if you bring it in. This is the only answer that removes Thai tax.
+2. **Taxable only in your country of residence.** Thailand taxes it when you bring it in; the paying country should not tax it.
+3. **Both countries may tax it.** Thailand taxes it when you bring it in and gives a credit for the other country's tax, capped at the Thai tax on that income.
+4. **Nothing in the treaty covers it.** Each country applies its own law. Thailand taxes it when you bring it in and credits tax paid in the other country.
 
-### UK State Pension
-The UK State Pension is a social security benefit. Under the UK-Thailand DTA:
-- It is generally **taxable in the country where you are resident** — meaning Thailand if you live there 180+ days a year
-- HMRC typically does not withhold tax on State Pension paid to Thai residents (you should apply to receive it gross)
-- The income must be declared on your Thai PND.90 and is subject to Thai personal income tax rates
+The sections below give the answer for nine treaties we have read article by article, from the English texts on the Revenue Department's [Double Tax Agreements page](https://www.rd.go.th/english/766.html). **Watch for the nationality condition:** several treaties exempt a government pension only if you are *not* a Thai national.
+
+---
+
+## UK Pensions
+
+The UK-Thailand treaty (1981) has **no general pensions article**. It deals with government pensions and nothing else.
+
+### UK Government Service Pensions
+Under **Article 19(2)**, a pension paid by the UK government, or a UK political subdivision or local authority, for services *of a governmental nature* is taxable **only in the UK**. Thailand does not tax it, **unless you are both a Thai national and a Thai resident**, in which case it is taxable only in Thailand.
+
+Which UK pensions count as "services of a governmental nature" (civil service and armed forces are the clear cases; NHS or teachers' schemes are less clear-cut) is a question about your scheme, not something the treaty lists. Check with the scheme or HMRC.
+
+### UK State Pension, Private and Workplace Pensions, SIPPs and Annuities
+Because no article of the treaty covers them, they are **taxable in Thailand** when you bring them in, under Thai law. The UK may also tax them under UK law. Any UK tax actually paid can be credited against the Thai tax on the same income (**Article 23(3)**).
 
 **Practical note:** For many UK pensioners, the combination of the 65+ exemption (190,000 THB) and personal allowance (60,000 THB) means little or no Thai tax is due on a standard State Pension, which is approximately £11,500 per year (roughly 500,000 THB at current rates) — though you would owe some Thai tax at low rates once allowances are exhausted.
-
-### UK Government Pensions (Civil Service, Teachers, NHS, Military)
-**Key exception:** Pensions paid by the UK government for government service (civil servants, teachers employed by local authorities, NHS employees in certain cases, military) are taxable **only in the UK**, not in Thailand.
-
-If your pension falls into this category:
-- It remains taxable in the UK at UK rates
-- You **do not** pay Thai tax on it
-- You do not need to include it in your Thai return (or include it and claim DTA exemption)
-- Contact HMRC about your non-resident status to potentially reduce UK withholding
-
-### UK Private/Occupational Pensions
-Employer pension schemes (final salary, LGPS, NHS Pension where it's treated as a private scheme, SIPPs, etc.) are generally:
-- **Taxable in Thailand** as your country of residence
-- Any UK tax withheld can be claimed as a foreign tax credit on your Thai return
-- Consider applying to HMRC for a PAYE code NT (no tax) if you can establish Thai tax residence — this prevents double withholding
 
 ---
 
 ## US Social Security and American Pensions
 
 ### The Complexity of US Citizenship
-US citizens face a unique challenge: the United States taxes its citizens on worldwide income **regardless of where they live**. This creates a risk of genuine double taxation that requires careful management.
+US citizens face a unique challenge: the United States taxes its citizens on worldwide income **regardless of where they live**. That is a US-side rule and does not change what Thailand may tax.
 
 ### US Social Security Benefits
-Under the US-Thailand DTA (Article 20), Social Security benefits:
-- May be taxable in Thailand as the country of residence
-- **The US also taxes its own citizens on Social Security**, creating potential double taxation
-- US citizens can use the **Foreign Tax Credit** on their US return to offset US tax by Thai tax paid, but the interaction is complex
+Under **Article 20(2)** of the US-Thailand treaty, Social Security benefits and other similar public pensions paid by the US are taxable **only in the US**. Thailand does not tax them, even when you bring them into Thailand. This applies whatever your nationality.
 
-### US 401(k), IRA, and Pension Distributions
-Distributions from US retirement accounts:
-- Are taxable in the US (as ordinary income for traditional accounts)
-- When remitted to Thailand, are potentially also taxable in Thailand as a Thai tax resident
-- The US-Thailand DTA's foreign tax credit provisions help mitigate — but not eliminate — double taxation
-- **US citizens should work with a specialist** in both US expat tax and Thai tax
+### US Government Service Pensions
+Under **Article 21(2)**, a pension paid by the US federal government, a state or a local authority for services to it is taxable **only in the US**, unless you are both a Thai national and a Thai resident.
 
-### Key Warning for US Citizens
-US citizens in Thailand face the most complex pension tax situation of any nationality. The combination of US citizenship-based taxation and Thai residency-based taxation can result in genuine double taxation despite the treaty. Consult a specialist — this is not a DIY situation.
+### US Private Pensions, 401(k)s, IRAs and Annuities
+Under **Article 20(1)**, pensions "in consideration of past employment" are taxable only in the country of residence, which is Thailand for a Thai tax resident; annuities are treated the same way (**Article 20(3)**). The treaty text does not say whether IRA or 401(k) withdrawals count as such pensions, so treat them as taxable in Thailand. US citizens may still owe US tax on the same money; **US citizens should work with a specialist** in both US expat tax and Thai tax.
 
 ---
 
 ## Australian Superannuation and Pensions
 
-### Australian Superannuation
-Superannuation (super) is Australia's compulsory retirement savings system. When you access super as a retiree:
+The Australia-Thailand treaty (1989) has a broad residence rule. Under **Article 18**, pensions and annuities paid to a Thai resident are taxable **only in Thailand**. That covers superannuation pensions and the Age Pension (which is not paid for government service, so the government-pension article does not apply to it).
 
+### Australian Government Service Pensions
+Under **Article 19(2)**, a pension paid for services in the discharge of governmental functions (for example Commonwealth public service or the defence forces) is taxable **only in Australia**, unless you are both a Thai resident and a Thai citizen or national.
+
+### Superannuation Lump Sums
 **If you are aged 60 or over:**
 - Lump sum withdrawals from a taxed super fund are **tax-free in Australia**
 - When remitted to Thailand, they may be **taxable in Thailand** as a Thai tax resident
-- The ATO may not withhold tax, but Thailand may still assess it as income
 
-**The Australia-Thailand DTA** — Australia and Thailand have a DTA that covers pensions. Private pensions (including super) are generally taxable in the country of residence (Thailand).
-
-### Australian Age Pension
-The Australian government Age Pension:
-- Paid by the Australian Government's Department of Social Services
-- Treated similarly to a social security payment
-- Generally taxable in the country of residence (Thailand) under the DTA
-- Australia may withhold some tax — this can be claimed as a credit in Thailand
+Article 18 covers "pensions and annuities". Whether a one-off lump sum falls under it is not settled by the treaty text, so get advice before remitting a large lump sum.
 
 ### Practical Approach for Australian Retirees
 Many Australian retirees in Thailand:
 1. Withdraw super as tax-free lump sums in Australia before remitting
 2. Structure ongoing remittances to stay within Thai tax-free thresholds (especially with the 65+ exemption)
-3. Apply for a reduction in Australian withholding using the DTA
 
 ---
 
-## European Pensions (Germany, France, Netherlands, Nordic Countries)
+## Canadian Pensions
 
-Thailand has DTAs with all major European nations. The pension taxation rules follow a general pattern:
+The Canada-Thailand treaty (1984) works the opposite way to most. Under **Article XVIII**, pensions "for past employment" paid by a Canadian payer, whether a government or a private employer plan and whether periodic or lump sum, are taxable **only in Canada**. Thailand does not tax them. There is no nationality condition.
 
-### Private/Occupational Pensions from EU Countries
-- Generally **taxable in Thailand** as country of residence
-- Foreign tax credit available for any tax withheld in the source country
+**Not settled by the treaty:** whether the Canada Pension Plan (CPP) and Old Age Security (OAS) are pensions "for past employment". If they are not, they fall under the "other income" article (Article XXI), where both countries may tax. RRSP and RRIF withdrawals are not clearly pensions for past employment either. Until there is official guidance, treat these as taxable in Thailand.
 
-### Government Pensions from EU Countries
-- Often taxable only in the **source country** (Germany, France, etc.)
-- The specific treaty article varies — check your country's DTA with Thailand
+---
 
-### State Pensions (Old Age Pensions)
-- The treatment varies by country and treaty
-- Most are treated as taxable in the country of residence (Thailand)
+## German Pensions
+
+The Germany-Thailand treaty (1967) exempts in Thailand any pension paid by, or out of funds created by, the German federal state, a Land or a local authority (**Article 18(2)**). It has **no nationality condition**.
+
+Other pensions are taxable in Thailand. Germany may also tax them only when a German enterprise deducted the payments as a business expense, which is typical of employer-paid company pensions (**Article 18(1)**). Thailand then credits the German tax (**Article 22(3)**).
+
+**Not settled by the treaty:** whether the statutory pension paid by the Deutsche Rentenversicherung counts as paid "out of funds created by" the state. Until there is official guidance, treat it as taxable in Thailand.
+
+---
+
+## Other European Pensions
+
+| Country | Government service pension | State / social security pension | Private / employer pension |
+|---------|---------------------------|--------------------------------|---------------------------|
+| **Norway** (Art. 18(1)) | Taxable only in Thailand | Taxable only in Thailand | Taxable only in Thailand |
+| **Sweden** (Arts. 18(2), 21) | Taxable only in Sweden, unless you are a Thai national | Both may tax; Thai credit | Both may tax; Thai credit |
+| **Austria** (Arts. 18, 19(3)) | Taxable only in Austria, unless you are a Thai national | Not settled by the treaty | Taxable in Thailand; Austria may also tax if an Austrian employer bears it |
+| **Poland** (Art. 18, MLI) | Both may tax; Thai credit | No article: taxable in Thailand, credit | No article: taxable in Thailand, credit |
+
+**Norway** is the clearest example of why "government pensions are exempt" is not a safe rule: its treaty makes every pension, including government pensions and social security, taxable only in the country of residence. A new Norway-Thailand treaty was signed in October 2026 but is not in force for 2026.
+
+**Poland's** treaty originally made Thailand exempt such income, but from the 2023 tax year the Multilateral Instrument (MLI) replaced that with a credit. A Polish government pension is therefore taxable in Thailand for 2023 onward, with a credit for Polish tax; returns for 2022 and earlier followed the old exemption.
+
+For any other country, read the pension and government service articles of your treaty on the Revenue Department's page. We have not yet reviewed them, so the calculators count those pensions as taxable.
 
 ---
 
 ## How to Claim Foreign Tax Credits
 
-If your home country withholds tax on your pension, you can claim a credit in Thailand to avoid double taxation.
+If your home country taxes a pension that Thailand also taxes, you can claim a credit in Thailand to avoid double taxation.
 
 ### Steps:
-1. Obtain a **certificate or statement** showing tax withheld from your pension (e.g., a P60 from HMRC, Social Security tax statement from the SSA, etc.)
+1. Obtain a **certificate or statement** showing tax withheld from your pension (e.g., a P60 from HMRC)
 2. Include the gross pension amount in your Thai return
 3. Claim the foreign tax credit in the "Tax Already Paid" section
 4. Attach copies of foreign tax documentation to your return
@@ -1914,20 +1916,25 @@ If your home country withholds tax on your pension, you can claim a credit in Th
 - If foreign tax paid exceeds Thai tax, you cannot get a refund of the excess
 - Credits apply only to income taxes (not national insurance, Medicare levies, etc.)
 
+A pension that is taxable *only* in the paying country is not on your Thai return as taxable income at all, so there is no credit to claim for it.
+
 ---
 
-## Government Pension Checklist by Country
+## Pension Checklist by Country
 
-| Country | State/Social Pension | Government Service Pension | Private/Occupational |
-|---------|---------------------|--------------------------|---------------------|
-| UK | Taxable in Thailand | Taxable in UK only | Taxable in Thailand |
-| US | Potentially both (complex) | Taxable in US only | Potentially both |
-| Australia | Taxable in Thailand | Taxable in Australia | Taxable in Thailand |
-| Germany | Taxable in Thailand | Taxable in Germany | Taxable in Thailand |
-| France | Taxable in Thailand | Taxable in France | Taxable in Thailand |
-| Netherlands | Taxable in Thailand | Taxable in Netherlands | Taxable in Thailand |
+| Country | State / social security pension | Government service pension | Private / employer pension |
+|---------|--------------------------------|---------------------------|---------------------------|
+| UK | Taxable in Thailand (no treaty article), UK tax credited | Taxable only in UK, unless Thai national | Taxable in Thailand (no treaty article), UK tax credited |
+| US | Taxable only in US | Taxable only in US, unless Thai national | Taxable only in Thailand (US citizens: US tax too) |
+| Australia | Taxable only in Thailand | Taxable only in Australia, unless Thai national | Taxable only in Thailand |
+| Canada | Not settled (CPP/OAS) | Taxable only in Canada | Taxable only in Canada |
+| Germany | Not settled (statutory pension) | Taxable only in Germany | Taxable in Thailand; Germany may also tax company pensions |
+| Norway | Taxable only in Thailand | Taxable only in Thailand | Taxable only in Thailand |
+| Sweden | Both may tax; Thai credit | Taxable only in Sweden, unless Thai national | Both may tax; Thai credit |
+| Austria | Not settled | Taxable only in Austria, unless Thai national | Taxable in Thailand; Austria may also tax |
+| Poland | No article: taxable in Thailand, credit | Both may tax; Thai credit (from 2023) | No article: taxable in Thailand, credit |
 
-*This is a general guide. Treaty provisions vary. Always verify the specific article in your country's DTA with Thailand.*
+*All rows assume you are a Thai tax resident. "Not settled" means the treaty text does not decide it; the calculators count those as taxable to be cautious. Both the [Annual Tax Calculator](/annual-tax/) and the [foreign income calculator](/foreign-income-tax-calculator/) apply this table when you pick the paying country and pension type.*
 
 ---
 
@@ -1956,12 +1963,22 @@ Pension taxation across borders is genuinely complex. For most nationalities, yo
 The cost of advice is typically far less than the cost of errors or missed credits.
     `,
     publishedAt: '2026-03-03',
-    updatedAt: '2026-11-24',
-    readTime: 11,
+    updatedAt: '2026-11-28',
+    readTime: 14,
     category: 'Retirement',
     sources: [
       { label: 'Thai Revenue Department — Order Por. 161/2566, incl. Por. 162/2566 amendment (Thai)', url: 'https://www.rd.go.th/fileadmin/user%5Fupload/kormor/newlaw/dn161A.pdf' },
       { label: 'Thai Revenue Department — Double Tax Agreements (full list)', url: 'https://www.rd.go.th/english/766.html' },
+      { label: 'Thai Revenue Department — UK-Thailand tax treaty (English text)', url: 'https://www.rd.go.th/fileadmin/user_upload/porpor/double-tax-agreements/greatbritain_en_dta.pdf' },
+      { label: 'Thai Revenue Department — US-Thailand tax treaty (English text)', url: 'https://www.rd.go.th/fileadmin/user_upload/porpor/double-tax-agreements/usa_en_dta.pdf' },
+      { label: 'Thai Revenue Department — Australia-Thailand tax treaty (English text)', url: 'https://www.rd.go.th/fileadmin/user_upload/porpor/double-tax-agreements/australia_en_dta.pdf' },
+      { label: 'Thai Revenue Department — Canada-Thailand tax treaty (English text)', url: 'https://www.rd.go.th/fileadmin/user_upload/porpor/double-tax-agreements/canada_en_dta.pdf' },
+      { label: 'Thai Revenue Department — Germany-Thailand tax treaty (English text)', url: 'https://www.rd.go.th/fileadmin/user_upload/porpor/double-tax-agreements/germany_en_dta.pdf' },
+      { label: 'Thai Revenue Department — Norway-Thailand tax treaty (English text)', url: 'https://www.rd.go.th/fileadmin/user_upload/porpor/double-tax-agreements/norway_en_dta.pdf' },
+      { label: 'Thai Revenue Department — Poland-Thailand tax treaty (English text)', url: 'https://www.rd.go.th/fileadmin/user_upload/porpor/double-tax-agreements/poland_en_dta.pdf' },
+      { label: 'Thai Revenue Department — Sweden-Thailand tax treaty (English text)', url: 'https://www.rd.go.th/fileadmin/user_upload/porpor/double-tax-agreements/sweden_en_dta_2.pdf' },
+      { label: 'Thai Revenue Department — Austria-Thailand tax treaty (English text)', url: 'https://www.rd.go.th/fileadmin/user_upload/porpor/double-tax-agreements/austria_en_dta.pdf' },
+      { label: 'Polish Ministry of Finance — Poland-Thailand treaty as modified by the MLI (synthesised text)', url: 'https://podatki-arch.mf.gov.pl/media/8932/dta-poland-thailand_tekst-syntetyczny_en_do-publikacji_bez-jointly-kopia.pdf' },
       { label: 'Thai Revenue Department — Foreign Income & Tax Treaty Relief', url: 'https://www.rd.go.th/english/index-eng.html' },
       { label: 'BOI — LTR Wealthy Pensioner Visa', url: 'https://ltr.boi.go.th/' },
     ],
@@ -2909,15 +2926,15 @@ The UK and Thailand have a DTA that covers most income types. The key provisions
 - **Interest:** taxable in both countries; withholding capped at 25% in source country
 - **Pensions:** see below — the treatment depends heavily on the type of pension
 
-**Government service pensions** — pensions paid by the UK government for service in a civil, military, or public capacity (NHS, military, teachers, local council) — are taxable **only in the UK**, not in Thailand. This is a significant exception for many UK expats.
+**Government service pensions** — under Article 19(2), a pension paid by the UK government, or a UK local authority, for services of a governmental nature is taxable **only in the UK**, not in Thailand, **unless you are both a Thai national and a Thai resident**. Civil service and armed forces pensions are the clear cases; whether an NHS, teachers' or local government scheme counts depends on the scheme, so check with it or with HMRC. This is a significant exception for many UK expats.
 
-**Private pensions, workplace pensions, and SIPPs** — taxable in Thailand as the country of residence. Claim a credit for any UK withholding tax that has been deducted.
+**Private pensions, workplace pensions, and SIPPs** — the treaty has no general pensions article, so they are taxable in Thailand under Thai law when brought in. The UK may also tax them; any UK tax actually paid can be credited against the Thai tax on them (Article 23(3)).
 
 ---
 
 ## UK State Pension in Thailand
 
-The UK State Pension is taxable in Thailand for Thai tax residents. It is treated as foreign pension income remitted to Thailand.
+The UK State Pension is taxable in Thailand for Thai tax residents. No article of the UK-Thailand treaty covers it, so it is treated as ordinary foreign pension income remitted to Thailand.
 
 **Practical steps:**
 1. Apply to HMRC for a **gross payment arrangement** (NT code) so the UK pays the State Pension without deducting UK income tax
@@ -2979,6 +2996,7 @@ A practical strategy: hold ISA income offshore and transfer capital (original in
 | HMRC departure notification | UK | When leaving | P85 |
     `,
     publishedAt: '2026-03-05',
+    updatedAt: '2026-11-28',
     readTime: 9,
     category: 'International',
     sources: [
@@ -3403,7 +3421,9 @@ The DTA between the US and Thailand covers the main income categories and uses a
 - **Employment income:** taxable where the work is performed
 - **Dividends:** taxable in both countries with withholding limits
 - **Interest:** taxable in both countries
-- **US government service pensions:** taxable only in the US
+- **US Social Security:** taxable only in the US (Article 20(2))
+- **US government service pensions:** taxable only in the US, unless you are a Thai national (Article 21(2))
+- **Private pensions and annuities:** taxable only in the country of residence (Article 20(1) and (3)) — Thailand for a Thai resident, though the US still taxes its own citizens
 - **Business profits:** generally taxable only in the country of the permanent establishment
 
 The DTA does not eliminate all double taxation, but it provides the framework for claiming credits that reduce overlapping tax.
@@ -3438,10 +3458,10 @@ Instead of (or in addition to) the FEIE, you can claim a Foreign Tax Credit for 
 US Social Security benefits can be complex for Americans living in Thailand:
 
 - The US taxes up to **85% of Social Security** for higher-income recipients (regardless of where they live)
-- Thailand may also tax Social Security remitted to Thailand under the DTA — the DTA provisions on Social Security are ambiguous
-- The Foreign Tax Credit can generally offset US tax with Thai tax paid on the same benefits
+- **Thailand does not tax it.** Article 20(2) of the US-Thailand treaty makes Social Security benefits paid by the US taxable only in the US, even when you bring them into Thailand, whatever your nationality
+- Because only the US taxes it, there is no Thai tax on it to credit on your US return
 
-Given the complexity, US retirees receiving Social Security in Thailand should consult a US expat tax specialist.
+US retirees with other income as well as Social Security should still consult a US expat tax specialist.
 
 ---
 
@@ -3476,6 +3496,7 @@ Keep a note of the peak balance across all your foreign accounts during the year
 | FATCA financial asset reporting | IRS (attached to 1040) | Same as 1040 | Form 8938 |
     `,
     publishedAt: '2026-03-05',
+    updatedAt: '2026-11-28',
     readTime: 10,
     category: 'International',
     sources: [

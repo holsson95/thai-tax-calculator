@@ -265,6 +265,16 @@ const MethodologyPage: React.FC = () => {
             exceed the Thai tax on that income. This flow is handled by the freelancer calculator, not the
             salaried one documented here.
           </p>
+          <p>
+            Foreign pensions follow the tax treaty with the paying country. For nine treaties (UK, US,
+            Australia, Canada, Germany, Norway, Poland, Sweden, Austria) the pension and government service
+            articles were read from the Revenue Department's English treaty texts and recorded per pension
+            type. A pension the treaty makes taxable only in the paying country is left out of Thai income;
+            where a treaty withholds that exemption from Thai nationals, the calculators ask. Every other
+            pension, including countries not yet reviewed and the cases the treaty text does not settle
+            (such as Canada's CPP and OAS or the German statutory pension), is counted as taxable, and the
+            result says so.
+          </p>
         </section>
 
         <section>

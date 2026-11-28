@@ -84,14 +84,14 @@ const REMITTANCE_RULE_SOURCE: TaxExampleSource = {
   verified: false,
 };
 
-// The specific pension-exemption rules (which country/pension-type
-// combinations are exempt) live in src/data/dtaCountries.ts
-// (PENSION_DTA_EXEMPTIONS), already sourced to the US-Thailand treaty text
-// for the Article 20(2) Social Security exemption used below.
+// The specific pension rules (how each country/pension-type combination is
+// treated) live in src/data/dtaCountries.ts (PENSION_TREATIES), sourced to
+// tax-data/2026/dta-pensions.json; the US Article 20(2) Social Security
+// exemption used below was read from the treaty text on 2026-11-28.
 const DTA_PENSION_SOURCE: TaxExampleSource = {
-  label: 'IRS — US–Thailand Double Taxation Convention (treaty text, Article 20(2))',
-  url: 'https://www.irs.gov/pub/irs-trty/thailand.pdf',
-  verified: false,
+  label: 'Thai Revenue Department — US-Thailand (Art. 20(2)) and UK-Thailand (Arts. 19(2), 23(3)) tax treaties, English texts',
+  url: 'https://www.rd.go.th/english/766.html',
+  verified: true,
 };
 
 function bracketFlowStep(taxableIncome: number, label = 'Tax by bracket'): TaxFlowStep {
@@ -570,7 +570,7 @@ export const taxExamples: TaxExample[] = [
       assumptions: [
         'Thai tax resident, age 65+ (qualifies for the senior exemption in addition to the personal allowance)',
         'US Social Security (฿500,000): exempt under Article 20(2) of the US-Thailand DTA — taxable only in the US',
-        'UK private occupational pension (฿900,000): not a government/military pension, so the UK DTA\'s pension-exemption article does not apply — taxable in Thailand, with ฿30,000 of UK tax already paid claimed as a foreign tax credit',
+        'UK private occupational pension (฿900,000): the UK-Thailand DTA has no general pensions article, and its government-pension article (19(2)) does not cover a private pension — taxable in Thailand, with ฿30,000 of UK tax already paid claimed as a foreign tax credit (Article 23(3))',
         'No Thai-sourced income in this scenario',
       ],
       grossIncome: result.grossIncome,
@@ -592,7 +592,7 @@ export const taxExamples: TaxExample[] = [
         { kind: 'subtract', label: 'Foreign tax credit (UK tax already paid)', amount: result.foreignTaxCredits, sublabel: 'Capped at the Thai tax attributable to that income' },
         { kind: 'result', label: 'Net tax still owed to Thailand', amount: result.netTaxPayable },
       ],
-      explanation: `Same pension concept, two different outcomes: the US Social Security payment is fully exempt because the US-Thailand treaty puts it outside Thai tax entirely (not a credit — it is simply not taxable here), while the UK private pension does not qualify for that DTA's narrower government-pension exemption, so it is taxed normally. The Thai tax bill before any credit is ${thb(result.grossTaxBeforeCredits)}; the ${thb(result.foreignTaxCredits)} of UK tax already paid reduces that to a final ${thb(result.netTaxPayable)} still owed to Thailand. The credit cannot exceed the Thai tax on that same income — see Thai Double Tax Treaties for how the cap works in general.`,
+      explanation: `Same pension concept, two different outcomes: the US Social Security payment is fully exempt because the US-Thailand treaty puts it outside Thai tax entirely (not a credit — it is simply not taxable here), while the UK private pension is not covered by the UK treaty's government-pension exemption (and that treaty has no other pension article), so it is taxed normally. The Thai tax bill before any credit is ${thb(result.grossTaxBeforeCredits)}; the ${thb(result.foreignTaxCredits)} of UK tax already paid reduces that to a final ${thb(result.netTaxPayable)} still owed to Thailand. The credit cannot exceed the Thai tax on that same income — see Thai Double Tax Treaties for how the cap works in general.`,
       source: DTA_PENSION_SOURCE,
     };
   })(),

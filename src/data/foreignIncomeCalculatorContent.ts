@@ -61,6 +61,13 @@ export const FOREIGN_INCOME_CALC_FAQS: CalcFaq[] = [
     sourceId: 'rd-section-41-qna',
   },
   {
+    question: 'Is my foreign pension taxed when I bring it into Thailand?',
+    answer:
+      'It depends on the tax treaty with the country paying it and the type of pension. Some treaties make a pension taxable only in the paying country, so Thailand does not tax it even when you bring it in: for example US Social Security, Canadian employment pensions, and UK, US, Australian, German, Swedish and Austrian government service pensions (for most of these, not if you are a Thai national). Others leave it taxable in Thailand, such as every Norwegian pension. Choose Pension as the income type and the calculator asks for the paying country and pension type and applies the treaty for the nine countries we have reviewed. Other countries, and the few unsettled cases, are counted as taxable.',
+    sourceId: 'rd-dta-list',
+    relatedArticleSlug: 'foreign-pension-income-thailand-tax',
+  },
+  {
     question: 'Are LTR visa holders exempt from tax on foreign income?',
     answer:
       'Royal Decree No. 743 exempts foreign income brought into Thailand for some Long-Term Resident visa categories (Wealthy Global Citizen, Wealthy Pensioner and Work-from-Thailand Professional), subject to its conditions. Highly-Skilled Professionals do not get this exemption. The calculator flags LTR status and shows the figure if the exemption applies, but does not decide whether it does.',

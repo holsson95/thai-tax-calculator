@@ -8,9 +8,9 @@
 export const PAGE_LAST_UPDATED = {
   // Calculators: date the tax rules they use were last reviewed (see TAX_RULES.md)
   home: '2026-11-19',
-  annualTax: '2026-11-19',
+  annualTax: '2026-11-28',
   monthlyWithholding: '2026-11-19',
-  foreignIncomeCalculator: '2026-11-19',
+  foreignIncomeCalculator: '2026-11-28',
   funding: '2026-11-19',
   // Guide pages: date of the last content change
   thailandTax2026: '2026-09-10',
