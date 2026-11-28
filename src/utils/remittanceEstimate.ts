@@ -16,6 +16,8 @@ import { TAX_RULES, RULES_TAX_YEAR } from '../config/taxRules';
 import { REMITTANCE_CALCULATOR_CONFIG } from '../config/remittanceCalculator';
 import { calculateThaiTax, getTaxByBracket, TaxByBracketLine } from './tax';
 import { calculateStandardDeduction } from './taxCalculations';
+import { getDTAStatusByCode, getPensionTreatyResult, PensionTreatyResult } from '../data/dtaCountries';
+import type { PensionType } from '../types/freelancerForm';
 
 export type RemittanceKind = 'income' | 'capital' | 'mixed';
 export type ForeignIncomeType =
@@ -50,6 +52,10 @@ export interface RemittanceInput {
   incomePortionThb?: number;
   /** Ignored when yearEarned is the current tax year (days entered decide it). */
   residentInYearEarned: YesNoUnsure;
+  /** Only for incomeType 'pension': ISO 3166-1 alpha-2 code of the country paying it. */
+  pensionCountry?: string;
+  /** Only for incomeType 'pension': decides the treaty article (tax-data/2026/dta-pensions.json). */
+  pensionType?: PensionType;
 }
 
 export interface ThaiIncomeInput {
@@ -93,7 +99,8 @@ export type ComplexityFlagId =
   | 'large_remittance'
   | 'multiple_income_types'
   | 'residency_uncertain'
-  | 'foreign_tax_paid';
+  | 'foreign_tax_paid'
+  | 'pension_treaty';
 
 export interface ComplexityFlag {
   id: ComplexityFlagId;
@@ -143,13 +150,25 @@ function isLtrForeignIncomeExemptVisa(visa: RemittanceVisaType): boolean {
   return (TAX_RULES.ltrForeignIncomeExemptVisas.value as readonly string[]).includes(visa);
 }
 
+/** Treaty result for a pension transfer, or null when it is not a pension or lacks country/type. */
+export function pensionTreatyFor(r: RemittanceInput, isThaiNational: boolean): PensionTreatyResult | null {
+  if (r.incomeType !== 'pension' || !r.pensionCountry || !r.pensionType) return null;
+  const country = getDTAStatusByCode(r.pensionCountry);
+  if (!country) return null;
+  return getPensionTreatyResult(country.name, r.pensionType, { isThaiNational });
+}
+
 /**
  * Decide how much of one transfer is assessable foreign income.
  * Order of checks follows the RD Q&A: earned before 2024 → not assessable;
  * not resident in the year earned → not assessable; capital → not assessable;
  * then income / mixed.
  */
-export function assessRemittance(r: RemittanceInput, daysInThailandThisYear: number): RemittanceAssessment {
+export function assessRemittance(
+  r: RemittanceInput,
+  daysInThailandThisYear: number,
+  options: { isThaiNational?: boolean } = {}
+): RemittanceAssessment {
   const amountThb = money(r.amountThb);
   const out = (status: RemittanceStatus, assessableThb: number, reason: string, ruleId: string): RemittanceAssessment => ({
     id: r.id,
@@ -194,6 +213,13 @@ export function assessRemittance(r: RemittanceInput, daysInThailandThisYear: num
     );
   }
 
+  // Pension the treaty makes taxable only in the paying country (added 2026-11-28).
+  // For a 'mixed' transfer the income part is that exempt pension, so none of it is assessable.
+  const pension = pensionTreatyFor(r, options.isThaiNational ?? false);
+  if (pension?.status === 'exempt' && pension.registryId) {
+    return out('not_assessable', 0, pension.note, pension.registryId);
+  }
+
   if (r.kind === 'mixed') {
     const stated = r.incomePortionThb !== undefined && Number.isFinite(r.incomePortionThb);
     const portion = stated ? Math.min(money(r.incomePortionThb), amountThb) : amountThb;
@@ -214,6 +240,10 @@ export function assessRemittance(r: RemittanceInput, daysInThailandThisYear: num
       `Counted as taxable to be cautious: you are not sure whether you were in Thailand ${TAX_RULES.residencyDays.value}+ days in the year it was earned.`,
       'residency-tested-in-year-earned'
     );
+  }
+
+  if (pension && pension.registryId && (pension.status === 'unclear' || pension.lostToThaiNationality)) {
+    return out('uncertain', amountThb, pension.note, pension.registryId);
   }
 
   return out(
@@ -305,6 +335,21 @@ function buildFlags(input: RemittanceEstimateInput, totalRemitted: number): Comp
       `Whether money from an earlier year is taxable depends on whether you spent ${TAX_RULES.residencyDays.value}+ days in Thailand in that year.`
     );
   }
+  const pensionTransfers = input.remittances.filter(
+    (r) => r.incomeType === 'pension' && r.kind !== 'capital' && money(r.amountThb) > 0
+  );
+  const pensionOpen = pensionTransfers.some((r) => {
+    const p = pensionTreatyFor(r, isThaiNational(input));
+    return !p || p.status === 'unclear' || p.status === 'not_reviewed';
+  });
+  if (pensionOpen) {
+    add(
+      'pension_treaty',
+      'Pension and tax treaty',
+      'Some treaties make certain pensions taxable only in the country paying them. For at least one pension, the paying country or type is missing, this site has not reviewed that treaty, or the treaty is unclear, so it is counted as taxable.'
+    );
+  }
+
   if (money(input.foreignTaxPaidThb) > 0) {
     add(
       'foreign_tax_paid',
@@ -316,9 +361,14 @@ function buildFlags(input: RemittanceEstimateInput, totalRemitted: number): Comp
   return flags;
 }
 
+/** Nationality 'TH' turns off the treaty exemptions that exclude Thai nationals. */
+const isThaiNational = (input: RemittanceEstimateInput): boolean => input.nationality.toUpperCase() === 'TH';
+
 export function estimateRemittanceTax(input: RemittanceEstimateInput): RemittanceEstimateResult {
   const isResident = isResidentForDays(input.daysInThailand);
-  const assessed = input.remittances.map((r) => assessRemittance(r, input.daysInThailand));
+  const assessed = input.remittances.map((r) =>
+    assessRemittance(r, input.daysInThailand, { isThaiNational: isThaiNational(input) })
+  );
   const totalRemittedThb = assessed.reduce((s, a) => s + a.amountThb, 0);
   const foreignAssessableThb = assessed.reduce((s, a) => s + a.assessableThb, 0);
 

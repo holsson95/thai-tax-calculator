@@ -1,0 +1,306 @@
+{
+  "category": "dta-pensions",
+  "tax_year": 2026,
+  "last_reviewed": "2026-11-28",
+  "description": "How each double tax agreement allocates the right to tax pensions paid from the treaty country to a Thai tax resident. One rule per country. Since 2026-11-28 used by both calculators via src/data/dtaCountries.ts PENSION_TREATIES (treatment values must equal `value` here; src/data/__tests__/dtaPensions.test.ts enforces it). Each entry quotes the treaty text read on 2026-11-28 from the Revenue Department's official English treaty PDFs.",
+  "method": "Treaty list and PDF links taken from the JSON embedded in https://www.rd.go.th/english/766.html ('Last updated: 19.10.2026'). The PDFs are scanned images with no text layer (except Sweden), so each relevant page was rendered and read directly. Every treaty's accompanying protocol / exchange-of-notes document listed on the RD page was also read; none of them amends a pension article unless stated below. The MLI does not contain provisions that change pension or government-service articles; its only pension-relevant effect is on the double-tax relief method (MLI Article 5), checked per country. sha256 values identify the exact files read (downloaded 2026-11-28).",
+  "treatment_codes": {
+    "exempt_in_thailand": "The treaty gives the taxing right only to the paying country (or tells Thailand to exempt it). Thailand does not tax it even when remitted.",
+    "thailand_only": "The treaty gives the taxing right only to the country of residence. For a Thai tax resident Thailand taxes it (when remitted, under Por. 161/2566) and the paying country should not.",
+    "both_with_thai_credit": "Both countries may tax. Thailand taxes it when remitted and gives a credit for the other country's tax, capped at the Thai tax on that income.",
+    "no_treaty_article": "No article in the treaty deals with it, so each country applies its own law. In practice: Thailand taxes it when remitted, and the relief article gives a credit for the other country's tax on income from sources there.",
+    "unclear": "The treaty text does not settle which category the payment falls in. Do not hard-code; show the user the choice and the article."
+  },
+  "applies_only_to_thai_tax_residents_note": "Every rule here assumes the person is a Thai tax resident (180+ days) under Thai law and, where the other country also treats them as resident, is resident in Thailand under the treaty's tie-breaker (Article 4). A dual-resident who is treaty-resident in the other country is outside these rules.",
+  "rules": [
+    {
+      "id": "dta-pension-united-kingdom",
+      "rule": "UK–Thailand DTA (signed 18 Feb 1981, in force 20 Nov 1981): pensions",
+      "value": {
+        "government_service": "exempt_in_thailand",
+        "social_security": "no_treaty_article",
+        "aged_state_pension": "no_treaty_article",
+        "private_occupational": "no_treaty_article",
+        "annuity": "no_treaty_article"
+      },
+      "articles": {
+        "government_service": "Article 19(2)",
+        "credit": "Article 23(3)"
+      },
+      "treaty_text": {
+        "Article 19(2)(a)": "Any pension paid by a Contracting State or a political subdivision or a local authority thereof to any individual in respect of services of a governmental nature rendered to that State or subdivision or local authority thereof shall be taxable only in that State.",
+        "Article 19(2)(b)": "However, such pension shall be taxable only in the other Contracting State if the recipient is a national of and a resident of that State.",
+        "Article 23(3)": "In the case of Thailand, United Kingdom tax payable in accordance with this Convention in respect of income from sources within the United Kingdom shall be allowed as a credit against Thai tax payable in respect of that income. The credit shall not, however, exceed that part of the Thai tax, as computed before the credit is given, which is appropriate to such item of income."
+      },
+      "conditions": "Government-service pension exemption does NOT apply if the recipient is a Thai national (Art. 19(2)(b)). The treaty has NO general pensions article and NO 'other income' article (Art. 16 is subject only to Arts. 19 and 21; Arts. 20-22 are students, teachers, diplomats). So UK State Pension, private/occupational/workplace pensions and annuities are not allocated by the treaty: Thailand taxes them when remitted and gives a credit for UK tax actually paid under Art. 23(3).",
+      "source": {
+        "label": "Thai Revenue Department — UK DTA (official English text, scanned)",
+        "url": "https://www.rd.go.th/fileadmin/user_upload/porpor/double-tax-agreements/greatbritain_en_dta.pdf",
+        "sha256": "287cb0f4c544dbb3e6c5b5529537abf16ccba8415f711769719983375556811d",
+        "related": [
+          "https://www.rd.go.th/fileadmin/user_upload/porpor/double-tax-agreements/greatbritain_en_o.pdf (exchange of notes on Art. 23(2)(a) investment-promotion credit + ratification; nothing on pensions)",
+          "https://www.gov.uk/government/publications/thailand-tax-treaties/synthesised-text-of-the-multilateral-instrument-and-the-1981-uk-thailand-double-taxation-convention-in-force (UK synthesised MLI text; not read in this pass)"
+        ]
+      },
+      "verified": true,
+      "verification_notes": "Read from primary treaty text 2026-11-28 (PDF pages 26-27 for Art. 19; 28-33 for Arts. 20-23; page order in the RD PDF is not sequential). The app's existing record (dtaCountries.ts: 'Article 19', government_service) is correct but should cite Art. 19(2) and add the Thai-national exception. Which UK pensions count as 'services of a governmental nature' (civil service, armed forces, NHS?, teachers?) is a UK-side classification question not settled by the treaty; the app should describe it as 'paid by a UK government body for government service' and let the user confirm.",
+      "used_in": "src/data/dtaCountries.ts PENSION_TREATIES (registryId 'dta-pension-united-kingdom') → getPensionTreatyResult(), used by src/utils/foreignIncomeCalculations.ts isForeignIncomeTaxable (annual wizard) and src/utils/remittanceEstimate.ts assessRemittance (foreign income calculator). Applied 2026-11-28."
+    },
+    {
+      "id": "dta-pension-australia",
+      "rule": "Australia–Thailand DTA (signed 31 Aug 1989, in force 27 Dec 1989): pensions",
+      "value": {
+        "government_service": "exempt_in_thailand",
+        "social_security": "thailand_only",
+        "aged_state_pension": "thailand_only",
+        "private_occupational": "thailand_only",
+        "annuity": "thailand_only"
+      },
+      "articles": {
+        "pensions_and_annuities": "Article 18",
+        "government_service": "Article 19(2)"
+      },
+      "treaty_text": {
+        "Article 18(1)": "Subject to the provisions of Article 19, pensions and annuities paid to a resident of one of the Contracting States shall be taxable only in that State.",
+        "Article 18(2)": "The term \"annuity\" means a stated sum payable periodically at stated times during life or during a specified or ascertainable period of time under an obligation to make the payments in return for adequate and full consideration in money or money's worth.",
+        "Article 19(2)": "Any pension paid to an individual in respect of services rendered in the discharge of governmental functions to one of the Contracting States or a political subdivision of that State or a local authority of that State shall be taxable only in that State. Such pension shall, however, be taxable only in the other Contracting State if the recipient is a resident of, and a citizen or national of, that other State."
+      },
+      "conditions": "Government-service pension exempt in Thailand unless the recipient is a Thai citizen/national (Art. 19(2)). All other pensions and annuities (including superannuation pensions and the Age Pension) are taxable ONLY in Thailand for a Thai resident (Art. 18(1)) — Thailand taxes them when remitted; Australia should not tax them, so there is normally no Australian tax to credit. Art. 19(3): pensions for services in connection with a government trade or business fall under Art. 18, not 19(2).",
+      "source": {
+        "label": "Thai Revenue Department — Australia DTA (official English text, scanned)",
+        "url": "https://www.rd.go.th/fileadmin/user_upload/porpor/double-tax-agreements/australia_en_dta.pdf",
+        "sha256": "7c2bf056de1cc377f93b5d25059ca7842139f847921f7e2d0b621ec5a44ef89b"
+      },
+      "verified": true,
+      "verification_notes": "Read from primary treaty text 2026-11-28 (PDF pages 40-41). The app's existing record ('Article 19(2)', government_service) is correct; it lacks the Thai-national exception. Classing the Age Pension as an Art. 18 'pension' (not a governmental-function pension) is the plain reading — it is not paid 'in respect of services rendered' — but is an interpretation. Lump-sum superannuation withdrawals are not obviously 'pensions or annuities' and are not covered by this entry. australia_en_o.pdf (ratification document) not read.",
+      "used_in": "src/data/dtaCountries.ts PENSION_TREATIES (registryId 'dta-pension-australia') → getPensionTreatyResult(), used by src/utils/foreignIncomeCalculations.ts isForeignIncomeTaxable (annual wizard) and src/utils/remittanceEstimate.ts assessRemittance (foreign income calculator). Applied 2026-11-28."
+    },
+    {
+      "id": "dta-pension-united-states",
+      "rule": "US–Thailand DTA (signed 26 Nov 1996, in force 15 Dec 1997): pensions and social security",
+      "value": {
+        "government_service": "exempt_in_thailand",
+        "social_security": "exempt_in_thailand",
+        "aged_state_pension": "exempt_in_thailand",
+        "private_occupational": "thailand_only",
+        "annuity": "thailand_only"
+      },
+      "articles": {
+        "pensions": "Article 20(1)",
+        "social_security": "Article 20(2)",
+        "annuities": "Article 20(3)",
+        "government_service": "Article 21(2)",
+        "remittance_relief_limit": "Article 18(6)"
+      },
+      "treaty_text": {
+        "Article 20(1)": "Subject to the provisions of paragraph 2 of Article 21 (Government Service), pensions and other similar remuneration paid to a resident of a Contracting State in consideration of past employment shall be taxable only in that State.",
+        "Article 20(2)": "Notwithstanding the provisions of paragraph 1, social security benefits and other similar public pensions paid by a Contracting State to a resident of the other Contracting State or a citizen of the United States shall be taxable only in the first-mentioned State.",
+        "Article 20(3)": "Annuities derived and beneficially owned by a resident of a Contracting State shall be taxable only in that State.",
+        "Article 21(2)(a)": "Any pension paid by, or out of funds created by, a Contracting State or political subdivision or a local authority thereof to an individual in respect of services rendered to that State or subdivision or authority shall be taxable only in that State.",
+        "Article 21(2)(b)": "However, such pension shall be taxable only in the other Contracting State if the individual is a resident of, and a national of, that other State."
+      },
+      "conditions": "US Social Security (and 'other similar public pensions' paid by the US) is taxable only in the US (Art. 20(2)). US federal/state/local government-service pensions are taxable only in the US unless the recipient is a Thai resident AND Thai national (Art. 21(2)). Private pensions 'in consideration of past employment' (Art. 20(1)) and annuities (Art. 20(3)) are taxable ONLY in Thailand for a Thai resident — but the US taxes its own citizens on worldwide income, so a US citizen may pay US tax on them too (a US-side matter; not modelled here; the treaty's saving-clause wording was not read in this pass).",
+      "source": {
+        "label": "Thai Revenue Department — US DTA (official English text, scanned); also IRS copy",
+        "url": "https://www.rd.go.th/fileadmin/user_upload/porpor/double-tax-agreements/usa_en_dta.pdf",
+        "sha256": "4b8714b968a7c05a0f407716d576c5710ee94b89c375eb0d0a2344acccd8cfc9",
+        "related": [
+          "https://www.irs.gov/pub/irs-trty/thailand.pdf"
+        ]
+      },
+      "verified": true,
+      "verification_notes": "Read from primary treaty text 2026-11-28 (PDF pages 30-31), consistent with the earlier reading of the IRS copy recorded in foreign-income.json#dta-pension-exemptions. GAP IN CURRENT CODE: the app exempts US social_security but NOT US government_service pensions (Art. 21(2)), which the treaty also makes US-only. Whether IRA / 401(k) distributions are 'pensions ... in consideration of past employment' (Art. 20(1)) or something else is not settled by the text; treat as 'unclear' in UI copy, though either reading leaves Thailand the taxing right for a Thai-resident non-US-citizen.",
+      "used_in": "src/data/dtaCountries.ts PENSION_TREATIES (registryId 'dta-pension-united-states') → getPensionTreatyResult(), used by src/utils/foreignIncomeCalculations.ts isForeignIncomeTaxable (annual wizard) and src/utils/remittanceEstimate.ts assessRemittance (foreign income calculator). Applied 2026-11-28."
+    },
+    {
+      "id": "dta-pension-canada",
+      "rule": "Canada–Thailand DTA (signed 11 Apr 1984, in force 16 Jul 1985): pensions",
+      "value": {
+        "government_service": "exempt_in_thailand",
+        "private_occupational": "exempt_in_thailand",
+        "social_security": "unclear",
+        "aged_state_pension": "unclear",
+        "annuity": "both_with_thai_credit"
+      },
+      "articles": {
+        "pensions": "Article XVIII",
+        "government_service": "Article XIX",
+        "other_income": "Article XXI"
+      },
+      "treaty_text": {
+        "Article XVIII(1)": "Pensions and other similar remuneration, whether they consist of periodic or non-periodic payments, for past employment, arising in a Contracting State and paid to a resident of the other Contracting State shall be taxable only in the first-mentioned State.",
+        "Article XVIII(2)": "For the purpose of paragraph 1 such remuneration for past employment shall be deemed to arise in a Contracting State if the payer is that State itself, a political subdivision, a local authority or a resident of that State. Where, however, the person paying such income, whether he is a resident of a Contracting State or not, has in a Contracting State a permanent establishment, and such income is borne by such permanent establishment, then such income shall be deemed to arise in the Contracting State in which the permanent establishment is situated.",
+        "Article XIX(1)(a)": "Remuneration, other than a pension, paid by a Contracting State or a political subdivision or a local authority thereof to an individual in respect of services rendered to that State or subdivision or authority shall be taxable only in that State.",
+        "Article XXI(1)": "Subject to the provisions of paragraph 2, items of income of a resident of a Contracting State, wherever arising, not dealt with in the foregoing Articles of this Convention shall be taxable only in that State.",
+        "Article XXI(2)": "However, if such income is derived by a resident of a Contracting State from sources in the other Contracting State, such income may also be taxed in the State in which it arises, and according to the laws of that State. ..."
+      },
+      "conditions": "Unusual SOURCE-ONLY rule: any pension 'for past employment' paid by a Canadian payer (government or private, periodic or lump sum) is taxable ONLY in Canada (Art. XVIII), so Thailand should not tax it even when remitted. Government pensions are inside Art. XVIII because Art. XIX excludes pensions. Canada Pension Plan (CPP) and Old Age Security (OAS) are not clearly 'for past employment' (OAS is residence-based, not employment-based); if they are not, they fall under Art. XXI 'other income' (both countries may tax; Thai credit). Annuities not tied to past employment likewise fall under Art. XXI.",
+      "source": {
+        "label": "Thai Revenue Department — Canada DTA (official English text, scanned)",
+        "url": "https://www.rd.go.th/fileadmin/user_upload/porpor/double-tax-agreements/canada_en_dta.pdf",
+        "sha256": "08ebfee97f4d4f3c18798e016a5694756b6dc20a9ad9ffde56d2dd20fa89ebf3"
+      },
+      "verified": true,
+      "verification_notes": "Read from primary treaty text 2026-11-28 (PDF pages 16-17); canada_en_o.pdf is the 1985 exchange of ratification instruments (nothing on pensions). Confirms the Facebook-group claim that Canada's pension article gives Canada the sole right to tax employment pensions. CPP/OAS classification is UNRESOLVED (interpretation): needs a CRA or RD statement before the app treats them as exempt. The relief article (Art. XXII) was not read in this pass because none of the definite answers above depend on it.",
+      "used_in": "src/data/dtaCountries.ts PENSION_TREATIES (registryId 'dta-pension-canada') → getPensionTreatyResult(), used by src/utils/foreignIncomeCalculations.ts isForeignIncomeTaxable (annual wizard) and src/utils/remittanceEstimate.ts assessRemittance (foreign income calculator). Applied 2026-11-28."
+    },
+    {
+      "id": "dta-pension-germany",
+      "rule": "Germany–Thailand DTA (signed 10 Jul 1967, in force 4 Dec 1968; not modified by the MLI per RD table): pensions",
+      "value": {
+        "government_service": "exempt_in_thailand",
+        "social_security": "unclear",
+        "aged_state_pension": "unclear",
+        "private_occupational": "thailand_only",
+        "annuity": "thailand_only"
+      },
+      "articles": {
+        "pensions": "Article 18",
+        "thai_relief": "Article 22(3)"
+      },
+      "treaty_text": {
+        "Article 18(1)": "Pensions and other payments for past employment as well as annuities derived by a resident of a Contracting State may be taxed in the other Contracting State only if such payments are deducted as expenses in determining the profits of an enterprise of that other State or of a permanent establishment situated therein.",
+        "Article 18(2)": "Notwithstanding the provisions of paragraph 1, pensions and other payments for past employment as well as annuities paid by or out of funds created by a Contracting State, a \"Land\", a political subdivision, local authority or local administration thereof shall be exempt from tax in the other Contracting State.",
+        "Article 18(3)": "Paragraph 2 shall likewise apply in respect of pensions, annuities and other recurring or not recurring remuneration paid to any individual by a Contracting State, a \"Land\", a political subdivision, a local authority or local administration thereof as compensation for an injury or damage sustained as a result of hostilities or political persecution.",
+        "Article 22(3)(a)": "Unless the provisions of subparagraph (b) below apply, there shall be excluded from the basis upon which Thai tax is imposed any item of income from sources within the Federal Republic ... which according to this Agreement may be taxed in the Federal Republic. Thailand, however, retains the right to take into account in the determination of its rate of tax the items of income and capital so excluded. ...",
+        "Article 22(3)(b)": "Tax payable under the laws of the Federal Republic and in accordance with this Agreement by a resident of Thailand on income from sources within the Federal Republic shall be allowed as credit against Thai tax if such income consists of: ... 7. pensions and other payments and annuities which may be taxed in the Federal Republic according to paragraph 1 of Article 18."
+      },
+      "conditions": "Pensions/annuities paid by or out of funds created by the German state, a Land or local authority are exempt in Thailand, with NO nationality exception (Art. 18(2)); same for German war/persecution compensation (Art. 18(3)). Other pensions and annuities: Thailand taxes them; Germany may also tax ONLY if a German enterprise deducted them as a business expense (typical employer-paid company pensions / Betriebsrente) — in that case Thailand gives a credit for German tax (Art. 22(3)(b)(7)). Whether the German statutory pension (Deutsche Rentenversicherung) is 'paid by or out of funds created by' the state under Art. 18(2) is NOT settled by the text.",
+      "source": {
+        "label": "Thai Revenue Department — Germany DTA (official English text, scanned)",
+        "url": "https://www.rd.go.th/fileadmin/user_upload/porpor/double-tax-agreements/germany_en_dta.pdf",
+        "sha256": "9d0ae7ca194b826e02ab9cf745b209829bb3fc7acc492d6d9a626143234f053b"
+      },
+      "verified": true,
+      "verification_notes": "Read from primary treaty text 2026-11-28 (PDF page 9 for Art. 18, page 11 for Art. 22(3)); germany_en_o.pdf is the 1967 exchange of notes on Art. 5 and dividends (nothing on pensions). Statutory pension (gesetzliche Rente) classification is UNRESOLVED (interpretation) — needs a BMF/BZSt or RD statement before hard-coding; it is the most common German pension, so this matters. Germany has no entry in the app today.",
+      "used_in": "src/data/dtaCountries.ts PENSION_TREATIES (registryId 'dta-pension-germany') → getPensionTreatyResult(), used by src/utils/foreignIncomeCalculations.ts isForeignIncomeTaxable (annual wizard) and src/utils/remittanceEstimate.ts assessRemittance (foreign income calculator). Applied 2026-11-28."
+    },
+    {
+      "id": "dta-pension-norway",
+      "rule": "Norway–Thailand DTA (signed 31 Jul 2003, in force 29 Dec 2003): pensions",
+      "value": {
+        "government_service": "thailand_only",
+        "social_security": "thailand_only",
+        "aged_state_pension": "thailand_only",
+        "private_occupational": "thailand_only",
+        "annuity": "thailand_only"
+      },
+      "articles": {
+        "pensions": "Article 18(1)"
+      },
+      "treaty_text": {
+        "Article 18(1)": "Pensions (including Government pensions and payments under a social security system) and annuities paid to a resident of a Contracting State shall be taxable only in that State."
+      },
+      "conditions": "Every Norwegian pension — including government pensions and social security (folketrygd) — is taxable ONLY in Thailand for a Thai resident. Nothing is treaty-exempt in Thailand. A NEW Norway–Thailand treaty was reported signed on 15 Oct 2026 to replace this one once ratified and in force; its pension article has not been read and it is NOT in force for tax year 2026 (RD table, last updated 19.10.2026, still lists the 2003 convention as in force).",
+      "source": {
+        "label": "Thai Revenue Department — Norway DTA (official English text, scanned)",
+        "url": "https://www.rd.go.th/fileadmin/user_upload/porpor/double-tax-agreements/norway_en_dta.pdf",
+        "sha256": "e8f7fc43dec85a8e2762fab75ffcedb2bcc34a01aabc5178e03998680bd0c073",
+        "related": [
+          "https://www.rd.go.th/fileadmin/user_upload/porpor/double-tax-agreements/norway_en_p.pdf (2003 protocol: Arts. 7, 8, 11 only)",
+          "https://regfollower.com/norway-thailand-sign-new-income-tax-treaty/ (secondary report of the 2026 signing)",
+          "https://www.skatteetaten.no/en/eksempler/test---pensjon-og-uforeytelser---i-utlandet/resident-abroad/countries/thailand (Norwegian Tax Administration: Art. 18 gives the residence country the taxing right)"
+        ]
+      },
+      "verified": true,
+      "verification_notes": "Read from primary treaty text 2026-11-28 (PDF page 19) and the protocol (does not touch Art. 18). Re-check when the 2026 treaty enters into force; it may change pension treatment from a future tax year. If the app ever adds Norway, it must NOT mark government pensions exempt — the opposite of UK/AU/US.",
+      "used_in": "src/data/dtaCountries.ts PENSION_TREATIES (registryId 'dta-pension-norway') → getPensionTreatyResult(), used by src/utils/foreignIncomeCalculations.ts isForeignIncomeTaxable (annual wizard) and src/utils/remittanceEstimate.ts assessRemittance (foreign income calculator). Applied 2026-11-28."
+    },
+    {
+      "id": "dta-pension-poland",
+      "rule": "Poland–Thailand DTA (signed 8 Dec 1978, in force 13 May 1983; modified by the MLI from 1 Jan 2023): pensions",
+      "value": {
+        "government_service": "both_with_thai_credit",
+        "social_security": "no_treaty_article",
+        "aged_state_pension": "no_treaty_article",
+        "private_occupational": "no_treaty_article",
+        "annuity": "no_treaty_article"
+      },
+      "articles": {
+        "government_service": "Article 18",
+        "thai_relief": "Article 21(1) as replaced by MLI Article 5(6) (Option C)"
+      },
+      "treaty_text": {
+        "Article 18": "Remuneration, including pensions, paid by, or out of funds created by, a Contracting State or a political sub-division or a local authority thereof to any individual in respect of services rendered to that State or sub-division or local authority thereof in the discharge of functions of a governmental nature may be taxed in that State.",
+        "Protocol III (ad Article 18)": "The reference to \"the discharge of functions of a governmental nature\" does not include activities carried on in the discharge of functions of any Polish enterprises.",
+        "Article 21(1) (original, now replaced)": "Where a person being a resident of a Contracting State derives income from the other Contracting State and that income, in accordance with the provisions of this Convention, shall be taxable only in that other Contracting State, or may be taxed in that other Contracting State, the first-mentioned State shall, subject to the provisions of paragraph 2, exempt such income from tax but may, in calculating tax on the remaining income of that person, apply the rate of tax which would have been applicable if the exempted income had not been so exempted.",
+        "MLI Article 5(6) (Option C), replacing Article 21(1)": "Where a resident of a Contracting State derives income which may be taxed in the other Contracting State in accordance with the provisions of this Convention (except to the extent that these provisions allow taxation by that other Contracting State solely because the income is also income derived by a resident of that other Contracting State), the first-mentioned Contracting State shall allow as a deduction from the tax on the income of that resident, an amount equal to the income tax paid in that other Contracting State. Such deduction shall not, however, exceed that part of the income tax as computed before the deduction is given, which is attributable to the income which may be taxed in that other Contracting State. ..."
+      },
+      "conditions": "Polish government-service pensions 'may be taxed' in Poland (Art. 18 — not exclusive). From tax year 2023 (taxable periods beginning on or after 1 Jan 2023) Thailand gives a CREDIT for Polish tax instead of exempting (MLI Option C). So for tax year 2026 a Polish government pension is taxable in Thailand when remitted, with a credit for Polish tax. For tax years up to 2022 the original Art. 21(1) required Thailand to EXEMPT it (exemption with progression) — relevant only to back-filing. The treaty has no general pensions article, so ZUS state pensions and private pensions are not allocated by the treaty (Thailand taxes when remitted; Polish tax is creditable under the MLI-modified Art. 21).",
+      "source": {
+        "label": "Thai Revenue Department — Poland DTA (official English text, scanned) + Polish Ministry of Finance synthesised text of the Convention as modified by the MLI",
+        "url": "https://www.rd.go.th/fileadmin/user_upload/porpor/double-tax-agreements/poland_en_dta.pdf",
+        "sha256": "5dab4e54923ffd45e05fae6ff62d78940e6c39495d52da32b8871fd0665ad985",
+        "related": [
+          "https://www.rd.go.th/fileadmin/user_upload/porpor/double-tax-agreements/poland_en_p.pdf (1978 protocol; sha256 ae19a9c0fd96cea49ddc17b73bc90c516ea431125b42cfc7d9a831c28366001a)",
+          "https://podatki-arch.mf.gov.pl/media/8932/dta-poland-thailand_tekst-syntetyczny_en_do-publikacji_bez-jointly-kopia.pdf (synthesised text; sha256 ed104878353a3782422c7ff0281e98c0a92b090d58ce64485f1e27f28a556405)"
+        ]
+      },
+      "verified": true,
+      "verification_notes": "Treaty and protocol read from primary text 2026-11-28 (PDF pages 23, 25-26). The MLI change comes from the Polish MoF synthesised text, which states it 'does not constitute a source of law' and was prepared from Thailand's MLI position deposited 31 Mar 2022; the authentic sources are the MLI and Thailand's deposited position (OECD), which were not read in this pass. Confirms the Facebook-group expert's claim that Poland's DTA does not exempt a government pension from Thai tax — but only for 2023 onward.",
+      "used_in": "src/data/dtaCountries.ts PENSION_TREATIES (registryId 'dta-pension-poland') → getPensionTreatyResult(), used by src/utils/foreignIncomeCalculations.ts isForeignIncomeTaxable (annual wizard) and src/utils/remittanceEstimate.ts assessRemittance (foreign income calculator). Applied 2026-11-28."
+    },
+    {
+      "id": "dta-pension-sweden",
+      "rule": "Sweden–Thailand DTA (signed 19 Oct 1988, in force 26 Sep 1989): pensions",
+      "value": {
+        "government_service": "exempt_in_thailand",
+        "social_security": "both_with_thai_credit",
+        "aged_state_pension": "both_with_thai_credit",
+        "private_occupational": "both_with_thai_credit",
+        "annuity": "both_with_thai_credit"
+      },
+      "articles": {
+        "government_service": "Article 18(2)",
+        "other_income": "Article 21",
+        "thai_relief": "Article 23(2)"
+      },
+      "treaty_text": {
+        "Article 18(2)(a)": "Any pension paid by, or out of funds created by, a Contracting State or a political subdivision or a local authority thereof to an individual respect of services rendered to that State or subdivision or authority shall taxable only in that State.",
+        "Article 18(2)(b)": "However, such pension shall be taxable only in the other Contracting State if the individual is a resident of, and a national of, that other State.",
+        "Article 21(1)": "Items of income of a resident of a Contracting State, wherever arising, not dealt with in the foregoing Article of this Convention shall be taxable only in that State.",
+        "Article 21(3)": "Notwithstanding the provisions of paragraphs 1 and 2, items of income of a resident of a Contracting State not dealt with in the foregoing Articles of this Convention and arising in the other Contracting State may be taxed in that other State.",
+        "Article 23(2)": "In the case of Thailand, where a resident of Thailand derives income which, under the laws of Sweden and in accordance with the provisions of this Convention, may be taxed in Sweden, Thailand shall allow as a deduction from Thai tax on such income, an amount equal to the tax paid in Sweden. Such deduction shall not, however, exceed that part of the Thai tax, as computed before the deduction is given, which is appropriate to the income derived from Sweden."
+      },
+      "conditions": "Swedish government-service pensions are exempt in Thailand unless the recipient is a Thai resident and Thai national (Art. 18(2)). There is no general pensions article (Art. 15 covers remuneration 'other than a pension'), so other Swedish pensions fall under 'other income' (Art. 21): Thailand taxes them and Sweden may also tax (Art. 21(3)), with a Thai credit (Art. 23(2)).",
+      "source": {
+        "label": "Thai Revenue Department — Sweden DTA (official English text; retyped, text-searchable)",
+        "url": "https://www.rd.go.th/fileadmin/user_upload/porpor/double-tax-agreements/sweden_en_dta_2.pdf",
+        "sha256": "9354f71d87dfdd3698b5305ddd8c269844765c3d12c547ab8ab5d429b688d608"
+      },
+      "verified": true,
+      "verification_notes": "Read from the RD's English text 2026-11-28. This RD file is a retyped version (contains typos such as 'Contrancting', 'shall taxable only'), not a scan of the signed original; wording quoted as it appears. Treaty is MLI-modified (RD table) but Sweden's text already uses the credit method for Thai residents, so MLI Art. 5 does not change the result. Whether Swedish public pensions (allmän pension) count as 'pension paid by, or out of funds created by' the state under Art. 18(2) is an interpretation question; the entry above treats them as Art. 21 income (taxable in Thailand), the cautious reading.",
+      "used_in": "src/data/dtaCountries.ts PENSION_TREATIES (registryId 'dta-pension-sweden') → getPensionTreatyResult(), used by src/utils/foreignIncomeCalculations.ts isForeignIncomeTaxable (annual wizard) and src/utils/remittanceEstimate.ts assessRemittance (foreign income calculator). Applied 2026-11-28."
+    },
+    {
+      "id": "dta-pension-austria",
+      "rule": "Austria–Thailand DTA (signed 8 May 1985, in force 1 Jul 1986): pensions",
+      "value": {
+        "government_service": "exempt_in_thailand",
+        "social_security": "unclear",
+        "aged_state_pension": "unclear",
+        "private_occupational": "thailand_only",
+        "annuity": "unclear"
+      },
+      "articles": {
+        "pensions": "Article 18",
+        "government_service": "Article 19(3)"
+      },
+      "treaty_text": {
+        "Article 18(1)": "Subject to the provisions of paragraph 2 of article 19, pensions and other similar remuneration paid to a resident of a Contracting State in consideration of past employment shall be taxable only in that State.",
+        "Article 18(2)": "Notwithstanding the provisions of paragraph 1, pensions and other similar remuneration derived by a resident of a Contracting State may be taxed in the other Contracting State if such payments are borne by an enterprise of that other State or by a permanent establishment situated therein.",
+        "Article 19(3)(a)": "Any pension paid by, or out of funds created by, a Contracting State or a political subdivision or a local authority thereof to an individual in respect of services rendered to that State or sudivision or authority shall be taxable only in that State.",
+        "Article 19(3)(b)": "However, such pension shall be taxable only in the other Contracting State if the individual is a resident of, and a national of, that State."
+      },
+      "conditions": "Austrian government-service pensions exempt in Thailand unless the recipient is a Thai resident and Thai national (Art. 19(3)). Private employment pensions are taxable in Thailand; Austria may also tax them if borne by an Austrian enterprise (Art. 18(2)) — then a Thai credit would apply (relief article not read in this pass). Note Art. 18(1) cross-refers to 'paragraph 2 of article 19' while the government-pension rule is in Art. 19(3) — apparent drafting slip in the treaty; recorded as found. Whether the Austrian statutory pension (PVA) is a 'pension in consideration of past employment' or a pension 'out of funds created by' the state is an interpretation question.",
+      "source": {
+        "label": "Thai Revenue Department — Austria DTA (official English text, scanned)",
+        "url": "https://www.rd.go.th/fileadmin/user_upload/porpor/double-tax-agreements/austria_en_dta.pdf",
+        "sha256": "6b28a0c6e4e3da4de9a6693545351be6bb02e2b48a0ebf6b4fcf6842712641ba"
+      },
+      "verified": true,
+      "verification_notes": "Read from primary treaty text 2026-11-28 (PDF pages 24-25). austria_en_p.pdf is the 1986 protocol on exchange of ratification instruments and austria_en_o.pdf is the Austrian instrument of ratification; neither concerns pensions. Treaty is MLI-modified; the relief article and any MLI Art. 5 option were not checked in this pass.",
+      "used_in": "src/data/dtaCountries.ts PENSION_TREATIES (registryId 'dta-pension-austria') → getPensionTreatyResult(), used by src/utils/foreignIncomeCalculations.ts isForeignIncomeTaxable (annual wizard) and src/utils/remittanceEstimate.ts assessRemittance (foreign income calculator). Applied 2026-11-28."
+    }
+  ]
+}

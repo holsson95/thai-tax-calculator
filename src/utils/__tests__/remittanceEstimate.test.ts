@@ -239,3 +239,98 @@ describe('estimateRemittanceTax — complexity flags', () => {
     expect(new Set(ids).size).toBe(ids.length);
   });
 });
+
+// Added 2026-11-28: pension transfers use the paying country's treaty
+// (tax-data/2026/dta-pensions.json). Before this, every pension remittance was
+// counted in full in this calculator.
+describe('pension transfers and tax treaties', () => {
+  const pensionRemit = (overrides: Partial<RemittanceInput> = {}) =>
+    remit({ incomeType: 'pension', amountThb: 330_000, ...overrides });
+
+  it('a treaty-exempt pension is not assessable and cites the registry rule', () => {
+    const a = assessRemittance(pensionRemit({ pensionCountry: 'CA', pensionType: 'private_occupational' }), 200);
+    expect(a.status).toBe('not_assessable');
+    expect(a.assessableThb).toBe(0);
+    expect(a.ruleId).toBe('dta-pension-canada');
+    expect(a.reason).toMatch(/Article XVIII/);
+  });
+
+  it('the Facebook-group case: adding an exempt government pension adds no tax', () => {
+    const privateOnly = estimateRemittanceTax(
+      base({ remittances: [remit({ id: 'p', incomeType: 'pension', amountThb: 250_000 })] })
+    );
+    const both = estimateRemittanceTax(
+      base({
+        remittances: [
+          remit({ id: 'p', incomeType: 'pension', amountThb: 250_000 }),
+          pensionRemit({ id: 'g', pensionCountry: 'GB', pensionType: 'government_service' }),
+        ],
+      })
+    );
+    expect(both.estimatedTaxThb).toBe(privateOnly.estimatedTaxThb);
+    expect(both.foreignAssessableThb).toBe(250_000);
+  });
+
+  it('nationality TH removes an exemption with a Thai-national exception, and marks it uncertain', () => {
+    const r = estimateRemittanceTax(
+      base({ nationality: 'TH', remittances: [pensionRemit({ pensionCountry: 'AU', pensionType: 'government_service' })] })
+    );
+    expect(r.remittances[0].status).toBe('uncertain');
+    expect(r.remittances[0].assessableThb).toBe(330_000);
+    expect(r.remittances[0].reason).toMatch(/Thai national/);
+  });
+
+  it('nationality TH does not remove an exemption without that exception (Germany)', () => {
+    const r = estimateRemittanceTax(
+      base({ nationality: 'TH', remittances: [pensionRemit({ pensionCountry: 'DE', pensionType: 'government_service' })] })
+    );
+    expect(r.remittances[0].assessableThb).toBe(0);
+  });
+
+  it('a Norwegian government pension stays assessable', () => {
+    const a = assessRemittance(pensionRemit({ pensionCountry: 'NO', pensionType: 'government_service' }), 200);
+    expect(a.status).toBe('assessable');
+    expect(a.assessableThb).toBe(330_000);
+  });
+
+  it('an unclear treaty case is counted in full and marked uncertain', () => {
+    const a = assessRemittance(pensionRemit({ pensionCountry: 'CA', pensionType: 'social_security' }), 200);
+    expect(a.status).toBe('uncertain');
+    expect(a.assessableThb).toBe(330_000);
+    expect(a.ruleId).toBe('dta-pension-canada');
+  });
+
+  it('a mixed transfer of an exempt pension has no assessable part', () => {
+    const a = assessRemittance(
+      pensionRemit({ kind: 'mixed', pensionCountry: 'US', pensionType: 'social_security', incomePortionThb: 100_000 }),
+      200
+    );
+    expect(a.assessableThb).toBe(0);
+  });
+
+  it('pre-2024 and non-resident-year rules still come first', () => {
+    expect(assessRemittance(pensionRemit({ yearEarned: 'pre2024', pensionCountry: 'NO', pensionType: 'annuity' }), 200).ruleId).toBe(
+      'por161-text'
+    );
+  });
+
+  it('without a country or type the pension is assessable as before, with a pension_treaty flag', () => {
+    const r = estimateRemittanceTax(base({ remittances: [pensionRemit()] }));
+    expect(r.remittances[0].assessableThb).toBe(330_000);
+    expect(r.flags.map((f) => f.id)).toContain('pension_treaty');
+  });
+
+  it('no pension_treaty flag when every pension has a settled treaty answer', () => {
+    const r = estimateRemittanceTax(
+      base({ remittances: [pensionRemit({ pensionCountry: 'NO', pensionType: 'aged_state_pension' })] })
+    );
+    expect(r.flags.map((f) => f.id)).not.toContain('pension_treaty');
+  });
+
+  it('every pension ruleId is a registry rule id', () => {
+    for (const [code, type] of [['GB', 'government_service'], ['US', 'social_security'], ['SE', 'government_service']] as const) {
+      const a = assessRemittance(pensionRemit({ pensionCountry: code, pensionType: type }), 200);
+      expect(a.ruleId).toMatch(/^dta-pension-/);
+    }
+  });
+});

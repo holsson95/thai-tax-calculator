@@ -6,7 +6,7 @@ import {
 } from '../types/freelancerForm';
 import { TAX_THRESHOLDS } from '../config/taxConfig';
 import { TAX_RULES, RULES_TAX_YEAR } from '../config/taxRules';
-import { hasDTAWithThailand, getPensionDTAExemption } from '../data/dtaCountries';
+import { hasDTAWithThailand, getPensionTreatyResult, PensionTreatyResult } from '../data/dtaCountries';
 
 /**
  * LTR visa types that grant foreign income tax exemption
@@ -47,7 +47,8 @@ export function hasLTRFlatRateBenefit(visaType: VisaType): boolean {
 export function isForeignIncomeTaxable(
   entry: ForeignIncomeEntry,
   isThaiResident: boolean,
-  visaType: VisaType = 'regular'
+  visaType: VisaType = 'regular',
+  isThaiNational: boolean = false
 ): ForeignIncomeTaxability {
   const dtaResult = calculateForeignTaxCredit(entry);
 
@@ -79,23 +80,26 @@ export function isForeignIncomeTaxable(
     };
   }
 
-  // DTA pension article exemption - specific pension types are taxable only in source country
-  if (entry.isPension && entry.pensionType && entry.country) {
-    const pensionExemption = getPensionDTAExemption(entry.country, entry.pensionType);
-    if (pensionExemption) {
-      return {
-        entry,
-        isTaxable: false,
-        reason: `DTA ${pensionExemption.dtaArticle} exemption: ${pensionExemption.note}`,
-        taxableAmount: 0,
-        foreignTaxCredit: 0,
-        hasDTA: true,
-        dtaCreditAllowed: true,
-        dtaCreditDisallowed: 0,
-        dtaPensionExempt: true,
-        dtaExemptionArticle: pensionExemption.dtaArticle,
-      };
-    }
+  // DTA pension articles: some pensions are taxable only in the paying country
+  // (tax-data/2026/dta-pensions.json). Since 2026-11-28 this covers 9 reviewed
+  // treaties and applies the Thai-national exception where the treaty has one.
+  const pension: PensionTreatyResult | null =
+    entry.isPension && entry.pensionType && entry.country
+      ? getPensionTreatyResult(entry.country, entry.pensionType, { isThaiNational })
+      : null;
+  if (pension?.status === 'exempt') {
+    return {
+      entry,
+      isTaxable: false,
+      reason: `DTA ${pension.article} exemption: ${pension.note}`,
+      taxableAmount: 0,
+      foreignTaxCredit: 0,
+      hasDTA: true,
+      dtaCreditAllowed: true,
+      dtaCreditDisallowed: 0,
+      dtaPensionExempt: true,
+      dtaExemptionArticle: pension.article,
+    };
   }
 
   // No date earned specified
@@ -214,7 +218,7 @@ export function isForeignIncomeTaxable(
       return {
         entry,
         isTaxable: true,
-        reason: `Counted as taxable to be cautious: not sure whether you were in Thailand ${TAX_THRESHOLDS.THAI_RESIDENCY_DAYS}+ days in ${earnedYear}, the year it was earned`,
+        reason: `Counted as taxable to be cautious: not sure whether you were in Thailand ${TAX_THRESHOLDS.THAI_RESIDENCY_DAYS}+ days in ${earnedYear}, the year it was earned${pensionReasonSuffix(pension)}`,
         taxableAmount: entry.amountThb,
         foreignTaxCredit: dtaResult.credit,
         hasDTA: dtaResult.hasDTA,
@@ -228,13 +232,25 @@ export function isForeignIncomeTaxable(
   return {
     entry,
     isTaxable: true,
-    reason: `Income earned in 2024+ and remitted to Thailand in ${RULES_TAX_YEAR} - fully taxable`,
+    reason: `Income earned in 2024+ and remitted to Thailand in ${RULES_TAX_YEAR} - fully taxable${pensionReasonSuffix(pension)}`,
     taxableAmount: entry.amountThb,
     foreignTaxCredit: dtaResult.credit,
     hasDTA: dtaResult.hasDTA,
     dtaCreditAllowed: dtaResult.creditAllowed,
     dtaCreditDisallowed: dtaResult.creditDisallowed,
   };
+}
+
+/** Extra wording on a taxable pension's reason when the treaty result matters to the user. */
+function pensionReasonSuffix(pension: PensionTreatyResult | null): string {
+  if (!pension) return '';
+  if (pension.lostToThaiNationality) {
+    return ` (the ${pension.country} treaty's ${pension.article} exemption does not apply to Thai nationals)`;
+  }
+  if (pension.status === 'unclear') {
+    return ` (counted as taxable to be cautious: the ${pension.country} treaty does not clearly settle this pension type)`;
+  }
+  return '';
 }
 
 /**
@@ -296,7 +312,7 @@ export function analyzeForeignIncome(
   const ltrExemptionApplied = hasLTRForeignIncomeExemption(formData.visaType);
 
   const entries = formData.foreignIncomeEntries.map(entry =>
-    isForeignIncomeTaxable(entry, formData.isThaiResident, formData.visaType)
+    isForeignIncomeTaxable(entry, formData.isThaiResident, formData.visaType, formData.isThaiNational ?? false)
   );
 
   const totalForeignIncome = entries.reduce(
@@ -446,7 +462,8 @@ export function validateForeignIncomeEntry(entry: ForeignIncomeEntry): {
 export function calculateForeignIncomeSummary(
   entries: ForeignIncomeEntry[],
   isThaiResident: boolean,
-  visaType: VisaType = 'regular'
+  visaType: VisaType = 'regular',
+  isThaiNational: boolean = false
 ): {
   totalEntries: number;
   taxableEntries: number;
@@ -460,7 +477,7 @@ export function calculateForeignIncomeSummary(
 } {
   const ltrExemptionApplied = hasLTRForeignIncomeExemption(visaType);
   const analysis = entries.map(entry =>
-    isForeignIncomeTaxable(entry, isThaiResident, visaType)
+    isForeignIncomeTaxable(entry, isThaiResident, visaType, isThaiNational)
   );
 
   const taxableEntries = analysis.filter(a => a.isTaxable);

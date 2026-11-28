@@ -9,11 +9,15 @@ import {
   RemittanceVisaType,
   YearEarned,
   YesNoUnsure,
+  pensionTreatyFor,
 } from '../../utils/remittanceEstimate';
 import { RULES_TAX_YEAR, TAX_RULES } from '../../config/taxRules';
 import { REMITTANCE_CALCULATOR_CONFIG } from '../../config/remittanceCalculator';
 import { COMMON_CURRENCIES, EXTENDED_CURRENCIES } from '../../config/taxConfig';
 import { ALL_COUNTRIES } from '../../data/dtaCountries';
+import { PENSION_TYPE_OPTIONS } from '../../data/pensionTypes';
+import PensionTreatyNotice from '../common/PensionTreatyNotice';
+import type { PensionType } from '../../types/freelancerForm';
 import RemittanceResults from './RemittanceResults';
 import LeadCTA from '../leads/LeadCTA';
 import { leadContextFromRemittance } from '../../utils/leadContext';
@@ -352,6 +356,7 @@ const ForeignIncomeCalculator: React.FC<ForeignIncomeCalculatorProps> = ({ onEst
                 onChange={(e) => set('nationality', e.target.value)}
               >
                 <option value="">Select…</option>
+                <option value="TH">Thailand</option>
                 {ALL_COUNTRIES.map((c) => (
                   <option key={c.code} value={c.code}>
                     {c.name}
@@ -472,6 +477,59 @@ const ForeignIncomeCalculator: React.FC<ForeignIncomeCalculatorProps> = ({ onEst
                             <p className={hintCls}>Enter the gain (sale price minus cost), not the full proceeds.</p>
                           )}
                         </div>
+                      )}
+                      {r.kind !== 'capital' && r.incomeType === 'pension' && (
+                        <>
+                          <div>
+                            <label htmlFor={`${r.id}-pension-country`} className={labelCls}>
+                              Country paying the pension
+                            </label>
+                            <select
+                              id={`${r.id}-pension-country`}
+                              className={inputCls}
+                              value={r.pensionCountry ?? ''}
+                              onChange={(e) => updateRemittance(r.id, { pensionCountry: e.target.value || undefined })}
+                            >
+                              <option value="">Select…</option>
+                              {ALL_COUNTRIES.map((c) => (
+                                <option key={c.code} value={c.code}>
+                                  {c.name}
+                                </option>
+                              ))}
+                            </select>
+                          </div>
+                          <div>
+                            <label htmlFor={`${r.id}-pension-type`} className={labelCls}>
+                              Pension type
+                            </label>
+                            <select
+                              id={`${r.id}-pension-type`}
+                              className={inputCls}
+                              value={r.pensionType ?? ''}
+                              onChange={(e) =>
+                                updateRemittance(r.id, { pensionType: (e.target.value || undefined) as PensionType | undefined })
+                              }
+                            >
+                              <option value="">Select…</option>
+                              {PENSION_TYPE_OPTIONS.map((o) => (
+                                <option key={o.value} value={o.value}>
+                                  {o.label}
+                                </option>
+                              ))}
+                            </select>
+                            {r.pensionType && (
+                              <p className={hintCls}>{PENSION_TYPE_OPTIONS.find((o) => o.value === r.pensionType)?.description}</p>
+                            )}
+                          </div>
+                          {(() => {
+                            const treaty = pensionTreatyFor(r, input.nationality === 'TH');
+                            return treaty ? (
+                              <div className="sm:col-span-2">
+                                <PensionTreatyNotice idPrefix={r.id} result={treaty} isThaiNational={input.nationality === 'TH'} />
+                              </div>
+                            ) : null;
+                          })()}
+                        </>
                       )}
                       <div className="sm:col-span-2">
                         <p className={labelCls} id={`${r.id}-kind-label`}>

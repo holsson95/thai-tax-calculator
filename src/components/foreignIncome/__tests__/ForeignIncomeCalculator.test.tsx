@@ -135,4 +135,24 @@ describe('ForeignIncomeCalculator with folders and currencies', () => {
     fireEvent.click(screen.getByRole('button', { name: /^Money brought in/ }));
     expect(screen.getByRole('button', { name: /1 transfer · ฿0 · 1 needs a rate/ })).toBeInTheDocument();
   });
+
+  it('pension transfers ask for the paying country and type, and show the treaty result', () => {
+    const onEstimate = vi.fn();
+    renderCalc(onEstimate);
+    setDays('200');
+    expect(screen.queryByLabelText('Country paying the pension')).not.toBeInTheDocument();
+    fireEvent.change(screen.getByLabelText('Income type'), { target: { value: 'pension' } });
+    fireEvent.change(screen.getByLabelText('Country paying the pension'), { target: { value: 'CA' } });
+    fireEvent.change(screen.getByLabelText('Pension type'), { target: { value: 'private_occupational' } });
+    expect(screen.getByText(/Not taxed in Thailand · Article XVIII/)).toBeInTheDocument();
+    fireEvent.change(screen.getByLabelText('Amount'), { target: { value: '300000' } });
+    estimate();
+    const r = onEstimate.mock.calls[0][0].remittances[0];
+    expect(r).toMatchObject({ incomeType: 'pension', pensionCountry: 'CA', pensionType: 'private_occupational' });
+  });
+
+  it('offers Thailand as a nationality', () => {
+    renderCalc();
+    expect(within(screen.getByLabelText('Nationality')).getByRole('option', { name: 'Thailand' })).toBeInTheDocument();
+  });
 });

@@ -37,12 +37,13 @@ export type VisaType =
  * Some pension types are fully exempt from Thai tax under specific DTA articles
  */
 export type PensionType =
-  | 'government_service'   // Military / civil service pension (AU Art.19(2), UK Art.19 — exempt)
-  | 'social_security'      // Government social security payment (US Art.20(2) — exempt)
-  | 'private_occupational' // Superannuation / employer pension fund (taxable)
-  | 'aged_state_pension'   // AU Age Pension / UK State Pension (taxable)
-  | 'annuity'              // Private annuity (taxable)
-  | 'other_pension';       // Other pension income (taxable)
+  | 'government_service'   // Pension for government / military service
+  | 'social_security'      // Social security or national insurance benefit
+  | 'private_occupational' // Employer / occupational pension, superannuation
+  | 'aged_state_pension'   // Age-based state pension
+  | 'annuity'              // Private annuity
+  | 'other_pension';       // Anything else (never matches a treaty rule)
+// How each type is treated per treaty: src/data/dtaCountries.ts PENSION_TREATIES.
 
 /**
  * Foreign income entry with remittance tracking
@@ -131,6 +132,12 @@ export interface FreelancerFormData extends Omit<TaxFormData, 'annualIncome'> {
   daysInThailand: number;
   isThaiResident: boolean; // Computed: daysInThailand >= 180
   visaType: VisaType; // Visa type for LTR tax benefits
+  /**
+   * Thai nationality. Several treaties' government-pension exemptions do not
+   * apply to a Thai national living in Thailand (e.g. UK/AU/US/SE/AT); see
+   * tax-data/2026/dta-pensions.json. Missing = not a Thai national.
+   */
+  isThaiNational?: boolean;
 
   // Foreign income tracking
   hasForeignIncome: boolean;

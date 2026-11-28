@@ -2,23 +2,15 @@ import { useState, useEffect } from 'react';
 import {
   FreelancerStepProps,
   ForeignIncomeEntry,
-  PensionType,
   generateEntryId,
 } from '../../types/freelancerForm';
 import { COMMON_CURRENCIES, EXTENDED_CURRENCIES } from '../../config/taxConfig';
-import { searchCountries, hasDTAWithThailand, getPensionDTAExemption, type DTACountry } from '../../data/dtaCountries';
+import { searchCountries, hasDTAWithThailand, getPensionTreatyResult, type DTACountry } from '../../data/dtaCountries';
+import { PENSION_TYPE_OPTIONS } from '../../data/pensionTypes';
+import PensionTreatyNotice from '../common/PensionTreatyNotice';
 import { getExchangeRate, type ExchangeRateResult } from '../../services/exchangeRateService';
 import { isForeignIncomeTaxable } from '../../utils/foreignIncomeCalculations';
 import { RULES_TAX_YEAR } from '../../config/taxRules';
-
-const PENSION_TYPE_OPTIONS: { value: PensionType; label: string; description: string }[] = [
-  { value: 'government_service', label: 'Government / Military Service Pension', description: 'Pension paid for service to a government or armed forces (e.g. Australian Defence Force, UK civil service)' },
-  { value: 'social_security', label: 'Social Security Payment', description: 'Government social security or national insurance benefit (e.g. US Social Security)' },
-  { value: 'private_occupational', label: 'Private / Occupational Pension', description: 'Employer-sponsored pension or superannuation fund (e.g. Australian superannuation)' },
-  { value: 'aged_state_pension', label: 'Age / State Pension', description: 'Government welfare pension based on age (e.g. Australian Age Pension, UK State Pension)' },
-  { value: 'annuity', label: 'Annuity', description: 'Regular payments from a private annuity contract' },
-  { value: 'other_pension', label: 'Other Pension', description: 'Other pension or retirement income not listed above' },
-];
 
 const ForeignIncomeStep: React.FC<FreelancerStepProps> = ({
   formData,
@@ -177,7 +169,7 @@ const ForeignIncomeStep: React.FC<FreelancerStepProps> = ({
   // Taxability preview: the same engine the results use (residency, LTR, DTA pension
   // exemptions, earned date, remittance year, residency in the year earned).
   const isEntryTaxable = (entry: ForeignIncomeEntry): { taxable: boolean; reason: string; dtaPensionExempt?: boolean; dtaArticle?: string } => {
-    const t = isForeignIncomeTaxable(entry, formData.isThaiResident, formData.visaType);
+    const t = isForeignIncomeTaxable(entry, formData.isThaiResident, formData.visaType, formData.isThaiNational ?? false);
     return { taxable: t.isTaxable, reason: t.reason, dtaPensionExempt: t.dtaPensionExempt, dtaArticle: t.dtaExemptionArticle };
   };
 
@@ -511,30 +503,17 @@ const ForeignIncomeStep: React.FC<FreelancerStepProps> = ({
                           </p>
                         )}
 
-                        {/* DTA pension exemption notice */}
-                        {entry.pensionType && entry.country && (() => {
-                          const exemption = getPensionDTAExemption(entry.country, entry.pensionType as PensionType);
-                          if (exemption) {
-                            return (
-                              <div className="p-3 border-2 border-desk">
-                                <p className="text-sm font-medium text-ink">
-                                  DTA Exempt — {exemption.dtaArticle}
-                                </p>
-                                <p className="text-xs text-ink mt-0.5">{exemption.note}</p>
-                              </div>
-                            );
-                          }
-                          if (entry.pensionType !== 'other_pension') {
-                            return (
-                              <div className="p-3 border border-ink/25">
-                                <p className="text-sm text-ink-soft">
-                                  This pension type is not DTA-exempt and is subject to Thai tax when remitted to Thailand. Foreign tax paid may be credited against Thai tax if a tax treaty applies.
-                                </p>
-                              </div>
-                            );
-                          }
-                          return null;
-                        })()}
+                        {/* How the paying country's treaty treats this pension (tax-data/2026/dta-pensions.json) */}
+                        {entry.pensionType && entry.country && (
+                          <PensionTreatyNotice
+                            idPrefix={entry.id}
+                            result={getPensionTreatyResult(entry.country, entry.pensionType, {
+                              isThaiNational: formData.isThaiNational ?? false,
+                            })}
+                            isThaiNational={formData.isThaiNational ?? false}
+                            onThaiNationalChange={(v) => setFormData({ ...formData, isThaiNational: v })}
+                          />
+                        )}
                       </div>
                     )}
                   </div>

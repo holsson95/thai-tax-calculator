@@ -287,3 +287,71 @@ describe('calculateForeignIncomeSummary', () => {
     expect(summary.effectiveForeignTaxRate).toBe(0);
   });
 });
+
+// Added 2026-11-28: treaty pension rules for 9 reviewed treaties
+// (tax-data/2026/dta-pensions.json). The member case that prompted it: a
+// government pension the treaty leaves to the home country was being taxed.
+describe('isForeignIncomeTaxable — DTA pension rules (dta-pensions.json)', () => {
+  const pension = (country: string, pensionType: ForeignIncomeEntry['pensionType']) =>
+    createForeignIncomeEntry({ country, isPension: true, pensionType, amountThb: 330_000, dateEarned: '2026-03-01' });
+
+  it('exempts a US government-service pension (Art. 21(2)), which the old 3-entry table missed', () => {
+    const r = isForeignIncomeTaxable(pension('United States', 'government_service'), true, 'regular');
+    expect(r.isTaxable).toBe(false);
+    expect(r.taxableAmount).toBe(0);
+    expect(r.dtaExemptionArticle).toBe('Article 21(2)');
+  });
+
+  it('exempts a Canadian private employment pension (Art. XVIII)', () => {
+    const r = isForeignIncomeTaxable(pension('Canada', 'private_occupational'), true, 'regular');
+    expect(r.isTaxable).toBe(false);
+    expect(r.dtaPensionExempt).toBe(true);
+  });
+
+  it('taxes a UK government pension for a Thai national (Art. 19(2)(b)) and says why', () => {
+    const r = isForeignIncomeTaxable(pension('United Kingdom', 'government_service'), true, 'regular', true);
+    expect(r.isTaxable).toBe(true);
+    expect(r.taxableAmount).toBe(330_000);
+    expect(r.reason).toMatch(/does not apply to Thai nationals/);
+  });
+
+  it('keeps a UK government pension exempt for a non-Thai national (default)', () => {
+    expect(isForeignIncomeTaxable(pension('United Kingdom', 'government_service'), true, 'regular').isTaxable).toBe(false);
+  });
+
+  it('taxes Norwegian and Polish government pensions (treaties do not exempt them)', () => {
+    expect(isForeignIncomeTaxable(pension('Norway', 'government_service'), true, 'regular').isTaxable).toBe(true);
+    expect(isForeignIncomeTaxable(pension('Poland', 'government_service'), true, 'regular').isTaxable).toBe(true);
+  });
+
+  it('counts an unclear case (Canada CPP) as taxable and says it is cautious', () => {
+    const r = isForeignIncomeTaxable(pension('Canada', 'social_security'), true, 'regular');
+    expect(r.isTaxable).toBe(true);
+    expect(r.reason).toMatch(/counted as taxable to be cautious/);
+  });
+
+  it('keeps the pension wording when residency in an earlier earning year is unsure', () => {
+    const entry = { ...pension('Canada', 'social_security'), dateEarned: '2025-03-01' };
+    const r = isForeignIncomeTaxable(entry, true, 'regular');
+    expect(r.isTaxable).toBe(true);
+    expect(r.reason).toMatch(/not sure whether you were in Thailand/);
+    expect(r.reason).toMatch(/does not clearly settle this pension type/);
+  });
+
+  it('still requires Thai residency first: a non-resident is not taxed whatever the treaty says', () => {
+    const r = isForeignIncomeTaxable(pension('Norway', 'government_service'), false, 'regular');
+    expect(r.isTaxable).toBe(false);
+  });
+
+  it('analyzeForeignIncome passes formData.isThaiNational through', () => {
+    const entry = pension('Australia', 'government_service');
+    const formData: FreelancerFormData = {
+      ...createDefaultFreelancerFormData(),
+      isThaiResident: true,
+      hasForeignIncome: true,
+      foreignIncomeEntries: [entry],
+    };
+    expect(analyzeForeignIncome(formData).taxableForeignIncome).toBe(0);
+    expect(analyzeForeignIncome({ ...formData, isThaiNational: true }).taxableForeignIncome).toBe(330_000);
+  });
+});

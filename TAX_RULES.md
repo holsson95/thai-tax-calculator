@@ -44,6 +44,77 @@ entry, and the pinned snapshot in the same reviewed commit.
 Also fixed: homepage table label "2025 Personal Income Tax Rates" → 2026, and PDF/file-name
 default tax year 2025 → `TAX_YEAR_CONFIG.CURRENT_TAX_YEAR` (2026). No calculation changed.
 
+## 2026-11-28 DTA pension pass — [`tax-data/2026/dta-pensions.json`](tax-data/2026/dta-pensions.json)
+
+Triggered by an expat Facebook-group post where the calculator taxed a government pension the
+member's treaty leaves to the home country. Each treaty's pension and government-service articles
+were read from the RD's official English PDFs (linked from rd.go.th/english/766.html), plus every
+accompanying protocol. **Applied to both calculators the same day (user-approved)**, see
+"Applied 2026-11-28" below.
+
+How each treaty treats a pension paid to a Thai tax resident (tax year 2026):
+
+| Country | Government-service pension | State / social security pension | Private / occupational pension | Key articles |
+|---|---|---|---|---|
+| UK | Exempt in TH (unless Thai national) | No treaty article → TH taxes, credit for UK tax | No treaty article → TH taxes, credit | 19(2), 23(3) |
+| Australia | Exempt in TH (unless Thai national) | TH only | TH only | 18, 19(2) |
+| USA | Exempt in TH (unless Thai national) | **Exempt in TH** (US only) | TH only | 20, 21(2) |
+| Canada | **Exempt in TH** | Unclear (CPP/OAS may not be "for past employment") | **Exempt in TH** (Canada only) | XVIII, XXI |
+| Germany | Exempt in TH (no nationality exception) | Unclear (statutory Rente) | TH taxes; DE may tax if a German enterprise deducted it → credit | 18, 22(3) |
+| Norway | **TH only** (not exempt) | TH only | TH only | 18(1) |
+| Poland | TH taxes, credit for Polish tax (MLI Option C from 2023; exempt up to 2022) | No treaty article | No treaty article | 18, 21 + MLI 5(6) |
+| Sweden | Exempt in TH (unless Thai national) | Both may tax → TH credit | Both may tax → TH credit | 18(2), 21, 23(2) |
+| Austria | Exempt in TH (unless Thai national) | Unclear | TH taxes; AT may tax if borne by an Austrian enterprise | 18, 19(3) |
+
+What this means for the current code (`src/data/dtaCountries.ts` `PENSION_DTA_EXEMPTIONS`):
+- The 3 existing records (UK/AU government, US social security) are **correct**, but none applies
+  the "not if the recipient is a Thai national" exception (UK, AU, US).
+- **Missing exemptions the treaties grant:** US government-service pensions (Art. 21(2)); all
+  Canadian employment pensions (Art. XVIII); German, Swedish and Austrian government pensions.
+- The UI line "This pension type is not DTA-exempt and is subject to Thai tax" is wrong for
+  Canadian private pensions.
+- Norway and Poland government pensions are correctly NOT exempt — don't add them.
+- Open interpretation questions, deliberately not resolved: CPP/OAS (Canada), the German
+  statutory pension, the Austrian statutory pension, Swedish public pensions, IRA/401(k)
+  distributions. These need an official statement before being hard-coded.
+- Norway signed a new treaty on 15 Oct 2026; not in force for 2026. Re-check when it is.
+
+**Applied 2026-11-28 (user-approved, tested).** `PENSION_DTA_EXEMPTIONS` (3 records) was replaced by
+`PENSION_TREATIES` in `src/data/dtaCountries.ts`, one entry per country above, with treatments that
+must equal the registry (`src/data/__tests__/dtaPensions.test.ts`). Behaviour changes:
+- Annual wizard: the new exemptions above apply; a new "I am a Thai national" answer
+  (`FreelancerFormData.isThaiNational`) removes the UK/AU/US/SE/AT government-pension exemption;
+  the pension notice now says exempt / taxable / unclear / not reviewed, with the article.
+- Foreign income calculator: pension transfers now ask for the paying country and pension type and
+  apply the same rules (before this, every pension transfer was counted in full). Nationality
+  "Thailand" was added to the nationality list and drives the Thai-national exception. Unclear cases
+  are counted in full with status "uncertain"; a `pension_treaty` flag shows when a pension's
+  treaty answer is missing, unclear or not reviewed.
+- Unchanged: unclear and not-reviewed cases stay taxable (cautious); foreign tax credits,
+  allowances and the expense deduction are untouched.
+
+### Open research: 5 pension questions the treaty texts don't settle
+
+Each is currently counted as **taxable** (status `unclear`). To resolve one, find an official
+statement (tax authority guidance, ruling, competent-authority agreement or the RD), record it in
+`dta-pensions.json`, then change the treatment in `PENSION_TREATIES`. The agreement test will fail
+until both match.
+
+1. **Canada CPP and OAS** (Arts. XVIII/XXI): are they pensions "for past employment" (Canada-only)
+   or other income (both may tax)? Where to look: CRA guidance for non-residents receiving CPP/OAS
+   in treaty countries; the CRA NR4 / Part XIII rates table for Thailand.
+2. **German statutory pension, Deutsche Rentenversicherung** (Art. 18(2)): is it paid "out of funds
+   created by" the state (exempt in Thailand)? Where to look: BMF/BZSt guidance on DBA Thailand;
+   the Finanzamt Neubrandenburg (non-resident pensioners) practice for Thailand.
+3. **Austrian statutory pension, PVA** (Arts. 18 / 19(3)): employment pension (Thailand taxes) or
+   government pension (exempt)? Where to look: Austrian BMF DBA Thailand guidance or EAS rulings.
+4. **Swedish public pension, allmän pension** (Arts. 18(2) / 21): government pension (exempt) or
+   other income (both may tax)? Where to look: Skatteverket guidance on SINK and Thailand.
+5. **US IRA / 401(k) withdrawals** (Art. 20(1)): "pensions ... in consideration of past employment"?
+   Where to look: IRS Technical Explanation of the US–Thailand treaty; IRS Publication 901.
+
+Also pending: the new Norway–Thailand treaty (signed 15 Oct 2026), not yet in force.
+
 ## ✅ 3 confirmed calculation bugs — fixed 2026-09-07 (user-approved, tested)
 
 A follow-up verification pass **confirmed** three real bugs found in the
@@ -168,7 +239,7 @@ does not always mean the exact document text was quoted from the fetch.
 | Remittance rule start | 2024-01-01 | Order **Por. 161/2566**; clarified by **Por. 162/2566** (pre-2024 income stays under old rule) | Mahanakorn Partners + KPMG (secondary, convergent) | ✅ Yes |
 | Foreign tax credit formula | min(foreign tax, Thai tax on same income) | Requires a DTA | **US-Thailand treaty, Article 25(2)** (primary text, direct quote) | ✅ Yes |
 | DTA country count | 61 | Countries with a full income-tax DTA in force; Saudi Arabia's agreement is air-transport only and is not counted. Checked name by name 2026-11-25 | rd.go.th/english/766.html (primary, live table) | ✅ Yes |
-| DTA pension exemptions | Country/pension-type specific | Government/social-security pensions often source-only; **ordinary private pensions can be the OPPOSITE (residence-only)** — don't overgeneralize "pensions are exempt" | US-Thailand treaty Art. 20-21 (primary text) | ✅ Yes (mechanism + 1 example country) |
+| DTA pension exemptions | Country/pension-type specific | Government/social-security pensions often source-only; **ordinary private pensions can be the OPPOSITE (residence-only)**; Canada makes private pensions source-only; Norway makes even government pensions residence-only — don't overgeneralize. Per-country detail: [`dta-pensions.json`](tax-data/2026/dta-pensions.json) | RD official English treaty texts (primary), 9 countries read 2026-11-28 | ✅ Yes for UK, AU, US, CA, DE, NO, PL, SE, AT (open interpretation items flagged) |
 | LTR foreign-income exemption | 3 visa categories exempt | **Corrected wording**: exemption applies to remitted income specifically, not "regardless of remittance" as previously stated | **Royal Decree No. 743 B.E. 2565, Section 5** (primary, full text read via BOI) | ✅ Yes |
 | LTR Highly Skilled 17% flat rate | 17% on Thai salary income | Highly-Skilled Professional LTR only (not SMART visa); employer must be in a targeted/BOI/EEC industry | **Royal Decree No. 743 B.E. 2565, Sections 3-4** (primary, full text read via BOI) | ✅ Yes — resolves what was the single largest gap in the registry |
 
