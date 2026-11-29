@@ -1,7 +1,7 @@
 {
   "category": "foreign-income",
   "tax_year": 2026,
-  "last_reviewed": "2026-11-19",
+  "last_reviewed": "2026-11-28",
   "description": "Foreign-sourced income remittance rules, DTA foreign tax credit logic, and LTR visa-related exemptions/flat rates.",
   "rules": [
     {
@@ -234,6 +234,43 @@
       "last_verified": "2026-11-19",
       "verification_notes": "Status only; check the Royal Gazette (ratchakitcha.soc.go.th) before changing is_law.",
       "used_in": "src/config/remittanceRules.ts (Phase 2)"
+    },
+    {
+      "id": "foreign-pension-expense-deduction",
+      "rule": "Expense deduction on remitted foreign pensions (Section 40 category of a foreign pension)",
+      "value": {
+        "government_service": "section_40_1_standard_deduction",
+        "private_occupational": "section_40_1_standard_deduction",
+        "social_security": "unclear",
+        "aged_state_pension": "unclear",
+        "annuity": "section_40_3_no_flat_deduction"
+      },
+      "rule_text": {
+        "PND90 guide 2024, No. 1 item 1": "Section 40(1) income includes your salary, wage, per diem, bonus, bounty, gratuity, pension, rent allowance, employer-provided rent-free lodging, debt liability paid by your employer, and any money, property or benefit you received in connection to your employment.",
+        "PND90 guide 2024, No. 1 item 5": "Enter allowable expenses equal to 50% of the amount stated in item 4. but not exceeding 100,000 baht.",
+        "PND90 guide 2024, No. 1 item 4": "Enter the balance of item 1. minus item 2., plus item 3. (item 1 = Section 40(1) income, item 2 = provident/GPF/teacher-fund contributions and included severance pay, item 3 = Section 40(2) income)",
+        "PND90 guide 2024, No. 2 items 1-2": "If you have income from annuity, or income derived from a will, juristic act, or court decision, specify the type of income ... For incomes from copyright, goodwill or any other rights of similar nature, you may choose to deduct allowable expenses which are equal to 50% ... (no expense line for annuities)",
+        "Foreign-sourced income declaration (2026 edition)": "No.1 Assessable Income Under Section 40 (1) (2): 1. Section 40 (1) Salary, Wage... Country... Tax year of foreign-sourced income earned... Income remitted into Thailand. | No.2 Assessable Income Under Section 40 (3): 1. Annuities from wills, other juristic act, court order, etc."
+      },
+      "conditions": "Applies to foreign pension income that is assessable in Thailand (remitted by a resident, earned 2024+, not exempted by a treaty: see dta-pensions.json). (1) A pension for past employment (government service or employer/occupational scheme) is Section 40(1) income. Remitted foreign 40(1) income is declared by Section 40 category on the RD's foreign-sourced income schedule and carried into PND90 'No. 1 Assessable Income Under Section 40 (1) (2)', where the standard expense deduction is 50% of (40(1) + 40(2) income) with a cap of 100,000 THB. The cap is ONE cap shared with all Thai salary and 40(2) fee income, not a separate 100,000 for the pension; each spouse filing jointly has their own cap. (2) Annuities 'from wills, other juristic act, court order' are Section 40(3); the guide gives no flat expense deduction for them (the 50% option in No. 2 is only for copyright/goodwill). (3) Foreign state / social-security pensions (UK State Pension, Australian Age Pension, CPP/OAS, German Rente, etc.): the guide lists 'pension' in 40(1) without qualifying who pays it, but the sentence ends 'in connection to your employment' and no RD text found says which category a foreign state pension is. Left unclear. (4) Separate from this: the 65+ income exemption of up to 190,000 THB (guide p.7) applies to total income and is already in the annual calculator as SENIOR_ALLOWANCE.",
+      "source": {
+        "label": "Thai Revenue Department — Guide to Personal Income Tax Return 2024 (PND90), pp. 7-8; and RD 'Income Declaration for Foreign-Sourced Income' schedule (English, 2026 edition)",
+        "url": "https://www.rd.go.th/fileadmin/download/english_form/2024/GUIDE_90_67_Complete.pdf",
+        "related_urls": [
+          "https://www.rd.go.th/fileadmin/download/english_form/2026/incomeforeign_eng_040869.pdf",
+          "https://www.rd.go.th/fileadmin/download/english_form/2025/income_eng_2568_02.pdf"
+        ],
+        "sha256": {
+          "GUIDE_90_67_Complete.pdf": "3a5178710db47d9c10eb9695b6d42d7ab9e618e10c86a756f1a039faa2a8f5b7",
+          "incomeforeign_eng_040869.pdf": "622144dc88ff34fe41a310a3f76e6761ce3ff62714eaeefd8d0d350a61986852",
+          "income_eng_2568_02.pdf": "9d9ff9ba5d5355a93b95cb026a2521185a30c9f1911ffa1ec9ea19b33cbaead8"
+        },
+        "primary": true
+      },
+      "tax_year_of_source": "Guide: tax year 2024 (latest English PND90 guide on rd.go.th). Schedule: 2026 edition (file dated 04/08/2569); the 2025 edition has identical content.",
+      "verified": "partial",
+      "verification_notes": "2026-11-28: text read from the RD-hosted PDFs (pypdf text layer). Employment pensions (40(1)) and annuities (40(3)) are supported by primary RD text. State/social-security pensions are NOT settled: neither the guide nor the schedule names them, and no RD ruling was found (one extended web search returned only adviser blogs, which also place 'pensions' in 40(1) without distinguishing state pensions). The RD English Revenue Code page (rd.go.th/english/37749.html) still shows the pre-2017 Section 42 bis text (40%, 60,000 THB); it is an outdated translation, superseded by the 50% / 100,000 figure in the current guide and forms.",
+      "used_in": "NOT YET APPLIED. Currently neither calculator gives foreign income any expense deduction: src/utils/taxCalculations.ts calculateFreelancerTax computes getEffectiveDeduction from thaiIncomeEntries only; src/config/remittanceCalculator.ts applyThaiExpenseDeductionsToForeignIncome = false. Both therefore overstate tax on assessable employment pensions by up to 100,000 THB of taxable income (less if Thai 40(1)/40(2) income already uses the cap)."
     }
   ]
 }

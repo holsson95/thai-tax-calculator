@@ -9,26 +9,28 @@
       "id": "standard-deduction-rate",
       "rule": "Standard expense deduction rate (employment income, Section 40(1))",
       "value": 0.50,
-      "conditions": "Applies to salary/employment income (Section 40(1)), capped at MAX_STANDARD_DEDUCTION.",
+      "conditions": "50% of (Section 40(1) + Section 40(2) income, after the No. 1 item 2 fund contributions), capped at 100,000 THB in total for both categories; each spouse filing jointly has their own cap.",
       "source": {
-        "label": "PwC Tax Summaries — Thailand Individual Deductions (via the brackets/allowances research pass)",
-        "url": "https://taxsummaries.pwc.com/thailand/individual/deductions"
+        "label": "Thai Revenue Department — Guide to Personal Income Tax Return 2024 (PND90), No. 1 item 5 (p.7)",
+        "url": "https://www.rd.go.th/fileadmin/download/english_form/2024/GUIDE_90_67_Complete.pdf",
+        "primary": true
       },
-      "verified": false,
-      "verification_notes": "Confirmed via reputable secondary source with named legal basis (Amendment Act No. 44, effective 2017), but no working primary RD page located.",
+      "verified": true,
+      "verification_notes": "Confirmed via reputable secondary source with named legal basis (Amendment Act No. 44, effective 2017), but no working primary RD page located. | 2026-11-28: VERIFIED against the primary RD PND90 2024 guide, No. 1 item 5: 'Enter allowable expenses equal to 50% of the amount stated in item 4. but not exceeding 100,000 baht.' (item 4 = 40(1) income minus fund contributions, plus 40(2) income). Value unchanged.",
       "used_in": "src/types/taxForm.ts:233,73 (STANDARD_DEDUCTION_RATE)"
     },
     {
       "id": "max-standard-deduction",
       "rule": "Standard expense deduction cap",
       "value": 100000,
-      "conditions": "Caps the 50% standard deduction on employment income (Section 40(1)).",
+      "conditions": "50% of (Section 40(1) + Section 40(2) income, after the No. 1 item 2 fund contributions), capped at 100,000 THB in total for both categories; each spouse filing jointly has their own cap.",
       "source": {
-        "label": "PwC Tax Summaries — Thailand Individual Deductions",
-        "url": "https://taxsummaries.pwc.com/thailand/individual/deductions"
+        "label": "Thai Revenue Department — Guide to Personal Income Tax Return 2024 (PND90), No. 1 item 5 (p.7)",
+        "url": "https://www.rd.go.th/fileadmin/download/english_form/2024/GUIDE_90_67_Complete.pdf",
+        "primary": true
       },
-      "verified": false,
-      "verification_notes": "Same sourcing status as standard-deduction-rate.",
+      "verified": true,
+      "verification_notes": "Same sourcing status as standard-deduction-rate. | 2026-11-28: VERIFIED against the primary RD PND90 2024 guide, No. 1 item 5: 'Enter allowable expenses equal to 50% of the amount stated in item 4. but not exceeding 100,000 baht.' (item 4 = 40(1) income minus fund contributions, plus 40(2) income). Value unchanged.",
       "used_in": "src/types/taxForm.ts:234,74 (MAX_STANDARD_DEDUCTION); src/config/taxConfig.ts:163 (DEDUCTION_CAPS.SALARY_EXPENSE_CAP)"
     },
     {

@@ -36,7 +36,7 @@ entry, and the pinned snapshot in the same reviewed commit.
 |---|---|---|
 | All 8 PIT brackets | **Now verified.** RD's Thai rate table states it applies from tax year 2560 (2017) onward (Section 12, Amendment Act No. 44); no later change found. | https://www.rd.go.th/59670.html |
 | Personal 60,000 / spouse 60,000 / parent 30,000 / 65+ exemption 190,000 | Values match RD's primary summary table, **but that table is for tax year 2560** — still unverified *for 2026*. | https://www.rd.go.th/59674.html |
-| 50% / 100,000 standard deduction, 25,000 health insurance cap | Not found on readable RD pages — **still unverified** (secondary only). | — |
+| 50% / 100,000 standard deduction, 25,000 health insurance cap | Standard deduction: **verified 2026-11-28** from the RD PND90 2024 guide, No. 1 item 5. Health insurance cap: still unverified (secondary only). | — |
 | Foreign income (Por. 161/162) | Order text and RD Legal Affairs Q&A (Jan 2024) read directly: residency tested in the year income arises; principal not assessable; capital gains = realised gain per transaction; mixed funds = taxpayer self-assesses (no ordering rule); FX at remittance date; FTC via DTA. | Por. 161 consolidated text; RD Q&A PDF — see `tax-data/2026/foreign-income.json` |
 | Proposed same-year/next-year remittance exemption | **Not law** as of the latest sources found (July 2026). Recorded with `is_law: false`. | secondary only |
 | SSO cap 10,500 | Registry says 10,500 applies from 2026 (9,000 for 2024–2025). Code comment claiming "confirmed for 2025" was wrong and has been corrected; value unchanged. | BDO (secondary) |
@@ -115,6 +115,55 @@ until both match.
 
 Also pending: the new Norway–Thailand treaty (signed 15 Oct 2026), not yet in force.
 
+## 2026-11-28 Expense deduction on foreign pensions — [`foreign-income.json#foreign-pension-expense-deduction`](tax-data/2026/foreign-income.json)
+
+**Question:** does an assessable foreign pension get the Section 40(1) standard expense deduction
+(50%, max 100,000 THB)? **Status: researched; NOT yet applied to the calculators.**
+
+Primary sources, read 2026-11-28 (hashes in the registry):
+- RD [PND90 guide 2024](https://www.rd.go.th/fileadmin/download/english_form/2024/GUIDE_90_67_Complete.pdf), p.7:
+  "Section 40(1) income includes your salary, wage, … gratuity, **pension**, … and any money,
+  property or benefit you received in connection to your employment." No. 1 item 5: "allowable
+  expenses equal to 50% of the amount stated in item 4. but not exceeding 100,000 baht"
+  (item 4 = 40(1) income minus fund contributions, plus 40(2) income).
+- RD [foreign-sourced income declaration, 2026 edition](https://www.rd.go.th/fileadmin/download/english_form/2026/incomeforeign_eng_040869.pdf):
+  remitted foreign income is declared by Section 40 category. Foreign 40(1) income goes in "No.1
+  Assessable Income Under Section 40 (1) (2)", the section where the 50% deduction is taken.
+  "Annuities from wills, other juristic act, court order" go in No.2, Section 40(3).
+
+| Pension type | Section | Expense deduction | Confidence |
+|---|---|---|---|
+| Government service pension (when not treaty-exempt) | 40(1) | 50%, cap 100,000 shared with Thai salary/fees | Primary text |
+| Employer / occupational pension | 40(1) | same | Primary text |
+| Annuity (purchased / under a contract) | 40(3) | none (the 50% option in No. 2 is only for copyright/goodwill) | Primary text |
+| State / social-security pension (UK State Pension, AU Age Pension, CPP/OAS, German Rente…) | **unclear** | 40(1) list says "pension" without naming the payer, but no RD text classifies a foreign state pension | Open |
+
+Things to know:
+- **One shared cap.** The 100,000 THB is a single cap for all 40(1) + 40(2) income. A pensioner
+  with Thai salary or fees already over 200,000 THB gains nothing extra. Each spouse filing jointly
+  has their own cap.
+- The RD's English Revenue Code page (rd.go.th/english/37749.html) still shows the pre-2017 Section
+  42 bis text (40%, 60,000). That translation is outdated, so don't use it.
+- The same guide verifies `standard-deduction-rate` (0.5) and `max-standard-deduction` (100,000)
+  from a primary source; both are now `verified: true` (values unchanged).
+
+**Current behaviour (documented, unchanged):** neither calculator gives foreign income any expense
+deduction. `calculateFreelancerTax` in `src/utils/taxCalculations.ts` computes the deduction from
+`thaiIncomeEntries` only, and `REMITTANCE_CALCULATOR_CONFIG.applyThaiExpenseDeductionsToForeignIncome`
+is `false`. For an assessable employment pension this overstates taxable income by up to 100,000 THB
+(about 5,000 to 25,000 THB of tax at the 5% to 25% brackets).
+
+**Proposed change (awaiting approval):**
+1. Annual calculator: include taxable foreign entries with `pensionType` `government_service` or
+   `private_occupational` in the 40(1) base for the 50%/100,000 deduction (one shared cap).
+2. Remittance calculator: the same for `pension` transfers with those types. Keep the flag off for
+   other income types.
+3. `social_security`, `aged_state_pension`, `other_pension` and a missing type: no deduction, as now,
+   with a note that the classification is unclear. `annuity`: no deduction (40(3)).
+4. Tests: a single employment pension; a pension plus a Thai salary that already hits the cap; a
+   state pension (unchanged); an annuity (unchanged); a treaty-exempt pension (unchanged).
+5. Articles, FAQs and methodology: say which pensions get the deduction, and update the dates.
+
 ## ✅ 3 confirmed calculation bugs — fixed 2026-09-07 (user-approved, tested)
 
 A follow-up verification pass **confirmed** three real bugs found in the
@@ -182,7 +231,7 @@ does not always mean the exact document text was quoted from the fetch.
 
 | Rule | Value | Conditions | Source | Verified |
 |---|---|---|---|---|
-| Standard deduction (40(1)) | 50%, capped 100,000 THB | Employment income | PwC (secondary) | ❌ No |
+| Standard deduction (40(1)) | 50%, capped 100,000 THB | One cap for 40(1) + 40(2) income together | RD PND90 guide 2024, No. 1 item 5 (primary) | ✅ Yes (2026-11-28) |
 | Rental (40(5)) | 30% flat in app | RD's table actually varies by property type: houses/vehicles 30%, agricultural land 20%, non-agricultural land 15%, other 10% — app only models the 30% case | **RD Guide to PND90, Appendix Table A** (primary, fetched) | ✅ Yes (primary), but incomplete modeling |
 | Liberal profession 40(6) default | 30% | RD's official list is only 6 professions: legal, medical, engineering, architecture, accounting, fine arts | RD Guide to PND90, p.14-15 (primary) | ✅ Yes |
 | **Contractor 40(7)** | **FIXED: was 40%, now 60%** | Direct quote from RD's own 2021 PND90 guide: "...checking the '60 percent' box..."; corroborated by 2 independent secondary sources, no disagreement | RD Guide to PND90 (primary, quoted) + thailand.go.th + Sherrings | ✅ Yes — fixed 2026-09-07, was a live bug affecting real users |
