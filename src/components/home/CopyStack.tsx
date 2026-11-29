@@ -202,10 +202,15 @@ const CopyStack: React.FC = () => {
                     </ul>
                     <div className="flex flex-wrap items-center gap-x-5">
                       <SheetAction to="/foreign-income-tax-calculator/">Estimate tax on money you remit</SheetAction>
-                      <Link to="/articles/foreign-income-thailand-tax/" className="mt-6 text-[15px] font-semibold underline">
-                        Read the foreign income guide
+                      <Link to="/tax-free-remittance-calculator/" className="mt-6 text-[15px] font-semibold underline">
+                        How much can I bring in tax-free?
                       </Link>
                     </div>
+                    <p className="mt-3 text-[15px]">
+                      <Link to="/articles/foreign-income-thailand-tax/" className="font-semibold underline">
+                        Read the foreign income guide
+                      </Link>
+                    </p>
                     <p className="mt-4 text-[11px] text-ink-soft">
                       Source:{' '}
                       <a

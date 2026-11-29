@@ -102,6 +102,13 @@ const HomePage: React.FC = () => {
               Living in Thailand or earning income from abroad? Calculate your Thai income tax in minutes,
               with rates backed by official Revenue Department sources.
             </p>
+            <Link
+              to="/tax-free-remittance-calculator/"
+              className="group mt-6 inline-flex items-center gap-2 border-b-2 border-white/40 pb-0.5 text-[17px] font-semibold text-white transition-colors hover:border-white"
+            >
+              How much can I bring into Thailand tax-free?
+              <ArrowIcon className="h-4 w-4 shrink-0 transition-transform group-hover:translate-x-0.5" />
+            </Link>
             <p className="mt-6 text-xs text-white/75">
               Last updated: <time dateTime={PAGE_LAST_UPDATED.home}>{formatDisplayDate(PAGE_LAST_UPDATED.home)}</time>
               {' '}· Estimates only, not tax advice
