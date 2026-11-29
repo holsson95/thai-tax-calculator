@@ -5,6 +5,9 @@ calculator, where it comes from, and whether that source has been independently
 verified. It exists so no tax rule in this codebase is ever "just known" — every
 row below either has a real citation or is explicitly flagged as needing one.
 
+Rules sourced only from tax-advisor sites, and interpretations no official text settles, are listed
+in [ADVISOR_QUESTIONS.md](ADVISOR_QUESTIONS.md) to take to a partner tax advisor.
+
 **Machine-readable detail lives in [`/tax-data/2026/`](tax-data/2026/)** — one
 JSON file per category, each entry carrying `value`, `conditions`, `source`,
 `verified`, `verification_notes`, and `used_in` (exact file/line in `src/`).

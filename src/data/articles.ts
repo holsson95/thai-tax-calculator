@@ -2934,7 +2934,7 @@ Once you qualify as UK non-resident, you are no longer taxed by the UK on most f
 
 ### Notifying HMRC
 
-Notify HMRC of your departure using **form P85** (available at gov.uk). This starts the process of adjusting your UK tax position. You should also apply for an NT (no tax) PAYE code if you receive a UK salary or private pension to stop UK withholding at source.
+Notify HMRC of your departure using **form P85** (available at gov.uk). This starts the process of adjusting your UK tax position.
 
 ---
 
@@ -2972,9 +2972,8 @@ The UK and Thailand have a DTA that covers most income types. The key provisions
 The UK State Pension is taxable in Thailand for Thai tax residents. No article of the UK-Thailand treaty covers it, so it is treated as ordinary foreign pension income remitted to Thailand.
 
 **Practical steps:**
-1. Apply to HMRC for a **gross payment arrangement** (NT code) so the UK pays the State Pension without deducting UK income tax
-2. Declare the full State Pension amount on your Thai PND 90 return each year
-3. Apply personal allowances and the standard tax calculation — most retirees with only modest additional income will pay little or no Thai tax after allowances. The Revenue Department has not said whether the State Pension gets the 50% Section 40(1) expense deduction that a workplace pension gets, so our calculators leave it off
+1. Declare the full State Pension amount on your Thai PND 90 return each year
+2. Apply personal allowances and the standard tax calculation — most retirees with only modest additional income will pay little or no Thai tax after allowances. The Revenue Department has not said whether the State Pension gets the 50% Section 40(1) expense deduction that a workplace pension gets, so our calculators leave it off
 
 For full details on UK and other foreign pension taxation, see the foreign pension income article.
 
@@ -2996,15 +2995,11 @@ If you own rental property in the UK while living in Thailand:
 
 Notify HMRC of your departure and estimated date of leaving. This triggers a review of your UK tax position.
 
-### 2. Apply for NT (No Tax) Codes
-
-If you receive a UK salary, pension, or investment income, apply for PAYE NT codes so payments are made gross. This avoids the need to reclaim UK withholding tax.
-
-### 3. Register as a Non-Resident Landlord
+### 2. Register as a Non-Resident Landlord
 
 If you own UK rental property, register with HMRC's NRL scheme before leaving. Without this, letting agents must withhold 20% of gross rent.
 
-### 4. Review Your National Insurance Position
+### 3. Review Your National Insurance Position
 
 Once you leave the UK, you stop automatically building State Pension entitlement. You can make **voluntary Class 2 NICs** from abroad at approximately £3.45 per week (2024/25 rate) — one of the best-value investments available to most UK expats. Check your NI record and State Pension forecast at the Government Gateway.
 
