@@ -8,9 +8,9 @@ const SITE_URL = 'https://mythaitaxes.com';
 export const TAX_FREE_REMITTANCE_PATH = '/tax-free-remittance-calculator/';
 
 export const TAX_FREE_REMITTANCE_META = {
-  title: 'How Much Can I Bring Into Thailand Tax-Free? Remittance Calculator | My Thai Taxes',
+  title: 'How Much Can I Bring Into Thailand Tax-Free? | My Thai Taxes',
   description:
-    'Find the most foreign income or pension you can bring into Thailand this year without Thai tax, with the 65+ exemption, pension expense deduction and treaty rules applied.',
+    'Find the most pension or foreign income you can bring into Thailand this year with no Thai tax. Applies the 65+ exemption, pension deduction and tax treaties.',
   canonicalUrl: `${SITE_URL}${TAX_FREE_REMITTANCE_PATH}`,
 };
 
