@@ -243,7 +243,9 @@ Two things follow directly from the statute's wording:
 
 ## How the Day Count Actually Works
 
-Every day you count needs to fall inside the same calendar year. Beyond that, the Revenue Code itself doesn't spell out precisely how to count a single day of arrival or departure — that finer point is Revenue Department practice rather than a codified statutory rule. Our [FAQ page](/faq) covers this in more detail and recommends counting conservatively: if in doubt, count any day you were physically present in Thailand, even briefly, as a full day toward the 180-day total.
+Every day you count needs to fall inside the same calendar year (Section 39: "Tax year means calendar year"). Beyond that, the Revenue Code doesn't say how a day of arrival or departure is counted, and we have not found Revenue Department guidance on it. The cautious approach is to count any day you were in Thailand, even briefly, as a full day toward the 180-day total.
+
+If your total is close to 180, the difference matters. The [180-day residency counter](/180-day-residency-counter/) adds up your stays and shows two counts: every day you were in Thailand, and whole days only. When they fall on different sides of 180, it tells you the result is too close to call.
 
 ## Worked Examples
 
@@ -251,9 +253,9 @@ These examples apply the statutory rule directly — no edge cases beyond what S
 
 **Example A — One continuous stay.** Someone arrives on January 1 and leaves on August 15 without leaving the country in between: roughly 227 days in a single stretch. That's well past 180 days on its own, so this person is a Thai tax resident for that calendar year.
 
-**Example B — Multiple trips, non-consecutive.** Someone spends February–April in Thailand (60 days), leaves, then returns for July–December (184 days). Total: 244 days across two separate stays. Because the law aggregates "a period or periods," these two trips add together — the gap between them doesn't reset anything. This person is a resident.
+**Example B — Multiple trips, non-consecutive.** Someone spends March and April in Thailand (61 days), leaves, then returns for July–December (184 days). Total: 245 days across two separate stays. Because the law aggregates "a period or periods," these two trips add together — the gap between them doesn't reset anything. This person is a resident.
 
-**Example C — Crossing the threshold mid-year.** Someone arrives January 1 and stays through the end of June — about 181 days — then leaves Thailand for the rest of the year. Once the running total reaches 180, residency for that calendar year is already determined; leaving afterward doesn't undo it. This person is a Thai tax resident for that year, even though they spent the second half of it elsewhere.
+**Example C — Crossing the threshold mid-year.** Someone arrives on 1 January 2026 and leaves on 3 July, then spends the rest of the year outside Thailand. That is 184 days counting the arrival and departure days, or 182 counting whole days only, so they pass 180 either way. Once the running total reaches 180, residency for that calendar year is already determined; leaving afterward doesn't undo it. This person is a Thai tax resident for 2026, even though they spent the second half of it elsewhere. Had they left on 30 June instead, the counts would be 181 and 179: too close to call.
 
 **Example D — The visa-length trap.** A visitor holds a visa that allows stays of up to 180 days per entry, and makes three separate entries during one calendar year — 70, 60, and 65 days — totaling 195 days in Thailand for the year. Staying under the per-entry limit each time doesn't matter: the 180-day tax-residency test looks at cumulative days in the calendar year, not at any single visa's stay allowance. This person crosses the tax-residency threshold even though no individual visit came close to it.
 
@@ -282,7 +284,7 @@ Whether you need to file a return, and at what income threshold, depends on your
 
 ## Once You Know Your Residency Status
 
-The examples above are for working out whether you cross the 180-day line. Once you've determined your residency status, you can use the [Annual Tax Calculator](/annual-tax/) to estimate your Thai tax liability and see how residency affects the treatment of your foreign income. The calculator asks a straightforward yes/no residency question rather than a full day count, so it's a tool for calculating tax once you've settled the residency question yourself — not for resolving a borderline day count like the ones in Examples B or D above.
+The examples above are for working out whether you cross the 180-day line. To count your own stays, use the [180-day residency counter](/180-day-residency-counter/). Once you know your residency status, the [Annual Tax Calculator](/annual-tax/) estimates your Thai tax and shows how residency affects the treatment of your foreign income.
 
 ## FAQs
 
@@ -303,7 +305,7 @@ Once your cumulative days in Thailand for that calendar year reach 180, you're a
 Only Thai tax residents can be taxed on foreign-sourced income, and only when it's remitted to Thailand. Non-residents are never taxed on foreign income. For residents, foreign income earned on or after 1 January 2024 is taxable when remitted, in any year — see [Transferring Money to Thailand: 2024 Tax Rules](/articles/transferring-money-to-thailand-tax-rules) for the full explanation.
     `,
     publishedAt: '2024-01-15',
-    updatedAt: '2026-09-08',
+    updatedAt: '2026-11-29',
     readTime: 7,
     category: 'Tax Basics',
     sources: [
@@ -2535,7 +2537,7 @@ Thailand uses a simple residency test: any person who spends 180 days or more in
 
 Key points:
 - Days are counted per calendar year (1 January to 31 December)
-- Partial days generally count as full days
+- The law does not say how arrival and departure days count; count them to be cautious (the [180-day counter](/180-day-residency-counter/) shows both counts)
 - The days do not need to be consecutive
 - Your visa type has no effect on your residency status
 
@@ -2654,7 +2656,7 @@ US citizens face the unique challenge of US citizenship-based taxation regardles
 | Pay tax abroad on the same income | Claim a DTA foreign tax credit |
     `,
     publishedAt: '2026-03-05',
-    updatedAt: '2026-11-24',
+    updatedAt: '2026-11-29',
     readTime: 8,
     category: 'International',
     sources: [
@@ -3195,7 +3197,7 @@ Thailand's personal income tax system is based on one straightforward test:
 
 > **If you spend 180 days or more in Thailand during a calendar year (January–December), you are a Thai tax resident for that year.**
 
-Days do not need to be consecutive. Partial days typically count as full days. The 180-day threshold is per calendar year, not per visa period.
+Days do not need to be consecutive. The law does not say how arrival and departure days are counted, so count them to be cautious; the [180-day residency counter](/180-day-residency-counter/) adds up your stays. The 180-day threshold is per calendar year, not per visa period.
 
 ### The DTV and the 180-Day Overlap
 
@@ -3369,7 +3371,7 @@ If you earn significant foreign income, have income from multiple countries, or 
 The DTV is an excellent long-stay option for many people — but it is not a tax shelter. Manage your day count and remittances carefully, and you can often minimise or eliminate Thai tax obligations legally. Cross 180 days without planning, and your tax position changes materially.
     `,
     publishedAt: '2026-04-15',
-    updatedAt: '2026-11-24',
+    updatedAt: '2026-11-29',
     readTime: 13,
     calculatorCta: REMITTANCE_CALCULATOR_CTA,
     category: 'International',

@@ -324,7 +324,12 @@ const ForeignIncomeCalculator: React.FC<ForeignIncomeCalculatorProps> = ({ onEst
                       : `Non-resident (under ${TAX_RULES.residencyDays.value} days)`}
                   </span>
                 ) : (
-                  <span className="text-ink-mute">Total days in the calendar year, all trips combined.</span>
+                  <span className="text-ink-mute">
+                    Total days in the calendar year, all trips combined. Not sure?{' '}
+                    <a href="/180-day-residency-counter/" target="_blank" rel="noopener" className="underline underline-offset-2 hover:text-ink">
+                      Count them
+                    </a>
+                  </span>
                 )}
               </p>
             </div>

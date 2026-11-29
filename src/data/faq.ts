@@ -103,7 +103,7 @@ export const faqData: FAQCategory[] = [
     items: [
       {
         question: 'How is tax residency determined in Thailand?',
-        answer: 'You are considered a Thai tax resident if you spend 180 days or more in Thailand during a calendar year. The days do not need to be consecutive. Partial days are generally counted as full days.',
+        answer: 'You are considered a Thai tax resident if you spend 180 days or more in Thailand during a calendar year. The days do not need to be consecutive. The law does not say how arrival and departure days are counted, so count them to be cautious. The 180-day residency counter adds up your stays.',
         relatedArticleSlug: 'understanding-thai-tax-residency',
         sourceId: 'rd-section-41',
       },
@@ -133,7 +133,7 @@ export const faqData: FAQCategory[] = [
       },
       {
         question: 'What counts as a "day" in Thailand for the 180-day rule?',
-        answer: 'A partial day — any day on which you were physically present in Thailand, even briefly — generally counts as a full day. Both your arrival day and your departure day typically count. For example, arriving on January 15 and departing on July 15 would count 181 days. There is no precise statutory definition of a "day" in the Revenue Code, but Revenue Department practice is to count any calendar day on which you were present. To be conservative, count every day on which you were physically in Thailand at any point.',
+        answer: 'Section 41 of the Revenue Code counts days "staying in Thailand" but does not say how a part day, such as your arrival or departure day, is counted, and we have not found Revenue Department guidance on it. The cautious approach is to count every calendar day on which you were in Thailand at any time. For example, arriving on 15 January and leaving on 15 July 2026 is 182 days counted that way, or 180 counting whole days only. Our 180-day residency counter shows both counts and tells you when the answer depends on which one applies.',
         relatedArticleSlug: 'understanding-thai-tax-residency',
         sourceId: 'rd-section-41',
       }

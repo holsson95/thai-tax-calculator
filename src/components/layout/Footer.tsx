@@ -21,6 +21,7 @@ const Footer: React.FC = () => {
         ['/monthly-withholding/', 'Monthly withholding'],
         ['/foreign-income-tax-calculator/', 'Foreign income'],
         ['/tax-free-remittance-calculator/', 'Tax-free remittance'],
+        ['/180-day-residency-counter/', '180-day counter'],
       ],
     },
     {

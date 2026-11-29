@@ -76,11 +76,20 @@ const TaxFreeRemittanceCalculator: React.FC = () => {
               onChange={(e) => set('daysInThailand', Math.min(366, toNumber(e.target.value)))}
             />
             <p className={hintCls}>
-              {input.daysInThailand > 0
-                ? input.daysInThailand >= TAX_RULES.residencyDays.value
-                  ? `Thai tax resident (${TAX_RULES.residencyDays.value}+ days)`
-                  : `Non-resident (under ${TAX_RULES.residencyDays.value} days)`
-                : 'Total days in the calendar year, all trips combined.'}
+              {input.daysInThailand > 0 ? (
+                input.daysInThailand >= TAX_RULES.residencyDays.value ? (
+                  `Thai tax resident (${TAX_RULES.residencyDays.value}+ days)`
+                ) : (
+                  `Non-resident (under ${TAX_RULES.residencyDays.value} days)`
+                )
+              ) : (
+                <>
+                  Total days in the calendar year, all trips combined. Not sure?{' '}
+                  <a href="/180-day-residency-counter/" target="_blank" rel="noopener" className="underline underline-offset-2 hover:text-ink">
+                    Count them
+                  </a>
+                </>
+              )}
             </p>
           </div>
           <div>

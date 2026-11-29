@@ -326,6 +326,7 @@ does not always mean the exact document text was quoted from the fetch.
 | Rule | Value | Conditions | Source | Verified |
 |---|---|---|---|---|
 | Thai tax residency | 180 days | Aggregate days per calendar year | **RD English page, Revenue Code §41** (primary, direct quote) | ✅ Yes |
+| Counting part days (arrival/departure) | Not settled | §41 and §39 do not say; no RD guidance found. The 180-day counter shows both counts | None (third-party guides only) | ❌ No: ADVISOR_QUESTIONS.md §2.10 |
 | PND94 threshold — single | 60,000 THB | Jan-Jun qualifying income | MBMG Group + Expat Tax Thailand | ❌ No |
 | PND94 threshold — married, spouse no income | 120,000 THB | Same | Same | ❌ No |
 | PND94 due date | Sept 30 (paper) | E-filing extension to ~Oct 8 depends on a renewable notification (currently valid through Jan 2027) | MBMG Group + Sherrings | ✅ Yes (paper date) |

@@ -55,8 +55,15 @@ const ResidencyStep: React.FC<FreelancerStepProps> = ({
 
       {/* Yes/No Residency Question */}
       <div className="mb-6">
-        <p className="text-sm font-medium text-ink-soft mb-3">
-          Did you stay more than 180 days in Thailand during this tax year?
+        <p className="text-sm font-medium text-ink-soft mb-1">
+          Did you stay 180 days or more in Thailand during this tax year?
+        </p>
+        <p className="text-xs text-ink-mute mb-3">
+          All stays in the calendar year count together. Not sure?{' '}
+          <a href="/180-day-residency-counter/" target="_blank" rel="noopener" className="underline underline-offset-2 hover:text-ink">
+            Count your days
+          </a>{' '}
+          (opens in a new tab).
         </p>
         <div className="flex gap-3">
           <button

@@ -1,7 +1,7 @@
 {
   "category": "residency",
   "tax_year": 2026,
-  "last_reviewed": "2026-09-07",
+  "last_reviewed": "2026-11-29",
   "description": "Thai tax residency threshold and related mid-year/VAT filing thresholds that depend on residency-adjacent status.",
   "rules": [
     {
@@ -15,7 +15,20 @@
       },
       "verified": true,
       "verification_notes": "Directly confirmed on RD's own English page, which states verbatim: 'Any person staying in Thailand for a period or periods aggregating 180 days or more in any tax year shall be deemed a resident of Thailand.' A genuine primary-source citation.",
-      "used_in": "src/config/taxConfig.ts:51 (TAX_THRESHOLDS.THAI_RESIDENCY_DAYS); src/utils/foreignIncomeCalculations.ts:262-264 (isThaiTaxResident)"
+      "used_in": "src/config/taxConfig.ts:51 (TAX_THRESHOLDS.THAI_RESIDENCY_DAYS); src/utils/foreignIncomeCalculations.ts:262-264 (isThaiTaxResident); src/utils/residencyDays.ts (countResidencyDays, the 180-day counter)"
+    },
+    {
+      "id": "residency-part-day-counting",
+      "rule": "How a part day (arrival or departure day) counts towards the 180 days",
+      "value": null,
+      "conditions": "Not settled. The 180-day counter shows two counts: every calendar day spent in Thailand at any time (cautious), and whole days only (arrival and departure days left out, except 1 January / 31 December when a stay runs across the year boundary). When they fall on different sides of 180 the result is 'too close to call'.",
+      "source": {
+        "label": "Thai Revenue Department (EN): Revenue Code Sections 39 and 41",
+        "url": "https://www.rd.go.th/english/37749.html"
+      },
+      "verified": false,
+      "verification_notes": "Read 2026-11-29: Section 41 says 'a period or periods aggregating 180 days or more in any tax year'; Section 39 says 'Tax year means calendar year.' Neither says how a part day is counted, nor mentions visa type. A web search found only third-party guides (which say any part day counts); no Revenue Department guidance. Open question: ADVISOR_QUESTIONS.md section 2, item 10.",
+      "used_in": "src/utils/residencyDays.ts; src/components/residency/ResidencyCounter.tsx; src/data/residencyCounterContent.ts; src/data/faq.ts"
     },
     {
       "id": "pnd94-threshold-single",
@@ -72,7 +85,12 @@
     {
       "id": "pnd94-qualifying-income-types",
       "rule": "Income types that trigger PND94 mid-year filing obligation",
-      "value": ["rental_40_5", "liberal_profession_40_6", "contractor_40_7", "business_sales_40_8"],
+      "value": [
+        "rental_40_5",
+        "liberal_profession_40_6",
+        "contractor_40_7",
+        "business_sales_40_8"
+      ],
       "conditions": "Only these four Section 40 categories count toward the PND94 Jan-Jun threshold check — salary (40(1)) and dividend income do not.",
       "source": {
         "label": "MBMG Group; Expat Tax Thailand",

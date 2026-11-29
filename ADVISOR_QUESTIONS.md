@@ -72,6 +72,10 @@ deduction) and say so on the page.
    Is there an accepted ordering method (first-in-first-out, pro rata) the RD will accept?
 9. **New Norway–Thailand treaty** (signed 15 Oct 2026): when in force, what does its pension
    article say?
+10. **Counting part days for the 180-day test** (Section 41): do the arrival and departure days
+    count as days "staying in Thailand"? Section 41 and Section 39 do not say, and no RD guidance
+    was found (2026-11-29). The 180-day counter shows both counts and calls a result that
+    depends on it "too close to call"; the FAQ and articles no longer state a rule.
 
 ## 3. Pages that cite advisor sources
 

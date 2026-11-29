@@ -17,6 +17,7 @@ import ThailandTax2026Page from './pages/ThailandTax2026Page';
 import NotFoundPage from './pages/NotFoundPage';
 import ForeignIncomeCalculatorPage from './pages/ForeignIncomeCalculatorPage';
 import TaxFreeRemittancePage from './pages/TaxFreeRemittancePage';
+import ResidencyCounterPage from './pages/ResidencyCounterPage';
 import FundingPage from './pages/FundingPage';
 import ThankYouPage from './pages/ThankYouPage';
 import AdminLeadsPage from './pages/AdminLeadsPage';
@@ -154,6 +155,7 @@ const App: React.FC = () => {
         <Route path="/annual-tax" element={<AnnualTaxRoute />} />
         <Route path="/foreign-income-tax-calculator" element={<ForeignIncomeCalculatorPage />} />
         <Route path="/tax-free-remittance-calculator" element={<TaxFreeRemittancePage />} />
+        <Route path="/180-day-residency-counter" element={<ResidencyCounterPage />} />
         <Route path="/articles" element={<ArticlesPage />} />
         <Route path="/articles/:slug" element={<ArticleDetailPage />} />
         <Route path="/faq" element={<FAQPage />} />
