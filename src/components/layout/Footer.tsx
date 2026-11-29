@@ -20,6 +20,7 @@ const Footer: React.FC = () => {
         ['/annual-tax/', 'Annual return'],
         ['/monthly-withholding/', 'Monthly withholding'],
         ['/foreign-income-tax-calculator/', 'Foreign income'],
+        ['/tax-free-remittance-calculator/', 'Tax-free remittance'],
       ],
     },
     {

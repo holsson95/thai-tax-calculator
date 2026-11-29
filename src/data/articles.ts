@@ -1733,7 +1733,7 @@ Filing through the Revenue Department's **RD Smart Tax** app or website (rd.go.t
 ## Practical Tax Planning for Retirees
 
 ### 1. Manage Your Remittances
-Only transfer what you need to Thailand each month. Money left in an overseas account is not assessable. Consider maintaining a buffer account to limit transfers.
+Only transfer what you need to Thailand each month. Money left in an overseas account is not assessable. Consider maintaining a buffer account to limit transfers. The [tax-free remittance calculator](/tax-free-remittance-calculator/) shows the most income you can bring in this year with no Thai tax, for your pension type and age.
 
 ### 2. Use the 65+ Exemption Fully
 If you're under 65, plan for the year you turn 65 — that year's first 190,000 THB becomes exempt, potentially eliminating most or all of your Thai tax.
@@ -1931,7 +1931,7 @@ Two things to know:
 | **Taxable income** | **250,000** | **350,000** |
 | Tax (0% to 150,000, 5% to 300,000, 10% above) | **5,000** | **12,500** |
 
-With the deduction, a single retiree aged 65+ whose only income is a workplace pension pays no Thai tax on up to **500,000 THB** a year brought in (100,000 deduction + 190,000 exemption + 60,000 allowance + the 150,000 THB 0% band).
+With the deduction, a single retiree aged 65+ whose only income is a workplace pension pays no Thai tax on up to **500,000 THB** a year brought in (100,000 deduction + 190,000 exemption + 60,000 allowance + the 150,000 THB 0% band). To find your own figure, including any Thai income, use the [tax-free remittance calculator](/tax-free-remittance-calculator/).
 
 ---
 

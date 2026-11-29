@@ -168,7 +168,12 @@ const ForeignIncomeCalculatorPage: React.FC = () => (
           Estimate Thai tax on foreign income you bring into Thailand in {RULES_TAX_YEAR}. The calculator checks each transfer
           against the 2024 remittance rules (when it was earned, whether you were resident that year, and whether it is
           savings or income) and shows the estimated tax with a bracket breakdown. It runs in your browser; nothing is sent to
-          us unless you choose to request a specialist review or email yourself the breakdown.
+          us unless you choose to request a specialist review or email yourself the breakdown. To find the most you can bring
+          in with no tax, use the{' '}
+          <Link to="/tax-free-remittance-calculator/" className="font-semibold underline underline-offset-2">
+            tax-free remittance calculator
+          </Link>
+          .
         </>
       }
       reference={<ForeignIncomeReference />}

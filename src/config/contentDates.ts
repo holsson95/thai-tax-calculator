@@ -11,6 +11,7 @@ export const PAGE_LAST_UPDATED = {
   annualTax: '2026-11-29',
   monthlyWithholding: '2026-11-19',
   foreignIncomeCalculator: '2026-11-29',
+  taxFreeRemittance: '2026-11-29',
   funding: '2026-11-19',
   // Guide pages: date of the last content change
   thailandTax2026: '2026-09-10',
