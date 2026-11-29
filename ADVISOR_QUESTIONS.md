@@ -20,18 +20,13 @@ legal text such as a treaty, a Royal Decree or the BOI/SSO/IRS/HMRC sites).
 
 ## 1. Values sourced only from tax advisors
 
-### Check the RD PND90 guide first (no advisor needed)
+### Resolved without an advisor
 
-The RD's [PND90 guide 2024](https://www.rd.go.th/fileadmin/download/english_form/2024/GUIDE_90_67_Complete.pdf)
-already states these figures (worked example on PDF page 45, 65+ note on PDF page 8). Only the registry entries still
-point at advisor sites, so they can be moved to the RD source without an advisor:
-
-| Rule (registry id) | Value | Currently sourced from | RD guide says |
-|---|---|---|---|
-| `personal-allowance` | 60,000 | PwC | "Personal allowance = 60,000 baht" |
-| `spouse-allowance` | 60,000 | PwC, Sherrings | "Spouse allowance = 60,000 baht" |
-| `child-allowance-base` / `child-allowance-bonus` | 30,000 / +30,000 (2nd child born 2018+) | Forvis Mazars, Sherrings | "Child allowance (1st child) = 30,000 baht", "(2nd child) = 60,000 baht" |
-| `senior-allowance` | 190,000 income exemption at 65+ | Sherrings | "A taxpayer who is 65 years of age or older is entitled up to 190,000 baht of income exemption" |
+- [x] 2026-11-29: `personal-allowance`, `spouse-allowance`, `child-allowance-base`,
+  `child-allowance-bonus` (amounts and the born-2018 rule) and `senior-allowance` moved to the RD
+  PND90 guide 2024 (worked example, PDF page 45; 65+ note, PDF page 8) and the RD PND94 guide 2023
+  (child conditions). Still open for the advisor: the "Revenue Code Section 42(17)" citation for the
+  65+ exemption, which no source confirms; the site does not cite it.
 
 ### Ask the advisor
 
@@ -84,8 +79,8 @@ Update these when an item above is confirmed:
 
 - **Articles:** `understanding-thai-tax-residency` and `foreign-income-thailand-tax` (Mahanakorn on
   Por. 161/162); `thai-tax-brackets-explained` (Sherrings).
-- **FAQ** (`src/data/faq.ts`): personal allowance, insurance premiums, SSF/RMF, children, filing
-  deadline, foreign income on arrival, foreign bank accounts, and dividend answers cite Sherrings,
-  Forvis Mazars, Mahanakorn or Nishimura.
+- **FAQ** (`src/data/faq.ts`): insurance premiums, SSF/RMF, filing deadline, foreign income on
+  arrival, foreign bank accounts, and dividend answers cite Sherrings, Mahanakorn or Nishimura.
+  (The personal allowance and children answers moved to RD guides on 2026-11-29.)
 - **Methodology page** (`src/pages/MethodologyPage.tsx`): every `OfficialSource` box with
   `verified={false}`.

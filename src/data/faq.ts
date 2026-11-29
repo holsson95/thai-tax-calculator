@@ -146,7 +146,7 @@ export const faqData: FAQCategory[] = [
         question: 'What is the personal allowance in Thailand?',
         answer: 'Every taxpayer receives a personal allowance of 60,000 THB. This amount is deducted from your assessable income before calculating tax. If your spouse has no income, you can also claim an additional 60,000 THB spouse allowance.',
         relatedArticleSlug: 'maximizing-tax-deductions-thailand',
-        sourceId: 'sherrings-deductions',
+        sourceId: 'rd-pnd90-guide-2024',
       },
       {
         question: 'Can I deduct insurance premiums?',
@@ -164,7 +164,7 @@ export const faqData: FAQCategory[] = [
         question: 'How much can I deduct for children?',
         answer: 'You can deduct 30,000 THB per child, plus another 30,000 THB for the 2nd and later legitimate child (by birth order) born in 2018 or later. There is no limit on the number of your own (legitimate) children you can claim. Adopted children count too, but only while you claim 3 children or fewer in total, and they don\'t get the extra 30,000 THB.',
         relatedArticleSlug: 'maximizing-tax-deductions-thailand',
-        sourceId: 'forvis-second-child',
+        sourceId: 'rd-pnd94-guide-2023',
       }
     ]
   },

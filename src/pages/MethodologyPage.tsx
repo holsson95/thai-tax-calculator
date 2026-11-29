@@ -141,12 +141,12 @@ const MethodologyPage: React.FC = () => {
           <OfficialSource
             label="Personal allowance"
             value="฿60,000"
-            sourceLabel="PwC Tax Summaries — Thailand Individual Deductions (corroborated by Sherrings)"
-            sourceUrl="https://taxsummaries.pwc.com/thailand/individual/deductions"
+            sourceLabel="Thai Revenue Department — PND90 guide 2024 (worked example)"
+            sourceUrl="https://www.rd.go.th/fileadmin/download/english_form/2024/GUIDE_90_67_Complete.pdf"
             taxYear={2026}
-            lastVerified="September 2026"
-            verified={false}
-            verificationNotes="Two independent secondary sources agree, but no working primary Revenue Department page stating this figure directly was found — the amounts below follow the same sourcing pattern; see the full registry in TAX_RULES.md for each one."
+            lastVerified="November 2026"
+            verified={true}
+            verificationNotes="The guide's worked example lists 'Personal allowance = 60,000 baht', 'Spouse allowance = 60,000 baht' and child allowances of 30,000 (1st child) and 60,000 (2nd child born 2018). The 65+ exemption of 190,000 is stated on page 8. The parent allowance and insurance caps still rest on secondary sources; see TAX_RULES.md for each one."
           />
           <div className="table-scroll"><table>
             <thead>

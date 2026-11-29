@@ -97,6 +97,14 @@ export const TAX_SOURCES: TaxSource[] = [
     topics: ['Personal Income Tax', 'Deductions & Allowances', 'Foreign Income'],
   },
   {
+    id: 'rd-pnd94-guide-2023',
+    organization: 'Thai Revenue Department',
+    title: 'Guide to Personal Income Tax Return Half Year 2023 (PND94)',
+    url: 'https://www.rd.go.th/fileadmin/download/english_form/080966Ins94.pdf',
+    type: 'official',
+    topics: ['Personal Income Tax', 'Deductions & Allowances'],
+  },
+  {
     id: 'rd-wht-table',
     organization: 'Thai Revenue Department',
     title: 'Withholding Tax Rate Table (Tor.Por. 4/2528)',

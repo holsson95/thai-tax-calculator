@@ -38,7 +38,7 @@ entry, and the pinned snapshot in the same reviewed commit.
 | Area | Result | Primary source |
 |---|---|---|
 | All 8 PIT brackets | **Now verified.** RD's Thai rate table states it applies from tax year 2560 (2017) onward (Section 12, Amendment Act No. 44); no later change found. | https://www.rd.go.th/59670.html |
-| Personal 60,000 / spouse 60,000 / parent 30,000 / 65+ exemption 190,000 | Values match RD's primary summary table, **but that table is for tax year 2560** — still unverified *for 2026*. | https://www.rd.go.th/59674.html |
+| Personal 60,000 / spouse 60,000 / parent 30,000 / 65+ exemption 190,000 | Values match RD's primary summary table, **but that table is for tax year 2560**. **2026-11-29:** personal, spouse, child and 65+ figures verified from the RD PND90 2024 guide; parent 30,000 still unverified. | https://www.rd.go.th/59674.html |
 | 50% / 100,000 standard deduction, 25,000 health insurance cap | Standard deduction: **verified 2026-11-28** from the RD PND90 2024 guide, No. 1 item 5. Health insurance cap: still unverified (secondary only). | — |
 | Foreign income (Por. 161/162) | Order text and RD Legal Affairs Q&A (Jan 2024) read directly: residency tested in the year income arises; principal not assessable; capital gains = realised gain per transaction; mixed funds = taxpayer self-assesses (no ordering rule); FX at remittance date; FTC via DTA. | Por. 161 consolidated text; RD Q&A PDF — see `tax-data/2026/foreign-income.json` |
 | Proposed same-year/next-year remittance exemption | **Not law** as of the latest sources found (July 2026). Recorded with `is_law: false`. | secondary only |
@@ -235,9 +235,9 @@ does not always mean the exact document text was quoted from the fetch.
 
 | Rule | Value | Tax Year | Conditions | Source | Verified |
 |---|---|---|---|---|---|
-| Personal allowance | 60,000 THB | 2026 | Every taxpayer | PwC / Sherrings (secondary), Amendment Act No. 44 | ❌ No |
-| Spouse allowance | 60,000 THB | 2026 | Married AND spouse has no income | PwC / Sherrings | ❌ No |
-| Senior (65+) — **is an exemption, not an "allowance"** | 190,000 THB | 2026 | Age 65+; exempts first 190,000 THB of income | Sherrings + RD exemption form | ❌ No — "Section 42(17)" citation could NOT be confirmed by any source; treat as unconfirmed, not fact |
+| Personal allowance | 60,000 THB | 2026 | Every taxpayer | RD PND90 guide 2024, worked example (primary) | ✅ Yes (2026-11-29) |
+| Spouse allowance | 60,000 THB | 2026 | Married AND spouse has no income | RD PND90 guide 2024, worked example (primary) | ✅ Yes (2026-11-29) |
+| Senior (65+) — **is an exemption, not an "allowance"** | 190,000 THB | 2026 | Age 65+; exempts first 190,000 THB of income | RD PND90 guide 2024, PDF page 8 (primary) | ✅ Yes (2026-11-29) for the 190,000 amount. The "Section 42(17)" citation is still unconfirmed; don't cite it |
 | Child allowance (base) | 30,000 THB/child | 2026 | Legitimate children unlimited; adopted children counted only while the total claimed is ≤ 3 (modeled since 2026-11-25, `allowances.json#child-allowance-adopted-limit`) | RD PND94 guide 2023 (primary) + Forvis Mazars + Sherrings | ✅ Yes |
 | Child allowance (bonus) | +30,000 THB | 2026 | 2nd+ legitimate child by birth order, born 2018+; excludes adopted children (both modeled since 2026-11-25) | Forvis Mazars + Sherrings, Amendment Act No. 46 B.E. 2561 (12 Nov 2018); RD PND94 guide 2023 | ✅ Yes |
 | Parent allowance | 30,000 THB/parent | 2026 | Parent must be 60+, income ≤30,000/yr, only one sibling can claim (app only stores a self-certification checkbox, not these numeric thresholds) | MSNA Group + PwC + Sherrings | ❌ No |
@@ -323,7 +323,8 @@ The root-level `taxRulesFreelance.JSON` file is **not imported anywhere in `src/
 ## Overall status after sourcing + follow-up verification passes
 
 - **Primary-source verified** (fetched an actual government document or read primary treaty text): residency threshold, PND90/91 & PND94 paper deadlines, VAT threshold/deadline, provident fund cap, life insurance cap, donation cap, most withholding rates, foreign tax credit formula, DTA country count, both LTR rules, rental 40(5)/liberal-profession 40(6)/business 40(8) base rates, and (via the follow-up pass) the contractor 40(7) rate and the entertainment/sports/author classification.
-- **Strong secondary-source verified** (multiple independent reputable firms, named legal basis, but no primary document fetched): PIT brackets, personal/spouse/child allowances, remittance rule (Por. 161/2566, 162/2566), SSO ceiling figures, RMF/SSF caps, combined retirement cap, and (via the follow-up pass) the sole-proprietor business category rates.
+- **Strong secondary-source verified** (multiple independent reputable firms, named legal basis, but no primary document fetched): PIT brackets, remittance rule (Por. 161/2566, 162/2566), SSO ceiling figures, RMF/SSF caps, combined retirement cap, and (via the follow-up pass) the sole-proprietor business category rates.
+- **Primary-verified 2026-11-29** from the RD PND90 2024 guide: personal, spouse and child allowance amounts, the 65+ exemption amount, the 50% / 100,000 standard deduction.
 - **Not verified** (single/generic source, or contested): senior exemption's "Section 42(17)" citation, max-parents "4" cap, PND94 threshold figures, health insurance cap, VAT rate's continuation past Sept 2027, SSF eligibility for purchases after 2024 (sources disagree).
 - **CONFIRMED and FIXED, 2026-09-07** (see "Read this first" at top of document): contractor 40(7) rate (40%→60%, was a live bug), entertainment/sports/author sub-classification (dead-code data corrected + misleading live copy fixed; a full tiered/capped feature was not built), sole-proprietor business category table (4 of 10 categories, 40%→60%; table itself dead code, matching live description text fixed).
 

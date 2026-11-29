@@ -11,18 +11,19 @@
       "value": 60000,
       "conditions": "Applies to every taxpayer, unconditionally. In effect since the 2017 tax year (raised from 30,000 by Revenue Code Amendment Act (No. 44) B.E. 2560).",
       "source": {
-        "label": "PwC Tax Summaries — Thailand Individual Deductions (secondary; corroborated by Sherrings)",
-        "url": "https://taxsummaries.pwc.com/thailand/individual/deductions"
+        "label": "Thai Revenue Department — Guide to Personal Income Tax Return 2024 (PND90), worked example, PDF page 45",
+        "url": "https://www.rd.go.th/fileadmin/download/english_form/2024/GUIDE_90_67_Complete.pdf",
+        "primary": true
       },
-      "verified": false,
-      "verification_notes": "Two independent reputable secondary sources agree, and the legal basis (Amendment Act No. 44) is named, but no working primary RD/Revenue Code page was found stating this figure directly during the 2026-09-07 research pass — RD's own English page is stale. | 2026-11-19: value matches the primary RD summary table, but that table is labelled for tax year 2560 (2017), not 2026. Still unverified for 2026 until a current-year RD source (e.g. the latest PND90 instructions) is read.",
+      "verified": true,
+      "verification_notes": "Two independent reputable secondary sources agree, and the legal basis (Amendment Act No. 44) is named, but no working primary RD/Revenue Code page was found stating this figure directly during the 2026-09-07 research pass — RD's own English page is stale. | 2026-11-19: value matches the primary RD summary table, but that table is labelled for tax year 2560 (2017), not 2026. Still unverified for 2026 until a current-year RD source (e.g. the latest PND90 instructions) is read. | 2026-11-29: VALUE VERIFIED against the primary RD PND90 2024 guide, worked example, PDF page 45: \"Personal allowance = 60,000 baht\". Previous source (kept for reference): PwC Tax Summaries — Thailand Individual Deductions (secondary; corroborated by Sherrings).",
       "used_in": "src/types/taxForm.ts:236,76 (TAX_CONSTANTS.PERSONAL_ALLOWANCE, MONTHLY_TAX_CONSTANTS.PERSONAL_ALLOWANCE)",
       "primary_source_tax_year_2017": {
         "label": "Thai Revenue Department — ตารางสรุปการหักลดหย่อนและยกเว้นภาษี ปีภาษี 2560",
         "url": "https://www.rd.go.th/59674.html",
         "states": "60,000 (item 1.1)"
       },
-      "last_verified": "2026-11-19"
+      "last_verified": "2026-11-29"
     },
     {
       "id": "spouse-allowance",
@@ -30,18 +31,19 @@
       "value": 60000,
       "conditions": "Only if married AND spouse has no income of their own (or the couple files a joint return). In effect since the 2017 tax year, same amendment as personal allowance.",
       "source": {
-        "label": "PwC Tax Summaries — Thailand Individual Deductions; corroborated by Sherrings",
-        "url": "https://taxsummaries.pwc.com/thailand/individual/deductions"
+        "label": "Thai Revenue Department — Guide to Personal Income Tax Return 2024 (PND90), worked example, PDF page 45",
+        "url": "https://www.rd.go.th/fileadmin/download/english_form/2024/GUIDE_90_67_Complete.pdf",
+        "primary": true
       },
-      "verified": false,
-      "verification_notes": "Same sourcing status as personal-allowance. | 2026-11-19: value matches the primary RD summary table, but that table is labelled for tax year 2560 (2017), not 2026. Still unverified for 2026 until a current-year RD source (e.g. the latest PND90 instructions) is read.",
+      "verified": true,
+      "verification_notes": "Same sourcing status as personal-allowance. | 2026-11-19: value matches the primary RD summary table, but that table is labelled for tax year 2560 (2017), not 2026. Still unverified for 2026 until a current-year RD source (e.g. the latest PND90 instructions) is read. | 2026-11-29: VALUE VERIFIED against the primary RD PND90 2024 guide, worked example, PDF page 45: \"Spouse allowance = 60,000 baht\" (spouse with no income). Previous source (kept for reference): PwC Tax Summaries — Thailand Individual Deductions; corroborated by Sherrings.",
       "used_in": "src/types/taxForm.ts:237,77 (TAX_CONSTANTS.SPOUSE_ALLOWANCE, MONTHLY_TAX_CONSTANTS.SPOUSE_ALLOWANCE)",
       "primary_source_tax_year_2017": {
         "label": "Thai Revenue Department — ตารางสรุปการหักลดหย่อนและยกเว้นภาษี ปีภาษี 2560",
         "url": "https://www.rd.go.th/59674.html",
         "states": "60,000, spouse with no income only (item 1.2)"
       },
-      "last_verified": "2026-11-19"
+      "last_verified": "2026-11-29"
     },
     {
       "id": "senior-allowance",
@@ -49,18 +51,19 @@
       "value": 190000,
       "conditions": "Taxpayer is age 65 or older during the tax year. Confirmed to legally be an INCOME EXEMPTION (exempting the first 190,000 THB of income), not a standard deduction-style 'allowance' the way personal/spouse allowance are.",
       "source": {
-        "label": "Sherrings — Personal Tax Deductions & Allowances Thailand; corroborated by an RD English-language form referencing the 65+ exemption",
-        "url": "https://sherrings.com/personal-tax-deductions-allowances-thailand.html"
+        "label": "Thai Revenue Department — Guide to Personal Income Tax Return 2024 (PND90), note on income exemptions, PDF page 8",
+        "url": "https://www.rd.go.th/fileadmin/download/english_form/2024/GUIDE_90_67_Complete.pdf",
+        "primary": true
       },
-      "verified": false,
-      "verification_notes": "IMPORTANT CORRECTION: the codebase and articles.ts previously cited this as 'Revenue Code Section 42(17)' but the 2026-09-07 research pass could NOT confirm that section number from any source fetched — no page explicitly cites Section 42(17). That citation should be treated as unconfirmed, not fact, until a primary source is found. Recommend the app's copy describe this as 'an income exemption for taxpayers 65+' rather than asserting a specific Revenue Code section number it hasn't verified. | 2026-11-19: value matches the primary RD summary table, but that table is labelled for tax year 2560 (2017), not 2026. Still unverified for 2026 until a current-year RD source (e.g. the latest PND90 instructions) is read.",
+      "verified": true,
+      "verification_notes": "IMPORTANT CORRECTION: the codebase and articles.ts previously cited this as 'Revenue Code Section 42(17)' but the 2026-09-07 research pass could NOT confirm that section number from any source fetched — no page explicitly cites Section 42(17). That citation should be treated as unconfirmed, not fact, until a primary source is found. Recommend the app's copy describe this as 'an income exemption for taxpayers 65+' rather than asserting a specific Revenue Code section number it hasn't verified. | 2026-11-19: value matches the primary RD summary table, but that table is labelled for tax year 2560 (2017), not 2026. Still unverified for 2026 until a current-year RD source (e.g. the latest PND90 instructions) is read. | 2026-11-29: VALUE VERIFIED against the primary RD PND90 2024 guide, note on income exemptions, PDF page 8: \"A taxpayer who is 65 years of age or older is entitled up to 190,000 baht of income exemption from his/her total income.\". Previous source (kept for reference): Sherrings — Personal Tax Deductions & Allowances Thailand; corroborated by an RD English-language form referencing the 65+ exemption.",
       "used_in": "src/types/taxForm.ts:238,78 (TAX_CONSTANTS.SENIOR_ALLOWANCE, MONTHLY_TAX_CONSTANTS.SENIOR_ALLOWANCE); also cited (with the now-unconfirmed section number) in src/data/articles.ts:1474",
       "primary_source_tax_year_2017": {
         "label": "Thai Revenue Department — ตารางสรุปการหักลดหย่อนและยกเว้นภาษี ปีภาษี 2560",
         "url": "https://www.rd.go.th/59674.html",
         "states": "Exemption (not a deduction) of assessable income up to 190,000 for a Thai resident aged 65+ in the tax year (item 1.13)"
       },
-      "last_verified": "2026-11-19"
+      "last_verified": "2026-11-29"
     },
     {
       "id": "child-allowance-base",
@@ -68,11 +71,12 @@
       "value": 30000,
       "conditions": "Per qualifying child (legitimate or adopted, adopted children capped at 3 total per taxpayer). In effect since the 2017 tax year.",
       "source": {
-        "label": "Forvis Mazars — Tax deduction for a second child; corroborated by Sherrings",
-        "url": "https://www.forvismazars.com/th/en/insights/doing-business-in-thailand/tax/tax-deduction-for-a-second-child"
+        "label": "Thai Revenue Department — Guide to Personal Income Tax Return 2024 (PND90), worked example, PDF page 45",
+        "url": "https://www.rd.go.th/fileadmin/download/english_form/2024/GUIDE_90_67_Complete.pdf",
+        "primary": true
       },
       "verified": true,
-      "verification_notes": "Verified via two independent reputable secondary sources with a named legal basis and consistent detail (including the adopted-children cap of 3, which the app does not currently model).",
+      "verification_notes": "Verified via two independent reputable secondary sources with a named legal basis and consistent detail (including the adopted-children cap of 3, which the app does not currently model). | 2026-11-29: VALUE VERIFIED against the primary RD PND90 2024 guide, worked example, PDF page 45: \"Child allowance (1st child) = 30,000 baht\". Previous source (kept for reference): Forvis Mazars — Tax deduction for a second child; corroborated by Sherrings. The guide shows the amounts in a worked example; the conditions (2nd+ legitimate child born in 2018 onwards; adopted children capped at 3) are stated in the RD PND94 guide 2023, B. item 3 (see child-allowance-adopted-limit).",
       "used_in": "src/types/taxForm.ts:239,80 (CHILD_ALLOWANCE_BASE)"
     },
     {
@@ -81,11 +85,12 @@
       "value": 30000,
       "conditions": "Additional amount (total 60,000 THB) for the 2nd and subsequent child BORN IN OR AFTER 2018, by chronological birth order. Effective from Revenue Code Amendment Act (No. 46) B.E. 2561, gazetted/effective 12 November 2018 — a SEPARATE, LATER amendment than the one that set the base allowance. IMPORTANT LIMITATION found in research: this extra amount does NOT apply to adopted children — only to legitimate (biological) children of the taxpayer or spouse. The app does not currently model this adopted-vs-biological distinction.",
       "source": {
-        "label": "Forvis Mazars — Tax deduction for a second child; corroborated by Sherrings",
-        "url": "https://www.forvismazars.com/th/en/insights/doing-business-in-thailand/tax/tax-deduction-for-a-second-child"
+        "label": "Thai Revenue Department — Guide to Personal Income Tax Return 2024 (PND90), worked example, PDF page 45",
+        "url": "https://www.rd.go.th/fileadmin/download/english_form/2024/GUIDE_90_67_Complete.pdf",
+        "primary": true
       },
       "verified": true,
-      "verification_notes": "Verified via two independent reputable secondary sources, both naming Amendment Act No. 46 (B.E. 2561) and the 12 Nov 2018 effective date. The 2018 birth-year cutoff used in the app's code matches. Flagging the adopted-child exclusion as a real modeling gap, not just a sourcing gap — the calculator would currently overstate this allowance for a family whose 2nd+ child is adopted.",
+      "verification_notes": "Verified via two independent reputable secondary sources, both naming Amendment Act No. 46 (B.E. 2561) and the 12 Nov 2018 effective date. The 2018 birth-year cutoff used in the app's code matches. Flagging the adopted-child exclusion as a real modeling gap, not just a sourcing gap — the calculator would currently overstate this allowance for a family whose 2nd+ child is adopted. | 2026-11-29: VALUE VERIFIED against the primary RD PND90 2024 guide, worked example, PDF page 45: \"Child allowance (2nd child) = 60,000 baht\" for a second child born in 2018, i.e. 30,000 base + 30,000 extra. Previous source (kept for reference): Forvis Mazars — Tax deduction for a second child; corroborated by Sherrings. The guide shows the amounts in a worked example; the conditions (2nd+ legitimate child born in 2018 onwards; adopted children capped at 3) are stated in the RD PND94 guide 2023, B. item 3 (see child-allowance-adopted-limit).",
       "used_in": "src/utils/taxCalculations.ts (getChildAllowanceBreakdown / calculateChildAllowance) — follows chronological birth order (since 2026-11-25) and excludes adopted children (since 2026-11-25, see child-allowance-adopted-limit)."
     },
     {
