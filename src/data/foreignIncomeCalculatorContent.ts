@@ -68,6 +68,13 @@ export const FOREIGN_INCOME_CALC_FAQS: CalcFaq[] = [
     relatedArticleSlug: 'foreign-pension-income-thailand-tax',
   },
   {
+    question: 'Does a taxable foreign pension get an expense deduction?',
+    answer:
+      'A pension for past employment, from an employer or a government, does. The Revenue Department lists pensions as Section 40(1) income, the same category as salary, which gets a 50% expense deduction capped at 100,000 THB. That cap is shared with any Thai salary, so it is used only once. An annuity bought under a contract is Section 40(3) income, with no flat deduction. The Revenue Department has not said whether a foreign state or social-security pension gets the deduction, so the calculator leaves it off for those, and your tax could be lower than shown.',
+    sourceId: 'rd-pnd90-guide-2024',
+    relatedArticleSlug: 'foreign-pension-income-thailand-tax',
+  },
+  {
     question: 'Are LTR visa holders exempt from tax on foreign income?',
     answer:
       'Royal Decree No. 743 exempts foreign income brought into Thailand for some Long-Term Resident visa categories (Wealthy Global Citizen, Wealthy Pensioner and Work-from-Thailand Professional), subject to its conditions. Highly-Skilled Professionals do not get this exemption. The calculator flags LTR status and shows the figure if the exemption applies, but does not decide whether it does.',

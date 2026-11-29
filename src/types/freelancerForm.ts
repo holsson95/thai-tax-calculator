@@ -296,6 +296,8 @@ export interface FreelancerTaxResult {
   // Detailed breakdowns
   expenseComparison?: ExpenseComparisonResult;
   foreignIncomeTaxability: ForeignIncomeTaxability[];
+  /** Taxable foreign employment pensions added to the Section 40(1) base for the 50% / 100,000 deduction. */
+  foreignPensionInSalaryDeduction: number;
   incomeByType: Map<IncomeType, number>;
 
   // LTR visa benefits

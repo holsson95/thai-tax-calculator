@@ -16,6 +16,7 @@ import { TAX_RULES, RULES_TAX_YEAR } from '../config/taxRules';
 import { REMITTANCE_CALCULATOR_CONFIG } from '../config/remittanceCalculator';
 import { calculateThaiTax, getTaxByBracket, TaxByBracketLine } from './tax';
 import { calculateStandardDeduction } from './taxCalculations';
+import { getsSalaryExpenseDeduction } from '../data/pensionExpense';
 import { getDTAStatusByCode, getPensionTreatyResult, PensionTreatyResult } from '../data/dtaCountries';
 import type { PensionType } from '../types/freelancerForm';
 
@@ -120,6 +121,12 @@ export interface RemittanceEstimateResult {
   totalRemittedThb: number;
   foreignAssessableThb: number;
   thaiAssessableAfterExpensesThb: number;
+  /**
+   * Extra Section 40(1) expense deduction from assessable foreign employment pensions: the 50% /
+   * 100,000 THB deduction on (salary + those pensions) minus the one on salary alone
+   * (tax-data/2026/foreign-income.json#foreign-pension-expense-deduction).
+   */
+  foreignPensionExpenseDeductionThb: number;
   allowancesAndDeductionsThb: number;
   taxableIncomeThb: number;
   estimatedTaxThb: number;
@@ -382,7 +389,20 @@ export function estimateRemittanceTax(input: RemittanceEstimateInput): Remittanc
 
   const taxable = (assessable: number) => Math.max(0, assessable - allowancesAndDeductionsThb);
 
-  const taxableIncomeThb = taxable(thaiAssessableAfterExpensesThb + foreignAssessableThb);
+  // Assessable pensions for past employment are Section 40(1) income: they share the salary's
+  // single 50% / 100,000 THB expense deduction. Other foreign income gets none.
+  const employmentPensionThb = assessed.reduce((s, a, i) => {
+    const r = input.remittances[i];
+    return r.incomeType === 'pension' && getsSalaryExpenseDeduction(r.pensionType) ? s + a.assessableThb : s;
+  }, 0);
+  const foreignPensionExpenseDeductionThb =
+    employmentPensionThb > 0
+      ? calculateStandardDeduction(salary + employmentPensionThb) - (salary > 0 ? calculateStandardDeduction(salary) : 0)
+      : 0;
+
+  const taxableIncomeThb = taxable(
+    thaiAssessableAfterExpensesThb + foreignAssessableThb - foreignPensionExpenseDeductionThb
+  );
   const estimatedTaxThb = calculateThaiTax(taxableIncomeThb);
   const taxOnThaiIncomeOnlyThb = calculateThaiTax(taxable(thaiAssessableAfterExpensesThb));
 
@@ -391,7 +411,7 @@ export function estimateRemittanceTax(input: RemittanceEstimateInput): Remittanc
       id: 'no-expense-deduction-on-foreign-income',
       text: REMITTANCE_CALCULATOR_CONFIG.applyThaiExpenseDeductionsToForeignIncome
         ? 'Thai flat-rate expense deductions are applied to foreign employment or freelance income.'
-        : 'No expense deduction is applied to foreign income. If Thai deduction rules apply to your income, your tax could be lower. A qualified advisor can confirm.',
+        : 'Pensions for past employment (government or employer) get the Section 40(1) expense deduction: 50%, with one 100,000 THB cap shared with your Thai salary. No expense deduction is applied to other foreign income, including state or social-security pensions, whose category the Revenue Department has not stated. If Thai deduction rules apply to that income, your tax could be lower. A qualified advisor can confirm.',
     },
     {
       id: 'only-personal-allowance',
@@ -414,6 +434,7 @@ export function estimateRemittanceTax(input: RemittanceEstimateInput): Remittanc
     totalRemittedThb,
     foreignAssessableThb,
     thaiAssessableAfterExpensesThb,
+    foreignPensionExpenseDeductionThb,
     allowancesAndDeductionsThb,
     taxableIncomeThb,
     estimatedTaxThb,

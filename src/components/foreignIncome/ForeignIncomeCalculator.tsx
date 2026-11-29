@@ -525,7 +525,7 @@ const ForeignIncomeCalculator: React.FC<ForeignIncomeCalculatorProps> = ({ onEst
                             const treaty = pensionTreatyFor(r, input.nationality === 'TH');
                             return treaty ? (
                               <div className="sm:col-span-2">
-                                <PensionTreatyNotice idPrefix={r.id} result={treaty} isThaiNational={input.nationality === 'TH'} />
+                                <PensionTreatyNotice idPrefix={r.id} result={treaty} pensionType={r.pensionType} isThaiNational={input.nationality === 'TH'} />
                               </div>
                             ) : null;
                           })()}

@@ -89,6 +89,14 @@ export const TAX_SOURCES: TaxSource[] = [
     topics: ['Personal Income Tax', 'Deductions & Allowances'],
   },
   {
+    id: 'rd-pnd90-guide-2024',
+    organization: 'Thai Revenue Department',
+    title: 'Guide to Personal Income Tax Return 2024 (PND90)',
+    url: 'https://www.rd.go.th/fileadmin/download/english_form/2024/GUIDE_90_67_Complete.pdf',
+    type: 'official',
+    topics: ['Personal Income Tax', 'Deductions & Allowances', 'Foreign Income'],
+  },
+  {
     id: 'rd-wht-table',
     organization: 'Thai Revenue Department',
     title: 'Withholding Tax Rate Table (Tor.Por. 4/2528)',

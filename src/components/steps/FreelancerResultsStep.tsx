@@ -224,6 +224,11 @@ const FreelancerResultsStep: React.FC<FreelancerResultsStepProps> = ({
             <span>
               Expense Deduction
               <span className="block text-xs text-ink-mute">{getExpenseDeductionLabel()}</span>
+              {result.foreignPensionInSalaryDeduction > 0 && (
+                <span className="block text-xs text-ink-mute">
+                  Includes foreign employment pensions of {formatThb(result.foreignPensionInSalaryDeduction)} as Section 40(1) income (50%, one 100,000 cap with salary)
+                </span>
+              )}
             </span>
             <span>−{formatThb(result.expenseDeduction)}</span>
           </li>

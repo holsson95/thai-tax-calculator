@@ -126,8 +126,10 @@ describe('taxExamples', () => {
     // US Social Security (฿500,000) exempt under DTA Article 20(2); UK private
     // pension (฿900,000) is the only taxable foreign income in this example.
     expect(example.grossIncome).toBe(900000);
-    expect(example.taxableIncome).toBeCloseTo(650000, 2);
-    expect(example.taxOwed).toBeCloseTo(50000, 2); // tax before the foreign tax credit
+    // 900,000 − 100,000 (40(1) expense deduction, capped; foreign-pension-expense-deduction)
+    // − 250,000 (personal 60,000 + senior 190,000) = 550,000
+    expect(example.taxableIncome).toBeCloseTo(550000, 2);
+    expect(example.taxOwed).toBeCloseTo(35000, 2); // tax before the foreign tax credit
     expect(example.marginalRatePercent).toBe(15);
 
     const exemptStep = example.flowSteps.find(
@@ -140,7 +142,10 @@ describe('taxExamples', () => {
     );
     expect((creditStep as { amount: number }).amount).toBe(30000);
 
+    const expenseStep = example.flowSteps.find((s) => s.label === 'Expense deduction, Section 40(1)');
+    expect((expenseStep as { amount: number }).amount).toBe(100000);
+
     const netStep = example.flowSteps.find((s) => s.label === 'Net tax still owed to Thailand');
-    expect((netStep as { amount: number }).amount).toBe(20000);
+    expect((netStep as { amount: number }).amount).toBe(5000);
   });
 });

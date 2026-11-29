@@ -118,7 +118,7 @@ Also pending: the new Norway–Thailand treaty (signed 15 Oct 2026), not yet in 
 ## 2026-11-28 Expense deduction on foreign pensions — [`foreign-income.json#foreign-pension-expense-deduction`](tax-data/2026/foreign-income.json)
 
 **Question:** does an assessable foreign pension get the Section 40(1) standard expense deduction
-(50%, max 100,000 THB)? **Status: researched; NOT yet applied to the calculators.**
+(50%, max 100,000 THB)? **Status: applied to both calculators 2026-11-29 (user-approved), for employment pensions only.**
 
 Primary sources, read 2026-11-28 (hashes in the registry):
 - RD [PND90 guide 2024](https://www.rd.go.th/fileadmin/download/english_form/2024/GUIDE_90_67_Complete.pdf), p.7:
@@ -147,13 +147,13 @@ Things to know:
 - The same guide verifies `standard-deduction-rate` (0.5) and `max-standard-deduction` (100,000)
   from a primary source; both are now `verified: true` (values unchanged).
 
-**Current behaviour (documented, unchanged):** neither calculator gives foreign income any expense
+**Behaviour before 2026-11-29:** neither calculator gives foreign income any expense
 deduction. `calculateFreelancerTax` in `src/utils/taxCalculations.ts` computes the deduction from
 `thaiIncomeEntries` only, and `REMITTANCE_CALCULATOR_CONFIG.applyThaiExpenseDeductionsToForeignIncome`
 is `false`. For an assessable employment pension this overstates taxable income by up to 100,000 THB
 (about 5,000 to 25,000 THB of tax at the 5% to 25% brackets).
 
-**Proposed change (awaiting approval):**
+**Change applied 2026-11-29** (mapping in `src/data/pensionExpense.ts`, tests in `src/utils/__tests__/foreignPensionExpense.test.ts`):
 1. Annual calculator: include taxable foreign entries with `pensionType` `government_service` or
    `private_occupational` in the 40(1) base for the 50%/100,000 deduction (one shared cap).
 2. Remittance calculator: the same for `pension` transfers with those types. Keep the flag off for
@@ -163,6 +163,19 @@ is `false`. For an assessable employment pension this overstates taxable income 
 4. Tests: a single employment pension; a pension plus a Thai salary that already hits the cap; a
    state pension (unchanged); an annuity (unchanged); a treaty-exempt pension (unchanged).
 5. Articles, FAQs and methodology: say which pensions get the deduction, and update the dates.
+   Worked example 10 (UK private pension) changed: taxable income 650,000 → 550,000, net Thai tax
+   20,000 → 5,000.
+
+Open points:
+- **State pensions:** if an RD statement says foreign state / social-security pensions are 40(1),
+  change their category in the registry and `PENSION_EXPENSE_CATEGORY` together (the agreement test
+  enforces it).
+- **Order of the 65+ exemption:** the guide says to deduct the 190,000 exemption "from income
+  calculated in that form" without fixing its order against the 50% deduction. The calculators take
+  it after the expense deduction (as an allowance). For a 40(1)-only taxpayer the tax is the same
+  either way (any difference falls inside the 0% band); it could matter with other income types.
+- **Actual-expense method:** if a user forces actual expenses in the annual calculator, the 40(1)
+  flat deduction (salary and pensions) is replaced, as it already was for Thai salary.
 
 ## ✅ 3 confirmed calculation bugs — fixed 2026-09-07 (user-approved, tested)
 

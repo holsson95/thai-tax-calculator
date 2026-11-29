@@ -74,16 +74,26 @@ const MethodologyPage: React.FC = () => {
             Employment income gets a standard expense deduction of <strong>50% of gross income, capped at
             100,000 THB</strong> — so anyone earning above 200,000 THB/year hits the cap. This is a flat,
             no-receipts deduction; there is no option to itemize actual employment expenses instead.
+            It is one cap for all Section 40(1) and 40(2) income together.
+          </p>
+          <p>
+            A taxable foreign pension for past employment (an employer or government pension) is also
+            Section 40(1) income: the Revenue Department&apos;s PND90 guide lists &ldquo;pension&rdquo; in
+            that category. Both calculators add it to the 40(1) base, so it shares the same 100,000 THB
+            cap as any Thai salary. Purchased annuities are Section 40(3) income and get no flat deduction.
+            The Revenue Department has not said which category a foreign state or social-security
+            pension falls in, so the calculators give those no deduction and say so. No other foreign
+            income gets an expense deduction.
           </p>
           <OfficialSource
             label="Standard expense deduction cap"
             value="฿100,000"
-            sourceLabel="PwC Tax Summaries — Thailand Individual Deductions"
-            sourceUrl="https://taxsummaries.pwc.com/thailand/individual/deductions"
+            sourceLabel="Thai Revenue Department — PND90 guide 2024, No. 1 item 5"
+            sourceUrl="https://www.rd.go.th/fileadmin/download/english_form/2024/GUIDE_90_67_Complete.pdf"
             taxYear={2026}
-            lastVerified="September 2026"
-            verified={false}
-            verificationNotes="Corroborated by a secondary source only; no primary Revenue Department page confirming this figure was found."
+            lastVerified="November 2026"
+            verified={true}
+            verificationNotes="The guide: 'Enter allowable expenses equal to 50% of the amount stated in item 4. but not exceeding 100,000 baht.'"
           />
         </section>
 

@@ -65,6 +65,24 @@ describe('ForeignIncomeStep — pension treaty notice (dta-pensions.json)', () =
     expect(screen.getByText(/Treaty unclear: counted as taxable/)).toBeInTheDocument();
   });
 
+  it('says whether the 40(1) expense deduction applies to a taxable pension (foreign-pension-expense-deduction)', () => {
+    render(<Harness entry={pensionEntry({ pensionType: 'private_occupational' })} />);
+    openEntry();
+    expect(screen.getByTestId('p1-pension-expense')).toHaveTextContent(/50% expense deduction applies/);
+  });
+
+  it('says a state pension gets no expense deduction because its category is unclear', () => {
+    render(<Harness entry={pensionEntry({ pensionType: 'aged_state_pension' })} />);
+    openEntry();
+    expect(screen.getByTestId('p1-pension-expense')).toHaveTextContent(/no expense deduction is applied/);
+  });
+
+  it('shows no expense line for a treaty-exempt pension', () => {
+    render(<Harness entry={pensionEntry()} />);
+    openEntry();
+    expect(screen.queryByTestId('p1-pension-expense')).not.toBeInTheDocument();
+  });
+
   it('labels an unreviewed treaty country as counted as taxable', () => {
     render(<Harness entry={pensionEntry({ country: 'France' })} />);
     openEntry();

@@ -128,6 +128,12 @@ const RemittanceResults: React.FC<Props> = ({ result, transferLabels }) => {
             <span className="text-ink-soft">+ Assessable remitted income</span>
             <span>{thb(r.foreignAssessableThb)}</span>
           </li>
+          {r.foreignPensionExpenseDeductionThb > 0 && (
+            <li className="form-line">
+              <span className="text-ink-soft">− Expense deduction on employment pensions (50%, shared 100,000 cap)</span>
+              <span>{thb(r.foreignPensionExpenseDeductionThb)}</span>
+            </li>
+          )}
           <li className="form-line">
             <span className="text-ink-soft">− Personal allowance and social security</span>
             <span>{thb(r.allowancesAndDeductionsThb)}</span>

@@ -507,6 +507,7 @@ const ForeignIncomeStep: React.FC<FreelancerStepProps> = ({
                         {entry.pensionType && entry.country && (
                           <PensionTreatyNotice
                             idPrefix={entry.id}
+                            pensionType={entry.pensionType}
                             result={getPensionTreatyResult(entry.country, entry.pensionType, {
                               isThaiNational: formData.isThaiNational ?? false,
                             })}

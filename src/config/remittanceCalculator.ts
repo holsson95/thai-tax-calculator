@@ -7,8 +7,10 @@ export const REMITTANCE_CALCULATOR_CONFIG = {
   /**
    * Whether Thai flat-rate expense deductions are applied to remitted foreign
    * employment/freelance income. The RD Q&A on Por. 161/162 does not address
-   * this, and the existing annual calculator applies none, so the default is
-   * false (higher, more cautious estimate). Shown to users as an assumption.
+   * this, so the default is false (higher, more cautious estimate). Shown to
+   * users as an assumption. Not covered by this flag: foreign pensions for past
+   * employment, which always get the 40(1) deduction (RD PND90 guide; see
+   * tax-data/2026/foreign-income.json#foreign-pension-expense-deduction).
    */
   applyThaiExpenseDeductionsToForeignIncome: false,
 

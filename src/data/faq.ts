@@ -49,13 +49,13 @@ export const faqData: FAQCategory[] = [
       },
       {
         question: 'Is my foreign pension taxable in Thailand?',
-        answer: 'If you are a Thai tax resident (180+ days in Thailand) and you transfer your foreign pension to Thailand, it is assessable income since the 2024 rule change, unless the tax treaty with the paying country makes it taxable only in that country. Which pensions that applies to depends on the treaty and the pension type: US Social Security, Canadian employment pensions and most government service pensions are examples, while Norway\'s treaty leaves every pension taxable in Thailand. Where both countries may tax, the treaty usually lets you credit tax paid abroad. If you leave pension money in an overseas account without remitting it to Thailand, it is not taxable here.',
+        answer: 'If you are a Thai tax resident (180+ days in Thailand) and you transfer your foreign pension to Thailand, it is assessable income since the 2024 rule change, unless the tax treaty with the paying country makes it taxable only in that country. Which pensions that applies to depends on the treaty and the pension type: US Social Security, Canadian employment pensions and most government service pensions are examples, while Norway\'s treaty leaves every pension taxable in Thailand. Where both countries may tax, the treaty usually lets you credit tax paid abroad. If you leave pension money in an overseas account without remitting it to Thailand, it is not taxable here. A taxable workplace or government pension is Section 40(1) income and gets a 50% expense deduction (max 100,000 THB, shared with any Thai salary).',
         relatedArticleSlug: 'foreign-pension-income-thailand-tax',
         sourceId: 'mahanakorn-remittance-rule',
       },
       {
         question: 'Is UK State Pension taxable in Thailand?',
-        answer: 'Yes, for Thai tax residents who bring it into Thailand. The UK-Thailand tax treaty has no general pensions article, so the UK State Pension and UK private pensions are taxed under Thai law when remitted, and any UK tax actually paid can be credited against the Thai tax (Article 23(3)). The exception is UK government service pensions (for example civil service or armed forces): under Article 19(2) they are taxable only in the UK, unless you are both a Thai national and a Thai resident.',
+        answer: 'Yes, for Thai tax residents who bring it into Thailand. The UK-Thailand tax treaty has no general pensions article, so the UK State Pension and UK private pensions are taxed under Thai law when remitted, and any UK tax actually paid can be credited against the Thai tax (Article 23(3)). A UK workplace pension gets the 50% Section 40(1) expense deduction (max 100,000 THB); the Revenue Department has not said whether the State Pension does. The exception is UK government service pensions (for example civil service or armed forces): under Article 19(2) they are taxable only in the UK, unless you are both a Thai national and a Thai resident.',
         relatedArticleSlug: 'foreign-pension-income-thailand-tax',
       },
       {

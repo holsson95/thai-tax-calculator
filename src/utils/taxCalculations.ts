@@ -3,6 +3,8 @@ import { TaxFormData, TaxCalculationResult, TaxBreakdown, TAX_CONSTANTS } from '
 import {
   FreelancerFormData,
   FreelancerTaxResult,
+  ForeignIncomeTaxability,
+  ThaiIncomeEntry,
 } from '../types/freelancerForm';
 import {
   CompanyOwnerFormData,
@@ -25,6 +27,7 @@ import {
   hasLTRForeignIncomeExemption,
 } from './foreignIncomeCalculations';
 import { checkPND94Obligation, checkVATRegistration } from './obligationChecks';
+import { getsSalaryExpenseDeduction } from '../data/pensionExpense';
 
 /**
  * LTR Highly Skilled Professional flat tax rate (17%)
@@ -485,6 +488,25 @@ export function calculateFreelancerDeductions(
 }
 
 /**
+ * Taxable foreign pensions that count as Section 40(1) income, as salary-type entries for the
+ * standard expense deduction. Treaty-exempt, pre-2024 or non-remitted pensions have a
+ * taxableAmount of 0 and are left out.
+ */
+export function foreignPensionSalaryEntries(entries: ForeignIncomeTaxability[]): ThaiIncomeEntry[] {
+  return entries
+    .filter(e => e.entry.isPension && e.taxableAmount > 0 && getsSalaryExpenseDeduction(e.entry.pensionType))
+    .map(e => ({
+      id: `foreign-pension-${e.entry.id}`,
+      grossAmount: e.taxableAmount,
+      incomeType: 'salary_40_1' as const,
+      withholdingAmount: 0,
+      monthReceived: 12,
+      payerName: e.entry.country,
+      description: e.entry.description,
+    }));
+}
+
+/**
  * Calculate complete annual tax for freelancers/self-employed
  * Handles foreign income, expense deductions, tax obligations, and LTR visa benefits
  */
@@ -520,9 +542,17 @@ export function calculateFreelancerTax(formData: FreelancerFormData): Freelancer
   // calculation, so its 40(1) expense deduction must not be subtracted from the
   // remaining (progressive) income. Before 2026-11-25 it was, which understated tax
   // on the non-salary income by up to 100,000 THB of taxable income.
-  const progressiveIncomeEntries = isLTRHighlySkilled
-    ? formData.thaiIncomeEntries.filter(entry => entry.incomeType !== 'salary_40_1')
-    : formData.thaiIncomeEntries;
+  // Taxable foreign pensions for past employment are Section 40(1) income too, so they join
+  // the salary base and share its single 50% / 100,000 THB cap
+  // (tax-data/2026/foreign-income.json#foreign-pension-expense-deduction, applied 2026-11-29).
+  // Before then foreign income got no expense deduction at all.
+  const foreignPension40_1 = foreignPensionSalaryEntries(foreignAnalysis.entries);
+  const progressiveIncomeEntries = [
+    ...(isLTRHighlySkilled
+      ? formData.thaiIncomeEntries.filter(entry => entry.incomeType !== 'salary_40_1')
+      : formData.thaiIncomeEntries),
+    ...foreignPension40_1,
+  ];
   const expenseDeduction = getEffectiveDeduction(
     progressiveIncomeEntries,
     formData.actualExpenses,
@@ -613,6 +643,7 @@ export function calculateFreelancerTax(formData: FreelancerFormData): Freelancer
     vat,
     expenseComparison,
     foreignIncomeTaxability: foreignAnalysis.entries,
+    foreignPensionInSalaryDeduction: foreignPension40_1.reduce((s, e) => s + e.grossAmount, 0),
     incomeByType,
     // LTR-specific fields
     ltrBenefitApplied: isLTRHighlySkilled || isLTRForeignExempt,

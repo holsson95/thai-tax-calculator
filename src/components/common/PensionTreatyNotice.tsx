@@ -1,6 +1,8 @@
 import React from 'react';
 import type { PensionTreatyResult } from '../../data/dtaCountries';
 import { Check } from '../ui/form';
+import type { PensionType } from '../../types/freelancerForm';
+import { pensionExpenseNote } from '../../data/pensionExpense';
 
 const HEADINGS: Record<PensionTreatyResult['status'], string> = {
   exempt: 'Not taxed in Thailand',
@@ -18,7 +20,9 @@ const PensionTreatyNotice: React.FC<{
   isThaiNational?: boolean;
   onThaiNationalChange?: (value: boolean) => void;
   idPrefix: string;
-}> = ({ result, isThaiNational = false, onThaiNationalChange, idPrefix }) => {
+  /** When given and the pension is taxable in Thailand, also says whether the 40(1) expense deduction applies. */
+  pensionType?: PensionType;
+}> = ({ result, isThaiNational = false, onThaiNationalChange, idPrefix, pensionType }) => {
   const askNationality = result.thaiNationalException && onThaiNationalChange;
   return (
     <div
@@ -30,6 +34,11 @@ const PensionTreatyNotice: React.FC<{
         {result.article ? ` · ${result.article}` : ''}
       </p>
       <p className="mt-0.5 text-xs leading-relaxed text-ink-soft">{result.note}</p>
+      {pensionType && result.status !== 'exempt' && (
+        <p className="mt-1.5 text-xs leading-relaxed text-ink-soft" data-testid={`${idPrefix}-pension-expense`}>
+          {pensionExpenseNote(pensionType)}
+        </p>
+      )}
       {askNationality && (
         <Check
           id={`${idPrefix}-thai-national`}
