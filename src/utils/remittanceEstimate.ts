@@ -19,6 +19,7 @@ import { calculateStandardDeduction } from './taxCalculations';
 import { getsSalaryExpenseDeduction } from '../data/pensionExpense';
 import { getDTAStatusByCode, getPensionTreatyResult, PensionTreatyResult } from '../data/dtaCountries';
 import type { PensionType } from '../types/freelancerForm';
+import { TREATY_CLAIM_REGISTRY_ID, TreatyClaimFields, treatyClaimApplies, treatyClaimNote } from '../data/treatyClaim';
 
 export type RemittanceKind = 'income' | 'capital' | 'mixed';
 export type ForeignIncomeType =
@@ -42,7 +43,7 @@ export type RemittanceVisaType =
   | 'thailand_privilege'
   | 'other';
 
-export interface RemittanceInput {
+export interface RemittanceInput extends TreatyClaimFields {
   id: string;
   /** Amount brought into Thailand, in THB at the exchange rate on the transfer date. */
   amountThb: number;
@@ -57,6 +58,8 @@ export interface RemittanceInput {
   pensionCountry?: string;
   /** Only for incomeType 'pension': decides the treaty article (tax-data/2026/dta-pensions.json). */
   pensionType?: PensionType;
+  // treatyExemptionClaimed / treatyClaimArticle (TreatyClaimFields): only for a pension whose
+  // treaty result is unclear or not reviewed. See src/data/treatyClaim.ts.
 }
 
 export interface ThaiIncomeInput {
@@ -76,9 +79,18 @@ export interface RemittanceEstimateInput {
   remittances: RemittanceInput[];
   thaiIncome: ThaiIncomeInput;
   foreignTaxPaidThb: number;
+  /**
+   * Taxpayer is 65 or older: up to 190,000 THB of income is exempt (RD PND90 guide 2024, PDF p. 8;
+   * tax-data/2026/allowances.json#senior-allowance). Added 2026-11-29. Missing means no.
+   */
+  isAge65OrOlder?: boolean;
 }
 
-export type RemittanceStatus = 'assessable' | 'not_assessable' | 'uncertain';
+/**
+ * claimed_exempt: a pension the user says their treaty exempts, which this site has not checked
+ * (src/data/treatyClaim.ts). Not counted, but shown apart from 'not_assessable'.
+ */
+export type RemittanceStatus = 'assessable' | 'not_assessable' | 'uncertain' | 'claimed_exempt';
 
 export interface RemittanceAssessment {
   id: string;
@@ -101,7 +113,8 @@ export type ComplexityFlagId =
   | 'multiple_income_types'
   | 'residency_uncertain'
   | 'foreign_tax_paid'
-  | 'pension_treaty';
+  | 'pension_treaty'
+  | 'treaty_claimed';
 
 export interface ComplexityFlag {
   id: ComplexityFlagId;
@@ -128,6 +141,8 @@ export interface RemittanceEstimateResult {
    */
   foreignPensionExpenseDeductionThb: number;
   allowancesAndDeductionsThb: number;
+  /** The 65+ income exemption actually used: up to 190,000 THB, never more than the income. 0 if under 65. */
+  seniorExemptionThb: number;
   taxableIncomeThb: number;
   estimatedTaxThb: number;
   bracketBreakdown: TaxByBracketLine[];
@@ -135,6 +150,8 @@ export interface RemittanceEstimateResult {
   additionalTaxFromRemittancesThb: number;
   /** Estimated tax if an LTR foreign-income exemption applies; null when the visa is not in an exempt category. */
   estimatedTaxIfLtrExemptionAppliesThb: number | null;
+  /** Estimated tax if every user-claimed treaty exemption fails; null when no claim applied. */
+  estimatedTaxIfTreatyClaimsFailThb: number | null;
   flags: ComplexityFlag[];
   assumptions: Assumption[];
   gracePeriodIsLaw: boolean;
@@ -225,6 +242,11 @@ export function assessRemittance(
   const pension = pensionTreatyFor(r, options.isThaiNational ?? false);
   if (pension?.status === 'exempt' && pension.registryId) {
     return out('not_assessable', 0, pension.note, pension.registryId);
+  }
+
+  // The user says their treaty exempts a pension the site leaves open (added 2026-11-29).
+  if (pension && treatyClaimApplies(pension, r)) {
+    return out('claimed_exempt', 0, treatyClaimNote(pension.country, r.treatyClaimArticle!), TREATY_CLAIM_REGISTRY_ID);
   }
 
   if (r.kind === 'mixed') {
@@ -347,13 +369,21 @@ function buildFlags(input: RemittanceEstimateInput, totalRemitted: number): Comp
   );
   const pensionOpen = pensionTransfers.some((r) => {
     const p = pensionTreatyFor(r, isThaiNational(input));
+    if (p && treatyClaimApplies(p, r)) return false;
     return !p || p.status === 'unclear' || p.status === 'not_reviewed';
   });
   if (pensionOpen) {
     add(
       'pension_treaty',
       'Pension and tax treaty',
-      'Some treaties make certain pensions taxable only in the country paying them. For at least one pension, the paying country or type is missing, this site has not reviewed that treaty, or the treaty is unclear, so it is counted as taxable.'
+      'Some treaties make certain pensions taxable only in the country paying them. For at least one pension, the paying country or type is missing, this site has not reviewed that treaty, or the treaty is unclear, so it is counted as taxable. If you are sure your treaty exempts it, you can mark it exempt and name the article.'
+    );
+  }
+  if (pensionTransfers.some((r) => treatyClaimApplies(pensionTreatyFor(r, isThaiNational(input)), r))) {
+    add(
+      'treaty_claimed',
+      'Treaty exemption you claimed',
+      'At least one pension is left out because you said your tax treaty exempts it. This site has not checked that claim. If the Revenue Department does not accept it, the tax would be higher (shown below the estimate).'
     );
   }
 
@@ -372,6 +402,17 @@ function buildFlags(input: RemittanceEstimateInput, totalRemitted: number): Comp
 const isThaiNational = (input: RemittanceEstimateInput): boolean => input.nationality.toUpperCase() === 'TH';
 
 export function estimateRemittanceTax(input: RemittanceEstimateInput): RemittanceEstimateResult {
+  const result = estimateCore(input);
+  if (!result.remittances.some((a) => a.status === 'claimed_exempt')) return result;
+  // Same input with every treaty claim withdrawn: the tax if the Revenue Department rejects them.
+  const withoutClaims = estimateCore({
+    ...input,
+    remittances: input.remittances.map((r) => ({ ...r, treatyExemptionClaimed: false })),
+  });
+  return { ...result, estimatedTaxIfTreatyClaimsFailThb: withoutClaims.estimatedTaxThb };
+}
+
+function estimateCore(input: RemittanceEstimateInput): RemittanceEstimateResult {
   const isResident = isResidentForDays(input.daysInThailand);
   const assessed = input.remittances.map((r) =>
     assessRemittance(r, input.daysInThailand, { isThaiNational: isThaiNational(input) })
@@ -387,7 +428,14 @@ export function estimateRemittanceTax(input: RemittanceEstimateInput): Remittanc
     TAX_RULES.personalAllowance.value +
     Math.min(money(input.thaiIncome.socialSecurityPaid), TAX_RULES.maxSocialSecurity.value);
 
-  const taxable = (assessable: number) => Math.max(0, assessable - allowancesAndDeductionsThb);
+  // 65+ income exemption: up to 190,000 THB off total income, taken after the expense deduction
+  // as the annual calculator does (calculateFreelancerAllowances). The RD guide does not fix the
+  // order; for salary and pension income the tax is the same either way, as any difference falls
+  // inside the 0% band (TAX_RULES.md, foreign pension expense deduction; ADVISOR_QUESTIONS.md §2.7).
+  const seniorCap = input.isAge65OrOlder ? TAX_RULES.seniorExemption.value : 0;
+  const seniorUsed = (incomeAfterExpenses: number) => Math.min(seniorCap, Math.max(0, incomeAfterExpenses));
+  const taxable = (incomeAfterExpenses: number) =>
+    Math.max(0, incomeAfterExpenses - seniorUsed(incomeAfterExpenses) - allowancesAndDeductionsThb);
 
   // Assessable pensions for past employment are Section 40(1) income: they share the salary's
   // single 50% / 100,000 THB expense deduction. Other foreign income gets none.
@@ -400,9 +448,9 @@ export function estimateRemittanceTax(input: RemittanceEstimateInput): Remittanc
       ? calculateStandardDeduction(salary + employmentPensionThb) - (salary > 0 ? calculateStandardDeduction(salary) : 0)
       : 0;
 
-  const taxableIncomeThb = taxable(
-    thaiAssessableAfterExpensesThb + foreignAssessableThb - foreignPensionExpenseDeductionThb
-  );
+  const incomeAfterExpensesThb = thaiAssessableAfterExpensesThb + foreignAssessableThb - foreignPensionExpenseDeductionThb;
+  const seniorExemptionThb = seniorUsed(incomeAfterExpensesThb);
+  const taxableIncomeThb = taxable(incomeAfterExpensesThb);
   const estimatedTaxThb = calculateThaiTax(taxableIncomeThb);
   const taxOnThaiIncomeOnlyThb = calculateThaiTax(taxable(thaiAssessableAfterExpensesThb));
 
@@ -415,8 +463,18 @@ export function estimateRemittanceTax(input: RemittanceEstimateInput): Remittanc
     },
     {
       id: 'only-personal-allowance',
-      text: 'Only the personal allowance and social security are deducted. Spouse, children, parents, insurance and fund deductions are not included; the Annual Tax Calculator covers them.',
+      text: input.isAge65OrOlder
+        ? 'Only the 65+ income exemption (up to 190,000 THB), the personal allowance and social security are deducted. Spouse, children, parents, insurance and fund deductions are not included; the Annual Tax Calculator covers them.'
+        : 'Only the personal allowance and social security are deducted. Spouse, children, parents, insurance and fund deductions are not included; the Annual Tax Calculator covers them.',
     },
+    ...(input.isAge65OrOlder
+      ? [
+          {
+            id: 'senior-exemption-order',
+            text: 'The 65+ exemption is taken after the expense deduction. The Revenue Department guide does not say which comes first; for salary and pension income the tax is the same either way.',
+          },
+        ]
+      : []),
     {
       id: 'no-foreign-tax-credit',
       text: 'Foreign tax credits under a double tax agreement are not applied.',
@@ -436,12 +494,14 @@ export function estimateRemittanceTax(input: RemittanceEstimateInput): Remittanc
     thaiAssessableAfterExpensesThb,
     foreignPensionExpenseDeductionThb,
     allowancesAndDeductionsThb,
+    seniorExemptionThb,
     taxableIncomeThb,
     estimatedTaxThb,
     bracketBreakdown: getTaxByBracket(taxableIncomeThb),
     taxOnThaiIncomeOnlyThb,
     additionalTaxFromRemittancesThb: estimatedTaxThb - taxOnThaiIncomeOnlyThb,
     estimatedTaxIfLtrExemptionAppliesThb: isLtrForeignIncomeExemptVisa(input.visaType) ? taxOnThaiIncomeOnlyThb : null,
+    estimatedTaxIfTreatyClaimsFailThb: null,
     flags: buildFlags(input, totalRemittedThb),
     assumptions,
     gracePeriodIsLaw: TAX_RULES.proposedRemittanceGracePeriod.value,

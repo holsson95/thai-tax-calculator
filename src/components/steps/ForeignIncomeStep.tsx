@@ -168,9 +168,9 @@ const ForeignIncomeStep: React.FC<FreelancerStepProps> = ({
 
   // Taxability preview: the same engine the results use (residency, LTR, DTA pension
   // exemptions, earned date, remittance year, residency in the year earned).
-  const isEntryTaxable = (entry: ForeignIncomeEntry): { taxable: boolean; reason: string; dtaPensionExempt?: boolean; dtaArticle?: string } => {
+  const isEntryTaxable = (entry: ForeignIncomeEntry): { taxable: boolean; reason: string; dtaPensionExempt?: boolean; dtaArticle?: string; userTreatyClaim?: boolean } => {
     const t = isForeignIncomeTaxable(entry, formData.isThaiResident, formData.visaType, formData.isThaiNational ?? false);
-    return { taxable: t.isTaxable, reason: t.reason, dtaPensionExempt: t.dtaPensionExempt, dtaArticle: t.dtaExemptionArticle };
+    return { taxable: t.isTaxable, reason: t.reason, dtaPensionExempt: t.dtaPensionExempt, dtaArticle: t.dtaExemptionArticle, userTreatyClaim: t.userTreatyClaim };
   };
 
   // Validate all entries
@@ -334,7 +334,10 @@ const ForeignIncomeStep: React.FC<FreelancerStepProps> = ({
                       {!taxability.dtaPensionExempt && taxability.taxable && (
                         <span className="ml-2 text-ink font-medium">Taxable</span>
                       )}
-                      {!taxability.dtaPensionExempt && !taxability.taxable && entry.dateEarned && (
+                      {taxability.userTreatyClaim && (
+                        <span className="ml-2 text-ink-soft font-medium">Treaty claimed</span>
+                      )}
+                      {!taxability.dtaPensionExempt && !taxability.userTreatyClaim && !taxability.taxable && entry.dateEarned && (
                         <span className="ml-2 text-ink-mute">Not Taxable</span>
                       )}
                     </p>
@@ -513,6 +516,15 @@ const ForeignIncomeStep: React.FC<FreelancerStepProps> = ({
                             })}
                             isThaiNational={formData.isThaiNational ?? false}
                             onThaiNationalChange={(v) => setFormData({ ...formData, isThaiNational: v })}
+                            claim={entry}
+                            onClaimChange={(patch) =>
+                              setFormData({
+                                ...formData,
+                                foreignIncomeEntries: formData.foreignIncomeEntries.map((e) =>
+                                  e.id === entry.id ? { ...e, ...patch } : e
+                                ),
+                              })
+                            }
                           />
                         )}
                       </div>
@@ -795,7 +807,9 @@ const ForeignIncomeStep: React.FC<FreelancerStepProps> = ({
                     }`}>
                       {taxability.dtaPensionExempt
                         ? `DTA Exempt (${taxability.dtaArticle})`
-                        : taxability.taxable
+                        : taxability.userTreatyClaim
+                          ? `Treaty exemption you claimed (${taxability.dtaArticle}): not checked by this site`
+                          : taxability.taxable
                           ? 'This income is taxable in Thailand'
                           : 'Not taxable'}
                     </p>

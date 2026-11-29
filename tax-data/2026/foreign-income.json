@@ -271,6 +271,20 @@
       "verified": "partial",
       "verification_notes": "2026-11-28: text read from the RD-hosted PDFs (pypdf text layer). Employment pensions (40(1)) and annuities (40(3)) are supported by primary RD text. State/social-security pensions are NOT settled: neither the guide nor the schedule names them, and no RD ruling was found (one extended web search returned only adviser blogs, which also place 'pensions' in 40(1) without distinguishing state pensions). The RD English Revenue Code page (rd.go.th/english/37749.html) still shows the pre-2017 Section 42 bis text (40%, 60,000 THB); it is an outdated translation, superseded by the 50% / 100,000 figure in the current guide and forms.",
       "used_in": "APPLIED 2026-11-29 (user-approved). Mapping: src/data/pensionExpense.ts (PENSION_EXPENSE_CATEGORY; tested against this rule in src/utils/__tests__/foreignPensionExpense.test.ts). Annual calculator: src/utils/taxCalculations.ts foreignPensionSalaryEntries() adds taxable 40(1) pensions to the salary base of getEffectiveDeduction (one shared cap); result field foreignPensionInSalaryDeduction. Remittance calculator: src/utils/remittanceEstimate.ts foreignPensionExpenseDeductionThb = deduction(salary + pensions) - deduction(salary). unclear and 40(3) types get no deduction. UI: PensionTreatyNotice shows pensionExpenseNote(). Before 2026-11-29 neither calculator gave foreign income any expense deduction."
+    },
+    {
+      "id": "user-claimed-pension-treaty-exemption",
+      "rule": "User may mark a pension exempt under their treaty when this site leaves the treaty question open",
+      "value": null,
+      "conditions": "Calculator behaviour, not a tax rule. Offered only when the pension's treaty result is 'unclear' (the treaty text does not settle the pension type) or 'not_reviewed' (this site has not read that treaty). Not offered when the site's reading is 'taxable' or 'exempt'. The user must name the treaty article; without it the pension stays counted. The line is labelled as the user's own claim, not checked by this site, and the foreign income calculator shows the tax if the claim fails. The site asserts no treaty position.",
+      "source": {
+        "label": "Thai Revenue Department: Double Tax Agreements list (treaty texts); this site's readings in tax-data/2026/dta-pensions.json",
+        "url": "https://www.rd.go.th/english/766.html"
+      },
+      "verified": false,
+      "last_verified": "2026-11-29",
+      "verification_notes": "Added 2026-11-29 (user-approved). Nothing to verify: the claim is the user's, and the calculators say so. Motivation: the Facebook-group case where a treaty-exempt pension was taxed, and the five pension types the treaties do not settle (TAX_RULES.md 'Open research'), which were counted as taxable with no way for a user with advice to say otherwise.",
+      "used_in": "src/data/treatyClaim.ts; src/utils/remittanceEstimate.ts (assessRemittance); src/utils/foreignIncomeCalculations.ts (isForeignIncomeTaxable); src/components/common/PensionTreatyNotice.tsx"
     }
   ]
 }

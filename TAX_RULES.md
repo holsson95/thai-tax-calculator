@@ -180,6 +180,37 @@ Open points:
 - **Actual-expense method:** if a user forces actual expenses in the annual calculator, the 40(1)
   flat deduction (salary and pensions) is replaced, as it already was for Thai salary.
 
+## 2026-11-29 65+ exemption in the foreign income calculator; user-claimed treaty exemption
+
+Both changes were approved by the user on 2026-11-29. Tests:
+`src/utils/__tests__/seniorAndTreatyClaim.test.ts`.
+
+**65+ income exemption in the foreign income calculator.**
+- **Before:** the foreign income calculator (`/foreign-income-tax-calculator`) did not ask for
+  age, so a taxpayer aged 65+ was charged tax on up to 190,000 THB of exempt income. The annual
+  calculator already applied the exemption.
+- **Now:** a new "I am 65 or older" question. `estimateRemittanceTax` takes up to 190,000 THB
+  (`TAX_RULES.seniorExemption`, `allowances.json#senior-allowance`, verified against the RD PND90
+  2024 guide, PDF p. 8) off income after the expense deduction. That is the same order the annual
+  calculator uses, and the exemption is never more than the income. It also applies to the
+  "tax on Thai income only" figure, so the tax due to remittances is not overstated.
+- **Order:** the order against the 50% deduction is not fixed by the RD (ADVISOR_QUESTIONS.md
+  §2.7). For salary and pension income the tax is the same either way.
+
+**User-claimed treaty exemption, in both calculators**
+([`foreign-income.json#user-claimed-pension-treaty-exemption`](tax-data/2026/foreign-income.json),
+`src/data/treatyClaim.ts`).
+- **Before:** a pension whose treaty result is `unclear` or `not_reviewed` was always counted as
+  taxable, with no way to change it. This covers CPP/OAS, the German or Austrian statutory pension,
+  the Swedish public pension, US IRA/401(k) withdrawals, and every treaty not yet read.
+- **Now:** for those results only, the user can tick "My treaty makes this pension taxable only in
+  [country]" and must name the article. The pension is then left out.
+- **How it is labelled:** the annual calculator shows "Treaty claimed". The foreign income
+  calculator gives it a new status, `claimed_exempt` ("Treaty claimed: not counted"), raises a
+  `treaty_claimed` flag and shows `estimatedTaxIfTreatyClaimsFailThb`, the tax if the claim fails.
+- **What it does not do:** it is not offered where the site has read the treaty and found the
+  pension taxable or exempt. The site asserts no treaty position: the claim is the user's.
+
 ## ✅ 3 confirmed calculation bugs — fixed 2026-09-07 (user-approved, tested)
 
 A follow-up verification pass **confirmed** three real bugs found in the

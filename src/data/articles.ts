@@ -1968,7 +1968,7 @@ A pension that is taxable *only* in the paying country is not on your Thai retur
 | Austria | Not settled | Taxable only in Austria, unless Thai national | Taxable in Thailand; Austria may also tax |
 | Poland | No article: taxable in Thailand, credit | Both may tax; Thai credit (from 2023) | No article: taxable in Thailand, credit |
 
-*All rows assume you are a Thai tax resident. "Not settled" means the treaty text does not decide it; the calculators count those as taxable to be cautious. Both the [Annual Tax Calculator](/annual-tax/) and the [foreign income calculator](/foreign-income-tax-calculator/) apply this table when you pick the paying country and pension type.*
+*All rows assume you are a Thai tax resident. "Not settled" means the treaty text does not decide it; the calculators count those as taxable to be cautious. Both the [Annual Tax Calculator](/annual-tax/) and the [foreign income calculator](/foreign-income-tax-calculator/) apply this table when you pick the paying country and pension type. For a "not settled" case or a country not in the table, you can mark the pension exempt if you have checked your treaty, and name the article. The calculators then leave it out and label it as your own claim.*
 
 ---
 

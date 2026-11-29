@@ -9,7 +9,7 @@ const thb = (v: number) => `฿${n(v)}`;
 export function aboutSummary(input: RemittanceEstimateInput, visaLabel: string): string {
   if (!(input.daysInThailand > 0)) return 'About you · not started';
   const resident = input.daysInThailand >= TAX_RULES.residencyDays.value ? 'resident' : 'non-resident';
-  return `About you · ${input.daysInThailand} days · ${resident} · ${visaLabel}`;
+  return `About you · ${input.daysInThailand} days · ${resident}${input.isAge65OrOlder ? " · 65+" : ""} · ${visaLabel}`;
 }
 
 export function transfersSummary(totalThb: number, count: number, needRate = 0): string {

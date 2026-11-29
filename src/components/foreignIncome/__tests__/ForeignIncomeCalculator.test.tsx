@@ -155,4 +155,39 @@ describe('ForeignIncomeCalculator with folders and currencies', () => {
     renderCalc();
     expect(within(screen.getByLabelText('Nationality')).getByRole('option', { name: 'Thailand' })).toBeInTheDocument();
   });
+
+  it('asks whether you are 65 or older and applies the exemption', () => {
+    const onEstimate = vi.fn();
+    renderCalc(onEstimate);
+    setDays('200');
+    fireEvent.click(screen.getByLabelText('I am 65 or older'));
+    fireEvent.change(screen.getByLabelText('Amount'), { target: { value: '300000' } });
+    estimate();
+    expect(onEstimate.mock.calls[0][0].isAge65OrOlder).toBe(true);
+    expect(screen.getByText(/Income exemption, age 65\+/)).toBeInTheDocument();
+  });
+
+  it('lets you claim a treaty exemption for an unclear pension, and shows the tax if it fails', () => {
+    const onEstimate = vi.fn();
+    renderCalc(onEstimate);
+    setDays('200');
+    fireEvent.change(screen.getByLabelText('Income type'), { target: { value: 'pension' } });
+    fireEvent.change(screen.getByLabelText('Country paying the pension'), { target: { value: 'DE' } });
+    fireEvent.change(screen.getByLabelText('Pension type'), { target: { value: 'aged_state_pension' } });
+    fireEvent.click(screen.getByLabelText(/My treaty makes this pension taxable only in Germany/));
+    fireEvent.change(screen.getByLabelText('Treaty article you rely on'), { target: { value: 'Art. 18(2)' } });
+    fireEvent.change(screen.getByLabelText('Amount'), { target: { value: '600000' } });
+    estimate();
+    expect(onEstimate.mock.calls[0][0].remittances[0]).toMatchObject({ treatyExemptionClaimed: true, treatyClaimArticle: 'Art. 18(2)' });
+    expect(screen.getByText('Treaty claimed: not counted')).toBeInTheDocument();
+    expect(screen.getByTestId('fic-treaty-claim-fallback')).toBeInTheDocument();
+  });
+
+  it('does not offer the claim where the treaty settles the pension', () => {
+    renderCalc();
+    fireEvent.change(screen.getByLabelText('Income type'), { target: { value: 'pension' } });
+    fireEvent.change(screen.getByLabelText('Country paying the pension'), { target: { value: 'NO' } });
+    fireEvent.change(screen.getByLabelText('Pension type'), { target: { value: 'private_occupational' } });
+    expect(screen.queryByLabelText(/My treaty makes this pension taxable only in/)).not.toBeInTheDocument();
+  });
 });

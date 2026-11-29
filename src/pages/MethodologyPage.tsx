@@ -285,6 +285,19 @@ const MethodologyPage: React.FC = () => {
             (such as Canada's CPP and OAS or the German statutory pension), is counted as taxable, and the
             result says so.
           </p>
+          <p>
+            For those unreviewed and unsettled cases only, you can mark the pension as exempt under your
+            treaty if you have checked the treaty yourself or with an adviser, and name the article you rely
+            on. The calculators then leave it out and label it as your own claim, which this site has not
+            checked. The foreign income calculator also shows the tax if the Revenue Department does not
+            accept the claim. The option is not offered where we have read the treaty and it settles the
+            pension.
+          </p>
+          <p>
+            Both calculators apply the 65+ income exemption: up to 190,000 THB of income, never more than the
+            income itself, taken after the expense deduction. The Revenue Department guide does not fix the
+            order of the two. For salary and pension income the tax comes out the same either way.
+          </p>
         </section>
 
         <section>

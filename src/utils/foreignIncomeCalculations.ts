@@ -7,6 +7,7 @@ import {
 import { TAX_THRESHOLDS } from '../config/taxConfig';
 import { TAX_RULES, RULES_TAX_YEAR } from '../config/taxRules';
 import { hasDTAWithThailand, getPensionTreatyResult, PensionTreatyResult } from '../data/dtaCountries';
+import { treatyClaimApplies, treatyClaimNote } from '../data/treatyClaim';
 
 /**
  * LTR visa types that grant foreign income tax exemption
@@ -99,6 +100,23 @@ export function isForeignIncomeTaxable(
       dtaCreditDisallowed: 0,
       dtaPensionExempt: true,
       dtaExemptionArticle: pension.article,
+    };
+  }
+
+  // The user says their treaty exempts a pension the site leaves open (added 2026-11-29,
+  // src/data/treatyClaim.ts). Left out of Thai tax and labelled as an unchecked claim.
+  if (pension && treatyClaimApplies(pension, entry)) {
+    return {
+      entry,
+      isTaxable: false,
+      reason: treatyClaimNote(pension.country, entry.treatyClaimArticle!),
+      taxableAmount: 0,
+      foreignTaxCredit: 0,
+      hasDTA: dtaResult.hasDTA,
+      dtaCreditAllowed: dtaResult.creditAllowed,
+      dtaCreditDisallowed: 0,
+      userTreatyClaim: true,
+      dtaExemptionArticle: entry.treatyClaimArticle!.trim(),
     };
   }
 

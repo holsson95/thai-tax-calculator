@@ -1,4 +1,5 @@
 import { TaxFormData } from './taxForm';
+import type { TreatyClaimFields } from '../data/treatyClaim';
 
 /**
  * Income types per Thailand Revenue Code sections
@@ -49,7 +50,7 @@ export type PensionType =
  * Foreign income entry with remittance tracking
  * Per 2024+ rules: foreign income taxable if earned on/after 2024-01-01 and remitted to Thailand
  */
-export interface ForeignIncomeEntry {
+export interface ForeignIncomeEntry extends TreatyClaimFields {
   id: string;
   amount: number;
   currency: string;
@@ -70,6 +71,8 @@ export interface ForeignIncomeEntry {
    * tax-data/2026/foreign-income.json#residency-tested-in-year-earned
    */
   residentInYearEarned?: 'yes' | 'no' | 'unsure';
+  // treatyExemptionClaimed / treatyClaimArticle (TreatyClaimFields): only for a pension whose
+  // treaty result is unclear or not reviewed. See src/data/treatyClaim.ts.
 }
 
 /**
@@ -252,6 +255,8 @@ export interface ForeignIncomeTaxability {
   // Pension DTA exemption
   dtaPensionExempt?: boolean;   // true if fully exempt under DTA pension article
   dtaExemptionArticle?: string; // e.g. "Article 19(2)"
+  /** True when left out because the user claimed a treaty exemption this site has not checked. */
+  userTreatyClaim?: boolean;
 }
 
 /**

@@ -366,6 +366,19 @@ const ForeignIncomeCalculator: React.FC<ForeignIncomeCalculatorProps> = ({ onEst
             </div>
           </div>
           <div className="mt-6">
+            <Check
+              id="fic-age65"
+              checked={!!input.isAge65OrOlder}
+              onChange={(v) => set('isAge65OrOlder', v)}
+              aria-describedby="fic-age65-hint"
+            >
+              I am 65 or older
+            </Check>
+            <p id="fic-age65-hint" className={hintCls}>
+              Up to {TAX_RULES.seniorExemption.value.toLocaleString('en-US')} THB of your income is exempt from Thai tax.
+            </p>
+          </div>
+          <div className="mt-6">
             <p className={labelCls} id="fic-types-label">
               Foreign income you have (tick all that apply)
             </p>
@@ -525,7 +538,14 @@ const ForeignIncomeCalculator: React.FC<ForeignIncomeCalculatorProps> = ({ onEst
                             const treaty = pensionTreatyFor(r, input.nationality === 'TH');
                             return treaty ? (
                               <div className="sm:col-span-2">
-                                <PensionTreatyNotice idPrefix={r.id} result={treaty} pensionType={r.pensionType} isThaiNational={input.nationality === 'TH'} />
+                                <PensionTreatyNotice
+                                  idPrefix={r.id}
+                                  result={treaty}
+                                  pensionType={r.pensionType}
+                                  isThaiNational={input.nationality === 'TH'}
+                                  claim={r}
+                                  onClaimChange={(patch) => updateRemittance(r.id, patch)}
+                                />
                               </div>
                             ) : null;
                           })()}

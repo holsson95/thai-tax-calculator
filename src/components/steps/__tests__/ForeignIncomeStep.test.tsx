@@ -88,4 +88,23 @@ describe('ForeignIncomeStep — pension treaty notice (dta-pensions.json)', () =
     openEntry();
     expect(screen.getByText(/Treaty not reviewed: counted as taxable/)).toBeInTheDocument();
   });
+
+  it('lets the user claim a treaty exemption for an unclear pension once they name the article', () => {
+    render(<Harness entry={pensionEntry({ country: 'Germany', pensionType: 'social_security' })} />);
+    openEntry();
+    fireEvent.click(screen.getByLabelText(/My treaty makes this pension taxable only in Germany/));
+    expect(latest.foreignIncomeEntries[0].treatyExemptionClaimed).toBe(true);
+    expect(screen.getByText(/Enter the article to apply the claim/)).toBeInTheDocument();
+    expect(screen.getByText('This income is taxable in Thailand')).toBeInTheDocument();
+
+    fireEvent.change(screen.getByLabelText('Treaty article you rely on'), { target: { value: 'Art. 18(2)' } });
+    expect(latest.foreignIncomeEntries[0].treatyClaimArticle).toBe('Art. 18(2)');
+    expect(screen.getByText(/Treaty exemption you claimed \(Art\. 18\(2\)\): not checked by this site/)).toBeInTheDocument();
+  });
+
+  it('does not offer the claim when the treaty exempts or taxes the pension', () => {
+    render(<Harness entry={pensionEntry()} />);
+    openEntry();
+    expect(screen.queryByTestId('p1-treaty-claim')).not.toBeInTheDocument();
+  });
 });

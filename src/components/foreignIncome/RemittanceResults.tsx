@@ -15,6 +15,7 @@ const STATUS_TAG: Record<RemittanceStatus, { label: string; cls: string }> = {
   assessable: { label: 'May be taxable', cls: 'border-2 border-desk bg-desk text-white' },
   not_assessable: { label: 'Likely not taxable', cls: 'border-2 border-ink/25 text-ink-mute' },
   uncertain: { label: 'Unclear: counted', cls: 'border-2 border-dashed border-desk text-ink' },
+  claimed_exempt: { label: 'Treaty claimed: not counted', cls: 'border-2 border-dashed border-ink/40 text-ink-soft' },
 };
 
 interface Props {
@@ -75,6 +76,13 @@ const RemittanceResults: React.FC<Props> = ({ result, transferLabels }) => {
         </p>
       )}
 
+      {r.estimatedTaxIfTreatyClaimsFailThb !== null && (
+        <p className="note mt-6" data-testid="fic-treaty-claim-fallback">
+          If the Revenue Department does not accept the treaty exemption you claimed, the estimate would be{' '}
+          <strong className="font-mono font-bold tabular-nums text-ink">{thb(r.estimatedTaxIfTreatyClaimsFailThb)}</strong>.
+        </p>
+      )}
+
       {r.flags.length > 0 && (
         <div className="note-strong mt-8">
           <h3>
@@ -132,6 +140,12 @@ const RemittanceResults: React.FC<Props> = ({ result, transferLabels }) => {
             <li className="form-line">
               <span className="text-ink-soft">− Expense deduction on employment pensions (50%, shared 100,000 cap)</span>
               <span>{thb(r.foreignPensionExpenseDeductionThb)}</span>
+            </li>
+          )}
+          {r.seniorExemptionThb > 0 && (
+            <li className="form-line">
+              <span className="text-ink-soft">− Income exemption, age 65+ (up to 190,000)</span>
+              <span>{thb(r.seniorExemptionThb)}</span>
             </li>
           )}
           <li className="form-line">
