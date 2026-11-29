@@ -39,6 +39,9 @@ const DEFAULT: TaxFreeInput = {
 const TaxFreeRemittanceCalculator: React.FC = () => {
   const [input, setInput] = useState<TaxFreeInput>(DEFAULT);
   const set = <K extends keyof TaxFreeInput>(key: K, value: TaxFreeInput[K]) => setInput((i) => ({ ...i, [key]: value }));
+  // A treaty claim belongs to one country and pension type: clear it when either changes.
+  const setPension = (patch: Pick<TaxFreeInput, 'pensionCountry'> | Pick<TaxFreeInput, 'pensionType'>) =>
+    setInput((i) => ({ ...i, ...patch, treatyExemptionClaimed: false, treatyClaimArticle: '' }));
   const setThai = (key: keyof TaxFreeInput['thaiIncome'], value: number) =>
     setInput((i) => ({ ...i, thaiIncome: { ...i.thaiIncome, [key]: value } }));
 
@@ -110,7 +113,7 @@ const TaxFreeRemittanceCalculator: React.FC = () => {
                 id="tf-pension-country"
                 className={inputCls}
                 value={input.pensionCountry ?? ''}
-                onChange={(e) => set('pensionCountry', e.target.value || undefined)}
+                onChange={(e) => setPension({ pensionCountry: e.target.value || undefined })}
               >
                 <option value="">Select…</option>
                 {ALL_COUNTRIES.map((c) => (
@@ -128,7 +131,7 @@ const TaxFreeRemittanceCalculator: React.FC = () => {
                 id="tf-pension-type"
                 className={inputCls}
                 value={input.pensionType ?? ''}
-                onChange={(e) => set('pensionType', (e.target.value || undefined) as PensionType | undefined)}
+                onChange={(e) => setPension({ pensionType: (e.target.value || undefined) as PensionType | undefined })}
               >
                 <option value="">Select…</option>
                 {PENSION_TYPE_OPTIONS.map((o) => (
@@ -149,6 +152,8 @@ const TaxFreeRemittanceCalculator: React.FC = () => {
                   pensionType={input.pensionType}
                   isThaiNational={isThaiNational}
                   onThaiNationalChange={(v) => set('nationality', v ? 'TH' : '')}
+                  claim={input}
+                  onClaimChange={(patch) => setInput((i) => ({ ...i, ...patch }))}
                 />
               </div>
             )}
@@ -191,8 +196,19 @@ const TaxFreeRemittanceCalculator: React.FC = () => {
           </p>
         ) : result.kind === 'no_limit' ? (
           <div className="relative border-2 border-desk" data-testid="tf-result">
-            <ResultCell label={`Tax-free amount, ${RULES_TAX_YEAR}`} value="No limit" className="pr-28" />
+            <ResultCell
+              label={`Tax-free amount, ${RULES_TAX_YEAR}`}
+              value="No limit"
+              note={result.ifClaimFailsThb !== undefined ? 'based on your own treaty claim' : undefined}
+              className="pr-28"
+            />
             <p className="border-t-2 border-desk px-4 py-3 text-sm leading-relaxed text-ink-soft">{result.reason}</p>
+            {result.ifClaimFailsThb !== undefined && (
+              <p className="border-t-2 border-desk px-4 py-3 text-sm leading-relaxed text-ink" data-testid="tf-claim-fallback">
+                If the Revenue Department does not accept the claim, the most you can bring in with no Thai tax is{' '}
+                <strong className="font-mono tabular-nums">{thb(result.ifClaimFailsThb)}</strong>.
+              </p>
+            )}
             <Stamp className="absolute right-3 top-3">Estimate</Stamp>
           </div>
         ) : (
@@ -252,8 +268,8 @@ const TaxFreeRemittanceCalculator: React.FC = () => {
 
             {result.treatyUnclear && (
               <p className="note mt-6" data-testid="tf-treaty-unclear">
-                The treaty does not clearly settle this pension, so it is counted as taxable to be cautious. If it is exempt,
-                there is no limit.
+                The treaty does not clearly settle this pension, so it is counted as taxable to be cautious. If you have
+                checked the treaty and it exempts the pension, tick the box under the treaty note and name the article.
               </p>
             )}
             {pensionDetailsMissing && (

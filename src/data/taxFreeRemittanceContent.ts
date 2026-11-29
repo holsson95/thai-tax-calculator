@@ -12,6 +12,10 @@ export const TAX_FREE_REMITTANCE_META = {
   description:
     'Find the most pension or foreign income you can bring into Thailand this year with no Thai tax. Applies the 65+ exemption, pension deduction and tax treaties.',
   canonicalUrl: `${SITE_URL}${TAX_FREE_REMITTANCE_PATH}`,
+  /** Link preview; source scripts/brand/og-tax-free.html. */
+  ogImage: `${SITE_URL}/og-tax-free.png`,
+  ogImageAlt:
+    'How much can I bring into Thailand tax-free? Example tax-free amounts for 2026: UK workplace pension 310,000 THB under 65 and 500,000 THB at 65+.',
 };
 
 export const TAX_FREE_REMITTANCE_FAQS: CalcFaq[] = [

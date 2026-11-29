@@ -10,6 +10,9 @@ const root = path.resolve(__dirname, '../..');
   await og.goto('file://' + path.join(__dirname, 'og-image.html'));
   await og.evaluate(() => document.fonts.ready);
   await og.screenshot({ path: path.join(root, 'public/og-image.png') });
+  await og.goto('file://' + path.join(__dirname, 'og-tax-free.html'));
+  await og.evaluate(() => document.fonts.ready);
+  await og.screenshot({ path: path.join(root, 'public/og-tax-free.png') });
   for (const [size, name] of [[32, 'favicon-32.png'], [180, 'apple-touch-icon.png']]) {
     const p = await b.newPage({ viewport: { width: size, height: size } });
     const svg = fs.readFileSync(path.join(root, 'public/favicon.svg'), 'utf8')

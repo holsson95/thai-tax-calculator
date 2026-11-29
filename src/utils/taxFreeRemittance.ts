@@ -16,8 +16,9 @@ import {
   ThaiIncomeInput,
 } from './remittanceEstimate';
 import type { PensionType } from '../types/freelancerForm';
+import type { TreatyClaimFields } from '../data/treatyClaim';
 
-export interface TaxFreeInput {
+export interface TaxFreeInput extends TreatyClaimFields {
   daysInThailand: number;
   isAge65OrOlder: boolean;
   /** ISO code; 'TH' turns off treaty exemptions that exclude Thai nationals. */
@@ -38,6 +39,8 @@ export type TaxFreeResult =
       /** No limit: this income is not taxed in Thailand when brought in this year. */
       kind: 'no_limit';
       reason: string;
+      /** Set when "no limit" rests only on the user's own treaty claim: the limit if that claim fails. */
+      ifClaimFailsThb?: number;
     }
   | {
       kind: 'limit';
@@ -71,7 +74,14 @@ function estimateFor(input: TaxFreeInput, amountThb: number): RemittanceEstimate
         kind: 'income',
         incomeType: input.incomeType,
         residentInYearEarned: 'yes',
-        ...(input.incomeType === 'pension' ? { pensionCountry: input.pensionCountry, pensionType: input.pensionType } : {}),
+        ...(input.incomeType === 'pension'
+          ? {
+              pensionCountry: input.pensionCountry,
+              pensionType: input.pensionType,
+              treatyExemptionClaimed: input.treatyExemptionClaimed,
+              treatyClaimArticle: input.treatyClaimArticle,
+            }
+          : {}),
       },
     ],
     thaiIncome: input.thaiIncome,
@@ -88,6 +98,14 @@ export function findTaxFreeRemittance(input: TaxFreeInput): TaxFreeResult {
   const probe = estimateFor(input, SEARCH_CEILING_THB);
   const assessed = probe.remittances[0];
   if (assessed.assessableThb === 0) {
+    if (assessed.status === 'claimed_exempt') {
+      const withoutClaim = findTaxFreeRemittance({ ...input, treatyExemptionClaimed: false });
+      return {
+        kind: 'no_limit',
+        reason: assessed.reason,
+        ifClaimFailsThb: withoutClaim.kind === 'limit' ? withoutClaim.maxTaxFreeThb : undefined,
+      };
+    }
     return { kind: 'no_limit', reason: assessed.reason };
   }
 

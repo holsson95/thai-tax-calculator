@@ -210,6 +210,10 @@ Both changes were approved by the user on 2026-11-29. Tests:
   `treaty_claimed` flag and shows `estimatedTaxIfTreatyClaimsFailThb`, the tax if the claim fails.
 - **What it does not do:** it is not offered where the site has read the treaty and found the
   pension taxable or exempt. The site asserts no treaty position: the claim is the user's.
+- **Tax-free remittance calculator (added later on 2026-11-29):** the same claim is offered there.
+  A claimed pension shows "No limit", labelled as based on the user's own claim, together with the
+  limit that applies if the claim is not accepted (`ifClaimFailsThb`). Changing the country or
+  pension type clears the claim.
 
 ## ✅ 3 confirmed calculation bugs — fixed 2026-09-07 (user-approved, tested)
 

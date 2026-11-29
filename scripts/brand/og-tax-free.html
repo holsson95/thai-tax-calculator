@@ -1,0 +1,54 @@
+<!doctype html>
+<!-- Source for public/og-tax-free.png (1200x630 link preview of /tax-free-remittance-calculator/).
+     Re-render with scripts/brand/render.cjs after editing. The figures must match
+     findTaxFreeRemittance: src/components/taxFree/__tests__/ogImage.test.ts checks them. -->
+<html><head><meta charset="utf-8"><style>
+@font-face{font-family:Manrope;src:url(../../node_modules/@fontsource-variable/manrope/files/manrope-latin-wght-normal.woff2) format('woff2');font-weight:200 800}
+@font-face{font-family:JBM;src:url(../../node_modules/@fontsource-variable/jetbrains-mono/files/jetbrains-mono-latin-wght-normal.woff2) format('woff2');font-weight:100 800}
+*{box-sizing:border-box;margin:0}
+body{width:1200px;height:630px;overflow:hidden;background:#344A9B;font-family:Manrope;color:#FFFDF5;position:relative}
+.brand{position:absolute;left:72px;top:60px;display:flex;align-items:center;gap:14px;font-weight:800;font-size:30px;letter-spacing:-.02em}
+h1{position:absolute;left:72px;top:128px;width:560px;font-weight:800;font-size:62px;line-height:1.04;letter-spacing:-.035em}
+.sub{position:absolute;left:72px;top:380px;width:520px;font-size:23px;line-height:1.4;color:#DDE3F4}
+.perf{position:absolute;left:0;right:0;bottom:62px;border-top:3px dotted rgba(175,199,232,.55)}
+.url{position:absolute;left:72px;bottom:20px;font-family:JBM;font-size:20px;letter-spacing:.08em;color:#AFC7E8}
+.stack{position:absolute;left:660px;top:70px;width:470px;height:470px}
+.s{position:absolute;inset:0;box-shadow:0 1px 0 rgba(31,43,92,.08),0 18px 36px -12px rgba(25,34,70,.45)}
+.sky{background:#AFC7E8;transform:translate(34px,26px) rotate(4deg)}
+.pink{background:#E9A8B8;transform:translate(22px,16px) rotate(2.4deg)}
+.can{background:#F0E4BF;transform:translate(11px,8px) rotate(1.2deg)}
+.paper{background:#FFFDF5;color:#25304A;padding:36px 32px}
+.lab{font-size:13px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:#25304A;border-bottom:2px solid #344A9B;padding-bottom:8px;margin-bottom:6px}
+table{width:100%;border-collapse:collapse;font-size:18px}
+th{font-size:13px;font-weight:700;color:#5A6380;text-align:right;padding:10px 0 8px}
+th:first-child{text-align:left}
+td{padding:18px 0;border-top:1px solid rgba(37,48,74,.18)}
+td+td{text-align:right;font-family:JBM;font-size:19px;white-space:nowrap;padding-left:14px}
+td.big{font-weight:700;color:#344A9B}
+.fine{margin-top:26px;font-size:13px;line-height:1.45;color:#5A6380}
+</style></head><body>
+<div class="brand">
+  <svg viewBox="0 0 28 28" width="40" height="40"><rect x="7" y="3" width="17" height="21" fill="#AFC7E8" transform="rotate(8 15 14)"/><rect x="5.5" y="4" width="17" height="21" fill="#F0E4BF" transform="rotate(3 14 14)"/><rect x="4" y="5" width="17" height="21" fill="#FFFDF5"/><path d="M7.5 11h10M7.5 15h10M7.5 19h6" stroke="#344A9B" stroke-width="1.6"/></svg>
+  MyThaiTaxes
+</div>
+<h1>How much can I bring into Thailand tax-free?</h1>
+<p class="sub">Free calculator for pensions and foreign income. Applies the 65+ exemption and tax treaties.</p>
+<div class="stack">
+  <div class="s sky"></div><div class="s pink"></div><div class="s can"></div>
+  <div class="s paper">
+    <div class="lab">Tax-free amount · tax year 2026</div>
+    <table>
+      <thead><tr><th>Income</th><th>Under 65</th><th>65+</th></tr></thead>
+      <tbody>
+        <tr data-example="UK workplace pension"><td>UK workplace pension</td><td>฿310,000</td><td class="big">฿500,000</td></tr>
+        <tr data-example="UK State Pension"><td>UK State Pension</td><td>฿210,000</td><td class="big">฿400,000</td></tr>
+        <tr data-example="Dividends or interest"><td>Dividends, interest</td><td>฿210,000</td><td class="big">฿400,000</td></tr>
+        <tr data-example="US Social Security"><td>US Social Security</td><td>No limit</td><td class="big">No limit</td></tr>
+      </tbody>
+    </table>
+    <p class="fine">Single Thai tax resident, no Thai income, income earned this year. An estimate, not tax advice.</p>
+  </div>
+</div>
+<div class="perf"></div>
+<div class="url">MYTHAITAXES.COM</div>
+</body></html>

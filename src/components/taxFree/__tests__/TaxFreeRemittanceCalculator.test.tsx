@@ -56,6 +56,29 @@ describe('TaxFreeRemittanceCalculator', () => {
     pension('DE', 'aged_state_pension');
     expect(screen.getByTestId('tf-treaty-unclear')).toBeInTheDocument();
   });
+
+  it('a treaty claim with an article gives no limit and shows the fallback limit', () => {
+    renderCalc();
+    fireEvent.change(screen.getByLabelText('Days in Thailand this year'), { target: { value: '200' } });
+    pension('DE', 'aged_state_pension');
+    fireEvent.click(screen.getByLabelText(/My treaty makes this pension taxable only in/));
+    expect(screen.getByTestId('tf-max')).toHaveTextContent('฿210,000');
+    fireEvent.change(screen.getByLabelText('Treaty article you rely on'), { target: { value: 'Art. 18' } });
+    expect(within(screen.getByTestId('tf-result')).getByText('No limit')).toBeInTheDocument();
+    expect(screen.getByTestId('tf-claim-fallback')).toHaveTextContent('฿210,000');
+  });
+
+  it('changing the pension clears the claim', () => {
+    renderCalc();
+    fireEvent.change(screen.getByLabelText('Days in Thailand this year'), { target: { value: '200' } });
+    pension('DE', 'aged_state_pension');
+    fireEvent.click(screen.getByLabelText(/My treaty makes this pension taxable only in/));
+    fireEvent.change(screen.getByLabelText('Treaty article you rely on'), { target: { value: 'Art. 18' } });
+    fireEvent.change(screen.getByLabelText('Pension type'), { target: { value: 'private_occupational' } });
+    fireEvent.change(screen.getByLabelText('Pension type'), { target: { value: 'aged_state_pension' } });
+    expect(screen.getByLabelText(/My treaty makes this pension taxable only in/)).not.toBeChecked();
+    expect(screen.getByTestId('tf-max')).toHaveTextContent('฿210,000');
+  });
 });
 
 describe('TaxFreeRemittancePage', () => {

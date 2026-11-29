@@ -172,6 +172,9 @@ const TaxFreeRemittancePage: React.FC = () => (
       <meta property="og:description" content={TAX_FREE_REMITTANCE_META.description} />
       <meta property="og:url" content={TAX_FREE_REMITTANCE_META.canonicalUrl} />
       <meta property="og:type" content="website" />
+      <meta property="og:image" content={TAX_FREE_REMITTANCE_META.ogImage} />
+      <meta property="og:image:alt" content={TAX_FREE_REMITTANCE_META.ogImageAlt} />
+      <meta name="twitter:image" content={TAX_FREE_REMITTANCE_META.ogImage} />
       {TAX_FREE_REMITTANCE_SCHEMA.map((schema, i) => (
         <script key={i} type="application/ld+json">
           {JSON.stringify(schema)}

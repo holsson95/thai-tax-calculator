@@ -1,0 +1,23 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "design-system-font",
+        "value": "jbm",
+        "createdAt": "2026-11-29T09:09:37.286Z",
+        "reason": "Claude: local @font-face alias for JetBrains Mono, the site's mono font; copied from existing scripts/brand/og-image.html"
+      },
+      {
+        "rule": "dark-glow",
+        "value": "*",
+        "files": [
+          "scripts/brand/og-tax-free.html"
+        ],
+        "createdAt": "2026-11-29T09:09:37.301Z",
+        "reason": "Claude: neutral navy elevation shadow on the paper stack, identical to existing og-image.html"
+      }
+    ]
+  }
+}

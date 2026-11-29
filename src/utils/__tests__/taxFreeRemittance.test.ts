@@ -100,3 +100,29 @@ it('flags an unclear treaty answer (counted to be cautious)', () => {
   expect(limit({ pensionCountry: 'DE', pensionType: 'aged_state_pension' }).treatyUnclear).toBe(true);
   expect(limit().treatyUnclear).toBe(false);
 });
+
+describe('user-claimed treaty exemption', () => {
+  const de = { pensionCountry: 'DE', pensionType: 'aged_state_pension' as const };
+
+  it('a claim with an article gives no limit, and keeps the limit if the claim fails', () => {
+    const r = findTaxFreeRemittance(input({ ...de, treatyExemptionClaimed: true, treatyClaimArticle: 'Art. 18' }));
+    expect(r.kind).toBe('no_limit');
+    if (r.kind === 'no_limit') {
+      expect(r.reason).toMatch(/has not checked that claim/);
+      expect(r.ifClaimFailsThb).toBe(210_000);
+    }
+  });
+
+  it('a claim without an article is ignored', () => {
+    expect(findTaxFreeRemittance(input({ ...de, treatyExemptionClaimed: true, treatyClaimArticle: ' ' })).kind).toBe('limit');
+  });
+
+  it('a claim cannot override a treaty answer the site has checked', () => {
+    expect(limit({ treatyExemptionClaimed: true, treatyClaimArticle: 'Art. 18' }).maxTaxFreeThb).toBe(310_000);
+  });
+
+  it('a treaty-exempt pension has no fallback figure', () => {
+    const r = findTaxFreeRemittance(input({ pensionType: 'government_service' }));
+    expect(r.kind === 'no_limit' && r.ifClaimFailsThb).toBeUndefined();
+  });
+});

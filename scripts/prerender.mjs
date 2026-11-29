@@ -41,6 +41,14 @@ for (const route of routes) {
     '<div id="root"></div>',
     `<div id="root">${appHtml}</div>`
   );
+  // A page that sets its own preview image replaces the site-wide default in index.html
+  // (both are 1200x630, so the default width/height tags stay).
+  if (helmetTags && helmetTags.includes('property="og:image"')) {
+    fullHtml = fullHtml
+      .replace(/\s*<meta property="og:image" content="[^"]*" \/>/, '')
+      .replace(/\s*<meta property="og:image:alt" content="[^"]*" \/>/, '')
+      .replace(/\s*<meta name="twitter:image" content="[^"]*" \/>/, '');
+  }
   if (helmetTags) {
     fullHtml = fullHtml.replace(
       '<title>Thai Tax Calculator</title>',

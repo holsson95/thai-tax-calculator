@@ -284,7 +284,7 @@
       "verified": false,
       "last_verified": "2026-11-29",
       "verification_notes": "Added 2026-11-29 (user-approved). Nothing to verify: the claim is the user's, and the calculators say so. Motivation: the Facebook-group case where a treaty-exempt pension was taxed, and the five pension types the treaties do not settle (TAX_RULES.md 'Open research'), which were counted as taxable with no way for a user with advice to say otherwise.",
-      "used_in": "src/data/treatyClaim.ts; src/utils/remittanceEstimate.ts (assessRemittance); src/utils/foreignIncomeCalculations.ts (isForeignIncomeTaxable); src/components/common/PensionTreatyNotice.tsx"
+      "used_in": "src/data/treatyClaim.ts; src/utils/remittanceEstimate.ts (assessRemittance); src/utils/foreignIncomeCalculations.ts (isForeignIncomeTaxable); src/utils/taxFreeRemittance.ts (findTaxFreeRemittance); src/components/common/PensionTreatyNotice.tsx"
     }
   ]
 }
