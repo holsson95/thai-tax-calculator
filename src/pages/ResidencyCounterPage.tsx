@@ -163,6 +163,9 @@ const ResidencyCounterPage: React.FC = () => (
       <meta property="og:description" content={RESIDENCY_COUNTER_META.description} />
       <meta property="og:url" content={RESIDENCY_COUNTER_META.canonicalUrl} />
       <meta property="og:type" content="website" />
+      <meta property="og:image" content={RESIDENCY_COUNTER_META.ogImage} />
+      <meta property="og:image:alt" content={RESIDENCY_COUNTER_META.ogImageAlt} />
+      <meta name="twitter:image" content={RESIDENCY_COUNTER_META.ogImage} />
       {RESIDENCY_COUNTER_SCHEMA.map((schema, i) => (
         <script key={i} type="application/ld+json">
           {JSON.stringify(schema)}

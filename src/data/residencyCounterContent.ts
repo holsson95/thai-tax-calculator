@@ -13,6 +13,10 @@ export const RESIDENCY_COUNTER_META = {
   description:
     'Add your trips to count your days in Thailand this year, see if you reach the 180-day tax residency test, and how many days you have left.',
   canonicalUrl: `${SITE_URL}${RESIDENCY_COUNTER_PATH}`,
+  /** Link preview; source scripts/brand/og-residency.html. */
+  ogImage: `${SITE_URL}/og-residency.png`,
+  ogImageAlt:
+    'Am I a Thai tax resident this year? Example: stays of 147 and 61 days add up to 208 days in 2026, a Thai tax resident from 2 November.',
 };
 
 export const RESIDENCY_COUNTER_FAQS: CalcFaq[] = [
