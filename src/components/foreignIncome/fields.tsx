@@ -16,7 +16,7 @@ interface MoneyFieldProps {
   label: string;
   value: number;
   onChange: (n: number) => void;
-  hint?: string;
+  hint?: React.ReactNode;
   /** Shown inside the field before the number: '฿' or a currency code. */
   prefix?: string;
 }

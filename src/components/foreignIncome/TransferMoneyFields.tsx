@@ -176,7 +176,19 @@ const TransferMoneyFields: React.FC<Props> = ({ idPrefix, value, onChange, showI
           prefix={prefix}
           value={value.incomePortion ?? 0}
           onChange={(n) => onChange({ ...value, incomePortion: n || undefined })}
-          hint="Leave blank to count the whole amount (cautious)."
+          hint={
+            <>
+              Leave blank to count the whole amount (cautious).{' '}
+              <a
+                href="/articles/mixed-savings-income-transfers-thailand/"
+                target="_blank"
+                rel="noopener"
+                className="underline underline-offset-2 hover:text-ink"
+              >
+                How to split a mixed transfer
+              </a>
+            </>
+          }
         />
       )}
 

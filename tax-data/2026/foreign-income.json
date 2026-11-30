@@ -173,7 +173,7 @@
       "verified": true,
       "last_verified": "2026-11-19",
       "verification_notes": "Read directly from the primary RD document on 2026-11-19 (Q&A dated Jan 2024, Thai).",
-      "used_in": "src/config/remittanceRules.ts (Phase 2)"
+      "used_in": "src/config/remittanceRules.ts (Phase 2); src/data/articles.ts (mixed-savings-income-transfers-thailand: three unconfirmed split methods compared)"
     },
     {
       "id": "exchange-rate-at-remittance",

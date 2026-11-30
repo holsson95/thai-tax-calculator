@@ -70,6 +70,8 @@ deduction) and say so on the page.
    after the 40(1) expense deduction, and can the taxpayer choose which income it comes off?
 8. **Mixed money in one account** (income + capital): the RD Q&A says the taxpayer must assess it.
    Is there an accepted ordering method (first-in-first-out, pro rata) the RD will accept?
+   The article `mixed-savings-income-transfers-thailand` shows income-first, pro rata and
+   savings-first side by side as unconfirmed options; update it if this is answered.
 9. **New Norway–Thailand treaty** (signed 15 Oct 2026): when in force, what does its pension
    article say?
 10. **Counting part days for the 180-day test** (Section 41): do the arrival and departure days

@@ -2782,6 +2782,120 @@ Return to the Revenue Department district office with your passport. They can lo
     ]
   },
   {
+    slug: 'mixed-savings-income-transfers-thailand',
+    title: 'Savings and Income in One Account: How a Transfer to Thailand Is Taxed',
+    excerpt: 'When a transfer is partly savings and partly income, only the income part can be taxed, but the Revenue Department gives no rule for splitting it. Worked examples, three ways to split, and the records to keep.',
+    content: `
+Most people who move to Thailand bring money in from one overseas account, and that account rarely holds just one kind of money. It has savings built up over years, this year's pension or salary, interest, maybe the proceeds of selling some shares. Since 2024 the difference matters: savings are not taxed when you bring them in, but income can be.
+
+This guide works through what the Revenue Department says, three worked examples, and what to do when you cannot tell which part of a transfer is which.
+
+## What the Revenue Department says
+
+The rules come from Order Por. 161/2566 (as amended by Por. 162/2566) and the Revenue Department's own Q&A on it:
+
+| Part of a transfer | Taxed when brought in? | Where it comes from |
+|---|---|---|
+| Savings, or the original amount you invested or deposited | No | RD Q&A, Q10 and Q11 |
+| Interest, dividends, pension or salary earned from 1 January 2024 in a year you were resident | Yes, in the year you bring it in | Por. 161/2566; RD Q&A, Q1 |
+| Gain on selling an investment | Only the gain (sale price minus cost), worked out per sale | RD Q&A, Q7 and Q13 |
+| Income earned before 1 January 2024 | No | Por. 162/2566 |
+| Income earned in a year you were in Thailand under 180 days | No | RD Q&A, Q5 |
+
+For money that is partly savings and partly income, the Q&A (Q9) says it is up to you to assess, from the facts, which part you brought in. **It does not give a method.** There is no rule that a transfer comes from income first, or from savings first.
+
+That leaves two separate problems: knowing how much of the account is income at all (a records problem), and deciding which part a given transfer came from (a splitting problem). The examples below show each.
+
+## Example 1: Pension and savings in one account
+
+Mark is a Thai tax resident in 2026 with no Thai income. His UK bank account holds 2,000,000 THB of savings and 600,000 THB of his 2026 UK workplace pension. During 2026 he transfers 1,000,000 THB to Thailand.
+
+How much of that 1,000,000 is pension? The Q&A does not say. Here are three ways it could be split. None of them is confirmed by the Revenue Department:
+
+| How the transfer is split | Pension counted | Thai tax, under 65 | Thai tax, 65 or older |
+|---|---:|---:|---:|
+| Income first: the pension is brought in before any savings | 600,000 | 21,500 | 5,000 |
+| Pro rata: the same share as in the account (600,000 of 2,600,000) | 230,769 | 0 | 0 |
+| Savings first: no pension is brought in until the savings run out | 0 | 0 | 0 |
+| No split shown: the whole transfer counted as income | 1,000,000 | 83,000 | 50,000 |
+
+The tax is worked out with the personal allowance (60,000 THB), the 50% expense deduction on a workplace pension (capped at 100,000 THB), and at 65+ the exemption of up to 190,000 THB. Taking the income-first row under 65: 600,000 − 100,000 − 60,000 = 440,000 taxable; the first 150,000 is taxed at 0%, the next 150,000 at 5% (7,500) and the last 140,000 at 10% (14,000), so 21,500 THB.
+
+**What the table shows:**
+
+- **The split can decide whether there is any tax at all.** Here it is the difference between 0 and 21,500 THB.
+- **"Savings first" does not make the pension disappear.** The 600,000 THB of 2026 pension is still in the account. Whenever Mark brings it in, in 2026 or a later year, it is taxable in the year it arrives, because it was earned in 2026, a year he was resident.
+- **Not being able to show any split is the worst case.** If Mark has no records of what the account held, the whole 1,000,000 THB may be treated as income. That is also what the foreign income calculator does if you choose "Mixed / not sure" and leave the income part blank.
+
+## Example 2: Selling shares
+
+Sarah, a Thai tax resident, sells shares in 2026 for 2,000,000 THB. She bought them for 1,500,000 THB. She brings the full 2,000,000 THB into Thailand.
+
+Under Q7 of the Q&A, only the gain is assessable: 2,000,000 − 1,500,000 = 500,000 THB. There is no splitting problem here: the cost is a fact, and the rest of the sale price is her own money coming back.
+
+| What Sarah can show | Amount counted | Thai tax |
+|---|---:|---:|
+| The purchase cost (contract notes, broker statements) | 500,000 | 21,500 |
+| No record of the cost | up to 2,000,000 | up to 350,000 |
+
+The 350,000 THB is what the calculator gives if the whole 2,000,000 THB is counted, as it does when no gain is entered. The difference is entirely about records: the purchase contract note is worth 328,500 THB to her.
+
+Gains are worked out sale by sale (Q7), and only gains on sales from 1 January 2024 are caught. A gain that is never realised is not assessable (Q13).
+
+## Example 3: A fixed deposit that matures
+
+A 1,000,000 THB fixed deposit abroad matures in 2026 and pays 40,000 THB of interest. All 1,040,000 THB is transferred to Thailand.
+
+Under Q10 and Q11, the 1,000,000 THB deposited is not assessable; the 40,000 THB of interest is. On its own, 40,000 THB of interest is under the personal allowance, so the tax is 0. If the whole 1,040,000 THB were counted as income, the tax would be 111,000 THB. The deposit certificate showing the amount put in is what separates the two.
+
+## Which split should you use?
+
+There is no answer from the Revenue Department, so this is a judgement about risk, not a rule:
+
+- **Income first** counts all the income that could have been in the transfer, so it cannot understate it. It is the cautious choice.
+- **Pro rata** and **savings first** give less tax now, but rely on the Revenue Department accepting the split if it asks. You would need records showing what the account held when you made each transfer.
+- Whichever you use, **keep the same method across transfers** and keep the workings, so you can explain it if asked.
+- If the amounts are large, this is a question for a Thai tax advisor before you file.
+
+## Avoiding the problem from now on
+
+The splitting problem only exists when savings and income share an account. Going forward:
+
+- **Keep one account for income** (pension, salary, dividends) and **another for savings.** A transfer from the savings account is then savings, and its records are simple.
+- **Interest is income, even on a savings account.** Have it paid into the income account if your bank allows, or keep a note of how much interest each account earned.
+- **Before 2024 money:** a statement showing your balance on 31 December 2023 can help show that money in the account was there before the rule changed. Por. 162/2566 excludes income earned before 2024.
+- **Bring in savings, leave income abroad** if you want to avoid tax in a year. Money left outside Thailand is not taxed under the remittance rule.
+
+## Records to keep
+
+For each transfer into Thailand, keep:
+
+- the bank statement of the overseas account showing the transfer and the balance before it;
+- for pensions and salary: payment statements showing what was paid and when;
+- for shares and funds: purchase and sale contract notes showing cost and sale price;
+- for deposits: the deposit certificate showing the amount deposited and the interest paid;
+- a short note of how you split the transfer, if it was mixed, and why.
+
+## Checking your own transfers
+
+The [foreign income calculator](/foreign-income-tax-calculator/) takes each transfer separately. For a transfer that is part savings and part income, choose **Mixed / not sure** and enter the **income or gain part** you can support. If you leave it blank, the whole amount is counted, the cautious figure.
+
+For the most you can bring in with no tax at all, see the [tax-free remittance calculator](/tax-free-remittance-calculator/). For the wider rule, see [Transferring Money to Thailand: 2024 Tax Rules](/articles/transferring-money-to-thailand-tax-rules).
+
+*Examples assume a single person, a Thai tax resident in 2026 with no Thai income, claiming only the personal allowance, and income earned in 2026. Tax figures are from the foreign income calculator's engine and the Revenue Department's rate table. This is general information, not tax advice.*
+    `,
+    publishedAt: '2026-11-30',
+    readTime: 8,
+    calculatorCta: REMITTANCE_CALCULATOR_CTA,
+    category: 'International',
+    sources: [
+      { label: 'Thai Revenue Department — Q&A on foreign income under Section 41 paragraph 2 (Thai): Q1, Q5, Q7, Q9, Q10, Q11, Q13', url: 'https://www.rd.go.th/fileadmin/user_upload/porphor/PIT_Sec41_Paragraph2_QnA.pdf' },
+      { label: 'Thai Revenue Department — Order Por. 161/2566, incl. Por. 162/2566 amendment (Thai)', url: 'https://www.rd.go.th/fileadmin/user%5Fupload/kormor/newlaw/dn161A.pdf' },
+      { label: 'Thai Revenue Department — Personal income tax rate table (Thai)', url: 'https://www.rd.go.th/59670.html' },
+      { label: 'Thai Revenue Department — PND90 guide 2024 (expense deduction, 65+ exemption)', url: 'https://www.rd.go.th/fileadmin/download/english_form/2024/GUIDE_90_67_Complete.pdf' },
+    ],
+  },
+  {
     slug: 'transferring-money-to-thailand-tax-rules',
     title: 'Transferring Money to Thailand: 2024 Tax Rules',
     excerpt: 'The 2024 rule change affects expats remitting foreign income to Thailand. Learn what is taxable, what is not, and how to manage transfers to stay compliant.',
@@ -2871,7 +2985,7 @@ The simplest approach: remit only what you need to cover your Thai living expens
 
 ### Transfer Capital, Not Income
 
-If you have both savings (capital) and current income in the same overseas account, consider opening a separate account for pre-residency savings or pre-2024 funds. Keeping them separate makes it easier to document which transfers are capital (not taxable) and which are income (taxable).
+If you have both savings (capital) and current income in the same overseas account, consider opening a separate account for pre-residency savings or pre-2024 funds. Keeping them separate makes it easier to document which transfers are capital (not taxable) and which are income (taxable). For worked examples of a mixed transfer, and three ways to split one, see [Savings and Income in One Account](/articles/mixed-savings-income-transfers-thailand/).
 
 ### Consider the LTR Visa
 
@@ -2896,7 +3010,7 @@ There is no formal registration process for declaring capital transfers. The doc
     `,
     publishedAt: '2026-03-05',
     readTime: 7,
-    updatedAt: '2026-11-24',
+    updatedAt: '2026-11-30',
     calculatorCta: REMITTANCE_CALCULATOR_CTA,
     category: 'International',
     sources: [

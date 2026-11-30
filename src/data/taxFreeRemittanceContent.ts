@@ -37,7 +37,7 @@ export const TAX_FREE_REMITTANCE_FAQS: CalcFaq[] = [
     answer:
       'Yes. Savings and the original amount you invested are not assessable income, and income earned before 1 January 2024 is outside the remittance rule. Only the income or gain part of a transfer counts. Keep records that show where each transfer came from.',
     sourceId: 'rd-section-41-qna',
-    relatedArticleSlug: 'foreign-income-thailand-tax',
+    relatedArticleSlug: 'mixed-savings-income-transfers-thailand',
   },
   {
     question: 'Do I pay Thai tax on income brought in from a year I was not resident?',
