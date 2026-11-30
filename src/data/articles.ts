@@ -1699,7 +1699,7 @@ For retirees with significant overseas income, the **LTR Wealthy Pensioner visa*
 
 ## LTR Wealthy Pensioner Visa: The Tax-Free Option
 
-The **Long-Term Resident (LTR) Wealthy Pensioner visa** is specifically designed for retirees and provides complete exemption from Thai tax on all foreign-sourced income.
+The **Long-Term Resident (LTR) Wealthy Pensioner visa** is designed for retirees. Holders are exempt from Thai tax on foreign income (from employment, business or property abroad) that they bring into Thailand, as long as they keep meeting the LTR qualifications and declare the exempt income on a tax return; the exemption is suspended for any year they do not (Royal Decree No. 743, Section 5).
 
 ### Eligibility:
 - Age 50 or older
@@ -1770,7 +1770,7 @@ If you have substantial overseas income and qualify, the LTR Wealthy Pensioner v
 For complex situations — particularly those involving multiple countries, government pensions, or large investment portfolios — consider consulting a Thai tax advisor with experience in expat and retirement matters.
     `,
     publishedAt: '2026-03-03',
-    updatedAt: '2026-11-29',
+    updatedAt: '2026-11-30',
     readTime: 10,
     category: 'Retirement',
     sources: [
@@ -1981,12 +1981,12 @@ A pension that is taxable *only* in the paying country is not on your Thai retur
 2. **Claim the 65+ exemption** — first 190,000 THB is not assessable
 3. **Claim the expense deduction on a workplace or government pension** — 50%, max 100,000 THB, shared with any Thai salary
 4. **Limit remittances** — only transfer what you need; keep excess in your home country
-5. **Consider the LTR Wealthy Pensioner visa** — complete exemption from Thai tax on foreign income if you meet the USD 80,000/year threshold
+5. **Consider the LTR Wealthy Pensioner visa** — foreign income you bring in is exempt from Thai tax while you keep meeting the visa's conditions (the income threshold is USD 80,000/year)
 6. **Use foreign tax credits** — claim credit for tax already paid abroad
 7. **Time large withdrawals** — if taking lump sums (e.g., from super), consider the year and your total Thai income
 
 ### The LTR Visa Shortcut
-For pensioners with significant overseas income (USD 80,000+ per year from pensions/investments), the **LTR Wealthy Pensioner visa** eliminates all of the above complexity. Foreign income brought to Thailand is simply exempt. No credits to claim, no remittance tracking.
+For pensioners with significant overseas income (USD 80,000+ per year from pensions/investments), the **LTR Wealthy Pensioner visa** removes most of the above. Foreign income brought into Thailand is exempt, so there is no Thai tax to work out on it and no foreign tax credit to claim. The exemption has conditions: you must keep meeting the LTR qualifications and declare the exempt income on a tax return, and it is suspended for any year you do not (Royal Decree No. 743, Section 5).
 
 ---
 
@@ -2000,7 +2000,7 @@ Pension taxation across borders is genuinely complex. For most nationalities, yo
 The cost of advice is typically far less than the cost of errors or missed credits.
     `,
     publishedAt: '2026-03-03',
-    updatedAt: '2026-11-29',
+    updatedAt: '2026-11-30',
     readTime: 15,
     category: 'Retirement',
     sources: [
@@ -2197,7 +2197,7 @@ Thai bank interest at 15% withholding is often more tax-efficient than remitting
 In years when your other income is low (e.g., if a pension payment is delayed), bring in more foreign investment income — it will be taxed at lower effective rates.
 
 ### Strategy 4: Consider the LTR Visa
-If you have USD 80,000+ in pension/passive income annually, the **LTR Wealthy Pensioner or Wealthy Global Citizen visa** exempts all foreign investment income from Thai tax, regardless of how much you remit. This is the most powerful tool available for high-income retirees.
+If you have USD 80,000+ in pension/passive income annually, the **LTR Wealthy Pensioner or Wealthy Global Citizen visa** exempts foreign income you bring into Thailand from Thai tax, however much you bring in. The exemption depends on keeping the LTR qualifications and declaring the exempt income on a tax return; it is suspended for any year you do not (Royal Decree No. 743, Section 5). For high-income retirees it is the most powerful option available.
 
 ### Strategy 5: Claim All Withholding Credits
 Don't leave money on the table. Keep records of all Thai withholding tax certificates (bank interest slips, dividend statements) and decide each year whether claiming them on your return is worthwhile.
@@ -2219,6 +2219,7 @@ Don't leave money on the table. Keep records of all Thai withholding tax certifi
 WHT = withholding tax
     `,
     publishedAt: '2026-03-03',
+    updatedAt: '2026-11-30',
     readTime: 9,
     category: 'Retirement',
     sources: [
@@ -2332,17 +2333,17 @@ The only Thai visa that provides genuine, substantial tax benefits is the **Long
 ### LTR Wealthy Pensioner
 - Age 50+
 - USD 80,000+/year in pension/passive income (or USD 40,000+ with USD 250,000 in Thai assets)
-- **Tax benefit:** Complete exemption from Thai tax on all foreign-sourced income
+- **Tax benefit:** Foreign income brought into Thailand is exempt from Thai tax
 
 ### LTR Wealthy Global Citizen
 - USD 1 million+ in assets (including USD 500,000 in Thailand)
-- **Tax benefit:** Complete exemption from Thai tax on all foreign-sourced income
+- **Tax benefit:** Foreign income brought into Thailand is exempt from Thai tax
 
 ### LTR Work-from-Thailand Professional
 - USD 80,000+/year from a foreign employer (for past 2 years)
-- **Tax benefit:** Complete exemption from Thai tax on all foreign-sourced income
+- **Tax benefit:** Foreign income brought into Thailand is exempt from Thai tax
 
-For all three categories, there is no need to manage remittances, track which income was earned when, or claim foreign tax credits for overseas pension payments. Everything brought into Thailand from abroad is simply exempt.
+For all three categories, foreign income (from employment, business or property abroad) brought into Thailand is exempt, so there is no Thai tax to work out on it and no foreign tax credit to claim. The exemption has conditions: holders must keep meeting the LTR qualifications and declare the exempt income on a tax return, and it is suspended for any year they do not (Royal Decree No. 743, Section 5). The fourth category, Highly-Skilled Professional, does not get this exemption.
 
 ---
 
@@ -2399,6 +2400,7 @@ If you decide to leave Thailand permanently, or if you leave for an extended per
 | Best for | Simple situation, modest income | High income retirees with significant overseas pension/investments |
     `,
     publishedAt: '2026-03-03',
+    updatedAt: '2026-11-30',
     readTime: 8,
     category: 'Retirement',
     sources: [
@@ -2624,7 +2626,7 @@ Thailand has DTAs with the United Kingdom, United States, Australia, Germany, Fr
 
 ### LTR Visa Holders
 
-Holders of the Long-Term Resident (LTR) Wealthy Global Citizen, Wealthy Pensioner, and Work-from-Thailand Professional visa categories receive a complete exemption from Thai tax on all foreign-sourced income. This is a significant benefit compared to the standard remittance-based tax rules.
+Holders of the Long-Term Resident (LTR) Wealthy Global Citizen, Wealthy Pensioner, and Work-from-Thailand Professional visa categories are exempt from Thai tax on foreign income (from employment, business or property abroad) that they bring into Thailand, as long as they keep meeting the LTR qualifications and declare the exempt income on a tax return; the exemption is suspended for any year they do not (Royal Decree No. 743, Section 5). This is a significant benefit compared to the standard remittance-based tax rules.
 
 ### Digital Nomads
 
@@ -2656,7 +2658,7 @@ US citizens face the unique challenge of US citizenship-based taxation regardles
 | Pay tax abroad on the same income | Claim a DTA foreign tax credit |
     `,
     publishedAt: '2026-03-05',
-    updatedAt: '2026-11-29',
+    updatedAt: '2026-11-30',
     readTime: 8,
     category: 'International',
     sources: [
@@ -2989,7 +2991,7 @@ If you have both savings (capital) and current income in the same overseas accou
 
 ### Consider the LTR Visa
 
-For higher-income earners, the Long-Term Resident (LTR) Wealthy Global Citizen, Wealthy Pensioner, and Work-from-Thailand Professional visa categories provide a complete exemption from Thai tax on all foreign-sourced income. If your annual foreign income exceeds the qualifying thresholds (USD 80,000 for most categories), the LTR visa eliminates the remittance tax problem entirely.
+For higher-income earners, the Long-Term Resident (LTR) Wealthy Global Citizen, Wealthy Pensioner, and Work-from-Thailand Professional visa categories exempt foreign income (from employment, business or property abroad) brought into Thailand from Thai tax, as long as you keep meeting the LTR qualifications and declare the exempt income on a tax return; the exemption is suspended for any year you do not (Royal Decree No. 743, Section 5). If you qualify, that removes most of the remittance tax problem. The eligibility requirements are in [LTR Visa Tax Benefits](/articles/ltr-visa-tax-benefits).
 
 ### Claim DTA Foreign Tax Credits
 

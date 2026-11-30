@@ -71,7 +71,7 @@ export const faqData: FAQCategory[] = [
       },
       {
         question: 'What is the LTR Wealthy Pensioner visa and how does it affect tax?',
-        answer: 'The Long-Term Resident (LTR) Wealthy Pensioner visa is a 10-year visa for retirees aged 50+ with USD 80,000 or more in annual pension/passive income (or USD 40,000+ with USD 250,000 in Thai assets). Unlike the standard Non-OA retirement visa, LTR Wealthy Pensioner holders receive a complete exemption from Thai tax on all foreign-sourced income — pensions, investments, rental income from abroad. There is no need to track remittances or claim foreign tax credits. The application fee is 50,000 THB.',
+        answer: 'The Long-Term Resident (LTR) Wealthy Pensioner visa is a 10-year visa for retirees aged 50+ with USD 80,000 or more in annual pension/passive income (or USD 40,000+ with USD 250,000 in Thai assets). Unlike the standard Non-OA retirement visa, LTR Wealthy Pensioner holders are exempt from Thai tax on foreign income they bring into Thailand, such as pensions, investment income and rent from abroad. The exemption has conditions: you must keep meeting the LTR qualifications and declare the exempt income on a tax return, and it is suspended for any year you do not (Royal Decree No. 743, Section 5). The application fee is 50,000 THB.',
         relatedArticleSlug: 'ltr-visa-tax-benefits',
         sourceId: 'boi-decree-743',
       },
