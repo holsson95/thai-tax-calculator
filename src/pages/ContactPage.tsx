@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
 import { PageHeader } from '../components/layout/InfoPage';
 import ArrowIcon from '../components/ui/ArrowIcon';
+import { FACEBOOK_URL } from '../config/site';
 
 const SITE_URL = 'https://mythaitaxes.com';
 const CONTACT_EMAIL = 'info@mythaitaxes.com';
@@ -130,6 +131,13 @@ const ContactPage: React.FC = () => {
         <a href={`mailto:${CONTACT_EMAIL}`} className="font-mono font-semibold text-desk underline decoration-desk/40 hover:decoration-desk">
           {CONTACT_EMAIL}
         </a>
+      </p>
+      <p className="mt-2 text-sm text-ink-soft">
+        For updates, follow us on{' '}
+        <a href={FACEBOOK_URL} target="_blank" rel="noopener noreferrer" className="font-semibold text-desk underline decoration-desk/40 hover:decoration-desk">
+          Facebook
+        </a>
+        .
       </p>
     </div>
   );

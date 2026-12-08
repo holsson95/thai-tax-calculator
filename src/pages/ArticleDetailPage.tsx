@@ -10,6 +10,7 @@ import { getArticleBySlug, getRelatedArticles } from '../data/articles';
 import { getArticleGroup } from '../data/articleGroups';
 import { formatDisplayDate } from '../config/contentDates';
 import { formatArticle, splitAtMiddleHeading } from '../utils/formatArticle';
+import { FACEBOOK_URL } from '../config/site';
 
 const SITE_URL = 'https://mythaitaxes.com';
 
@@ -35,6 +36,7 @@ const ArticleDetailPage: React.FC = () => {
       '@type': 'Organization',
       name: 'Thai Tax Calculator',
       url: SITE_URL,
+      sameAs: [FACEBOOK_URL],
     },
   };
   const breadcrumbSchema = {
