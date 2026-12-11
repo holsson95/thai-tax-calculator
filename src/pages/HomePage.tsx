@@ -65,9 +65,10 @@ const HomePage: React.FC = () => {
     .sort((a, b) => FEATURED_FAQ_CATEGORIES.indexOf(a.name) - FEATURED_FAQ_CATEGORIES.indexOf(b.name))
     .map(cat => ({ name: cat.name, items: cat.items.slice(0, 3) }));
 
-  const title = 'Thai Tax Calculator | Free Thai Income Tax Calculator';
+  const year = TAX_YEAR_CONFIG.CURRENT_TAX_YEAR;
+  const title = `Thailand Income Tax ${year}: Calculator & Rates | MyThaiTaxes`;
   const description =
-    'Calculate your Thai income tax quickly and accurately. Free tool for salaried employees, freelancers, sole proprietors, and company owners in Thailand.';
+    `Thailand income tax ${year}: rates from 0% to 35%, the 180-day residency rule, and a free calculator for salary, freelance and foreign income.`;
 
   return (
     <div>
@@ -152,7 +153,7 @@ const HomePage: React.FC = () => {
         <div className="mx-auto max-w-7xl px-4 pb-16 pt-16 sm:px-6 lg:px-10 lg:pt-20">
           <div className="max-w-3xl">
             <h2 className="display text-3xl leading-tight text-ink sm:text-4xl">
-              Thai personal income tax, the essentials
+              Thailand income tax rates {TAX_YEAR_CONFIG.CURRENT_TAX_YEAR}
             </h2>
             <p className="mt-4 text-[17px] leading-relaxed text-ink-soft">
               Thailand uses a progressive personal income tax system with eight brackets, ranging from exempt on

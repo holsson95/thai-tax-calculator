@@ -370,7 +370,7 @@ Interest on housing loans is deductible up to 100,000 THB annually. (Our calcula
   },
   {
     slug: 'thai-tax-brackets-explained',
-    title: 'Thai Income Tax Brackets 2025/2026: How Much You Actually Pay at Each Income Level',
+    title: 'Thai Tax Brackets 2026: What You Pay at Each Income Level',
     excerpt: "Thailand's 2025/2026 tax brackets with worked examples at five income levels — see the real difference between your tax bracket and your effective tax rate.",
     content: `
 Being "in the 25% bracket" does not mean 25% of your income goes to tax — that's one of the most common misunderstandings about how Thai income tax works. Thailand's personal income tax is progressive, which means each bracket's rate applies only to the slice of income that falls inside it, not to your entire income. The rate for your top slice is your **marginal rate**. What you actually pay overall, as a share of your income, is your **effective rate** — and it's never higher than your marginal rate, usually significantly lower.

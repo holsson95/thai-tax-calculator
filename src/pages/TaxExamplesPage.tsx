@@ -55,7 +55,7 @@ const SECTIONS: { id: string; heading: string; description: string; exampleIds: 
 ];
 
 const RELATED_READING = [
-  { to: '/articles/thai-tax-brackets-explained/', label: 'Thai Income Tax Brackets 2025/2026 Explained' },
+  { to: '/articles/thai-tax-brackets-explained/', label: 'Thai Tax Brackets 2026 Explained' },
   { to: '/articles/maximizing-tax-deductions-thailand/', label: 'Thailand Tax Deductions: Full Guide for Expats' },
   { to: '/methodology/', label: 'How Thai Income Tax Is Calculated' },
   { to: '/sources/', label: 'Tax Sources & References' },
