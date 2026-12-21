@@ -3119,6 +3119,8 @@ If you own UK rental property, register with HMRC's NRL scheme before leaving. W
 
 ### 3. Review Your National Insurance Position
 
+*Correction, 21 December 2026: this section previously recommended voluntary Class 2 contributions at about £3.45 a week (2024/25 rate). That option ended for time abroad from the 2026 to 2027 tax year, so the section has been rewritten for the rules from 6 April 2026. Thanks to the reader who reported it.*
+
 Once you leave the UK, you stop automatically building State Pension entitlement. The rules for topping this up from abroad **changed on 6 April 2026**, so older advice about cheap Class 2 contributions no longer applies to most people moving now.
 
 **From the 2026 to 2027 tax year onwards (per GOV.UK):**
