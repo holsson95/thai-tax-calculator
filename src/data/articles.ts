@@ -1639,7 +1639,7 @@ For context, 400,000 THB is approximately £9,000, $11,000 USD, or AUD 17,000 at
 Since **1 January 2024** (Order Por. 161/2566), foreign income, including pension income, is taxable when you bring it into Thailand if it was paid on or after that date in a year you were a Thai tax resident. Income from before 2024 keeps the old rule (Por. 162/2566). Whether a particular pension is actually taxed in Thailand also depends on the tax treaty with the paying country and the type of pension.
 
 This can apply to:
-- **UK State Pension**: taxable in Thailand if you transfer it here (the UK-Thailand treaty has no article that covers it); UK government service pensions are taxable only in the UK unless you are a Thai national
+- **UK State Pension**: taxable in Thailand if you transfer it here (the UK-Thailand treaty has no article that covers it); UK government service pensions are taxable only in the UK unless you are both a Thai national and a Thai resident
 - **US Social Security**: under the US-Thailand treaty (Article 20(2)), social security benefits are taxable only in the US, so not in Thailand
 - **Australian Superannuation payments** — if remitted to Thailand
 - **Private or occupational pensions** — same rules apply
@@ -1770,10 +1770,11 @@ If you have substantial overseas income and qualify, the LTR Wealthy Pensioner v
 For complex situations — particularly those involving multiple countries, government pensions, or large investment portfolios — consider consulting a Thai tax advisor with experience in expat and retirement matters.
     `,
     publishedAt: '2026-03-03',
-    updatedAt: '2026-11-30',
+    updatedAt: '2026-12-21',
     readTime: 10,
     category: 'Retirement',
     sources: [
+      { label: 'Thai Revenue Department — UK-Thailand tax treaty (English text)', url: 'https://www.rd.go.th/fileadmin/user_upload/porpor/double-tax-agreements/greatbritain_en_dta.pdf' },
       { label: 'Thai Revenue Department — Order Por. 161/2566, incl. Por. 162/2566 amendment (Thai)', url: 'https://www.rd.go.th/fileadmin/user%5Fupload/kormor/newlaw/dn161A.pdf' },
       { label: 'Thai Revenue Department — Personal Income Tax & Allowances', url: 'https://www.rd.go.th/english/index-eng.html' },
       { label: 'Thai Revenue Department — Guide to the PND94 return (65+ income exemption of 190,000 THB)', url: 'https://www.rd.go.th/fileadmin/download/english_form/080966Ins94.pdf' },
@@ -1830,7 +1831,9 @@ Which UK pensions count as "services of a governmental nature" (civil service an
 ### UK State Pension, Private and Workplace Pensions, SIPPs and Annuities
 Because no article of the treaty covers them, they are **taxable in Thailand** when you bring them in, under Thai law. The UK may also tax them under UK law. Any UK tax actually paid can be credited against the Thai tax on the same income (**Article 23(3)**).
 
-**Practical note:** For many UK pensioners, the combination of the 65+ exemption (190,000 THB) and personal allowance (60,000 THB) means little or no Thai tax is due on a standard State Pension, which is approximately £11,500 per year (roughly 500,000 THB at current rates) — though you would owe some Thai tax at low rates once allowances are exhausted. A workplace pension also gets the 50% expense deduction (see [the expense deduction section](#the-expense-deduction-on-a-taxable-pension) below); for the State Pension that is not settled.
+*Correction, 21 December 2026: this note previously gave the State Pension as approximately £11,500 per year (roughly 500,000 THB), which was the 2024/25 full rate. It now uses the 2026/27 rate and explains that the State Pension is frozen for people living in Thailand.*
+
+**Practical note:** The full new State Pension is £241.30 a week for 2026/27 (about £12,548 a year). If you live in Thailand, though, your State Pension is **frozen**: GOV.UK says it does not receive the yearly increases, because Thailand has no social security agreement with the UK. It stays at the rate you were paid when you moved, or when you first claimed if you were already living here, so many UK pensioners in Thailand receive less than the current full rate. For many UK pensioners, the combination of the 65+ exemption (190,000 THB) and personal allowance (60,000 THB) means little Thai tax is due on the State Pension alone — though you would owe some Thai tax at low rates once allowances are exhausted. A workplace pension also gets the 50% expense deduction (see [the expense deduction section](#the-expense-deduction-on-a-taxable-pension) below); for the State Pension that is not settled.
 
 ---
 
@@ -1942,7 +1945,7 @@ With the deduction, a single retiree aged 65+ whose only income is a workplace p
 If your home country taxes a pension that Thailand also taxes, you can claim a credit in Thailand to avoid double taxation.
 
 ### Steps:
-1. Obtain a **certificate or statement** showing tax withheld from your pension (e.g., a P60 from HMRC)
+1. Obtain a **certificate or statement** showing tax withheld from your pension (e.g., a P60 from your UK pension provider)
 2. Include the gross pension amount in your Thai return
 3. Claim the foreign tax credit in the "Tax Already Paid" section
 4. Attach copies of foreign tax documentation to your return
@@ -1960,7 +1963,7 @@ A pension that is taxable *only* in the paying country is not on your Thai retur
 
 | Country | State / social security pension | Government service pension | Private / employer pension |
 |---------|--------------------------------|---------------------------|---------------------------|
-| UK | Taxable in Thailand (no treaty article), UK tax credited | Taxable only in UK, unless Thai national | Taxable in Thailand (no treaty article), UK tax credited |
+| UK | Taxable in Thailand (no treaty article), UK tax credited | Taxable only in UK, unless Thai national and resident | Taxable in Thailand (no treaty article), UK tax credited |
 | US | Taxable only in US | Taxable only in US, unless Thai national | Taxable only in Thailand (US citizens: US tax too) |
 | Australia | Taxable only in Thailand | Taxable only in Australia, unless Thai national | Taxable only in Thailand |
 | Canada | Not settled (CPP/OAS) | Taxable only in Canada | Taxable only in Canada |
@@ -2000,10 +2003,13 @@ Pension taxation across borders is genuinely complex. For most nationalities, yo
 The cost of advice is typically far less than the cost of errors or missed credits.
     `,
     publishedAt: '2026-03-03',
-    updatedAt: '2026-11-30',
+    updatedAt: '2026-12-21',
     readTime: 15,
     category: 'Retirement',
     sources: [
+      { label: 'GOV.UK — Planning for later life as a British person in Thailand (frozen State Pension)', url: 'https://www.gov.uk/guidance/planning-for-later-life-as-a-british-person-in-thailand' },
+      { label: 'GOV.UK — State Pension if you retire abroad', url: 'https://www.gov.uk/state-pension-if-you-retire-abroad' },
+      { label: 'GOV.UK — State Pension rates from April 2026', url: 'https://www.gov.uk/government/news/over-12-million-pensioners-to-receive-575-state-pension-boost' },
       { label: 'Thai Revenue Department — Order Por. 161/2566, incl. Por. 162/2566 amendment (Thai)', url: 'https://www.rd.go.th/fileadmin/user%5Fupload/kormor/newlaw/dn161A.pdf' },
       { label: 'Thai Revenue Department — Double Tax Agreements (full list)', url: 'https://www.rd.go.th/english/766.html' },
       { label: 'Thai Revenue Department — UK-Thailand tax treaty (English text)', url: 'https://www.rd.go.th/fileadmin/user_upload/porpor/double-tax-agreements/greatbritain_en_dta.pdf' },
@@ -3089,6 +3095,8 @@ The UK and Thailand have a DTA that covers most income types. The key provisions
 
 The UK State Pension is taxable in Thailand for Thai tax residents. No article of the UK-Thailand treaty covers it, so it is treated as ordinary foreign pension income remitted to Thailand.
 
+**Your State Pension will be frozen.** GOV.UK says that once you move to Thailand your UK State Pension stops receiving yearly increases, because Thailand has no social security agreement with the UK. It stays at the amount you were paid when you moved, or when you first claimed if you were already living here, and only goes up to the current rate if you return to live in the UK. For comparison, the full new State Pension is £241.30 a week in 2026/27. Its value falls with inflation over a long retirement, which is worth factoring into your plans alongside the Thai tax position.
+
 **Practical steps:**
 1. Declare the full State Pension amount on your Thai PND 90 return each year
 2. Apply personal allowances and the standard tax calculation — most retirees with only modest additional income will pay little or no Thai tax after allowances. The Revenue Department has not said whether the State Pension gets the 50% Section 40(1) expense deduction that a workplace pension gets, so our calculators leave it off
@@ -3160,6 +3168,9 @@ A practical strategy: hold ISA income offshore and transfer capital (original in
     readTime: 9,
     category: 'International',
     sources: [
+      { label: 'GOV.UK — Planning for later life as a British person in Thailand (frozen State Pension)', url: 'https://www.gov.uk/guidance/planning-for-later-life-as-a-british-person-in-thailand' },
+      { label: 'GOV.UK — State Pension if you retire abroad', url: 'https://www.gov.uk/state-pension-if-you-retire-abroad' },
+      { label: 'GOV.UK — State Pension rates from April 2026', url: 'https://www.gov.uk/government/news/over-12-million-pensioners-to-receive-575-state-pension-boost' },
       { label: 'HMRC — Statutory Residence Test', url: 'https://www.gov.uk/government/publications/rdr3-statutory-residence-test-srt/guidance-note-for-statutory-residence-test-srt-rdr3' },
       { label: 'HMRC — Form P85 (Leave the UK)', url: 'https://www.gov.uk/tell-hmrc-change-of-details' },
       { label: 'UK-Thailand Double Tax Agreement', url: 'https://www.gov.uk/government/publications/thailand-tax-treaties' },
