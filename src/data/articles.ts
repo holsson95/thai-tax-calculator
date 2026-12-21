@@ -1815,7 +1815,7 @@ Each of Thailand's tax treaties decides pensions its own way, and the answer oft
 3. **Both countries may tax it.** Thailand taxes it when you bring it in and gives a credit for the other country's tax, capped at the Thai tax on that income.
 4. **Nothing in the treaty covers it.** Each country applies its own law. Thailand taxes it when you bring it in and credits tax paid in the other country.
 
-The sections below give the answer for nine treaties we have read article by article, from the English texts on the Revenue Department's [Double Tax Agreements page](https://www.rd.go.th/english/766.html). **Watch for the nationality condition:** several treaties exempt a government pension only if you are *not* a Thai national.
+The sections below give the answer for nine treaties we have read article by article, from the English texts on the Revenue Department's [Double Tax Agreements page](https://www.rd.go.th/english/766.html). **Watch for the nationality condition:** several treaties exempt a government pension unless you are both a Thai national and a Thai resident.
 
 ---
 
@@ -1897,8 +1897,8 @@ Other pensions are taxable in Thailand. Germany may also tax them only when a Ge
 | Country | Government service pension | State / social security pension | Private / employer pension |
 |---------|---------------------------|--------------------------------|---------------------------|
 | **Norway** (Art. 18(1)) | Taxable only in Thailand | Taxable only in Thailand | Taxable only in Thailand |
-| **Sweden** (Arts. 18(2), 21) | Taxable only in Sweden, unless you are a Thai national | Both may tax; Thai credit | Both may tax; Thai credit |
-| **Austria** (Arts. 18, 19(3)) | Taxable only in Austria, unless you are a Thai national | Not settled by the treaty | Taxable in Thailand; Austria may also tax if an Austrian employer bears it |
+| **Sweden** (Arts. 18(2), 21) | Taxable only in Sweden, unless you are a Thai national and resident | Both may tax; Thai credit | Both may tax; Thai credit |
+| **Austria** (Arts. 18, 19(3)) | Taxable only in Austria, unless you are a Thai national and resident | Not settled by the treaty | Taxable in Thailand; Austria may also tax if an Austrian employer bears it |
 | **Poland** (Art. 18, MLI) | Both may tax; Thai credit | No article: taxable in Thailand, credit | No article: taxable in Thailand, credit |
 
 **Norway** is the clearest example of why "government pensions are exempt" is not a safe rule: its treaty makes every pension, including government pensions and social security, taxable only in the country of residence. A new Norway-Thailand treaty was signed in October 2026 but is not in force for 2026.
@@ -1964,13 +1964,13 @@ A pension that is taxable *only* in the paying country is not on your Thai retur
 | Country | State / social security pension | Government service pension | Private / employer pension |
 |---------|--------------------------------|---------------------------|---------------------------|
 | UK | Taxable in Thailand (no treaty article), UK tax credited | Taxable only in UK, unless Thai national and resident | Taxable in Thailand (no treaty article), UK tax credited |
-| US | Taxable only in US | Taxable only in US, unless Thai national | Taxable only in Thailand (US citizens: US tax too) |
-| Australia | Taxable only in Thailand | Taxable only in Australia, unless Thai national | Taxable only in Thailand |
+| US | Taxable only in US | Taxable only in US, unless Thai national and resident | Taxable only in Thailand (US citizens: US tax too) |
+| Australia | Taxable only in Thailand | Taxable only in Australia, unless Thai national and resident | Taxable only in Thailand |
 | Canada | Not settled (CPP/OAS) | Taxable only in Canada | Taxable only in Canada |
 | Germany | Not settled (statutory pension) | Taxable only in Germany | Taxable in Thailand; Germany may also tax company pensions |
 | Norway | Taxable only in Thailand | Taxable only in Thailand | Taxable only in Thailand |
-| Sweden | Both may tax; Thai credit | Taxable only in Sweden, unless Thai national | Both may tax; Thai credit |
-| Austria | Not settled | Taxable only in Austria, unless Thai national | Taxable in Thailand; Austria may also tax |
+| Sweden | Both may tax; Thai credit | Taxable only in Sweden, unless Thai national and resident | Both may tax; Thai credit |
+| Austria | Not settled | Taxable only in Austria, unless Thai national and resident | Taxable in Thailand; Austria may also tax |
 | Poland | No article: taxable in Thailand, credit | Both may tax; Thai credit (from 2023) | No article: taxable in Thailand, credit |
 
 *All rows assume you are a Thai tax resident. "Not settled" means the treaty text does not decide it; the calculators count those as taxable to be cautious. Both the [Annual Tax Calculator](/annual-tax/) and the [foreign income calculator](/foreign-income-tax-calculator/) apply this table when you pick the paying country and pension type. For a "not settled" case or a country not in the table, you can mark the pension exempt if you have checked your treaty, and name the article. The calculators then leave it out and label it as your own claim.*
@@ -3596,7 +3596,7 @@ The DTA between the US and Thailand covers the main income categories and uses a
 - **Dividends:** taxable in both countries with withholding limits
 - **Interest:** taxable in both countries
 - **US Social Security:** taxable only in the US (Article 20(2))
-- **US government service pensions:** taxable only in the US, unless you are a Thai national (Article 21(2))
+- **US government service pensions:** taxable only in the US, unless you are both a Thai national and a Thai resident (Article 21(2))
 - **Private pensions and annuities:** taxable only in the country of residence (Article 20(1) and (3)) — Thailand for a Thai resident, though the US still taxes its own citizens. In Thailand an employer pension is Section 40(1) income with the 50% expense deduction (max 100,000 THB); a purchased annuity is Section 40(3) income with no flat deduction
 - **Business profits:** generally taxable only in the country of the permanent establishment
 
@@ -3670,7 +3670,7 @@ Keep a note of the peak balance across all your foreign accounts during the year
 | FATCA financial asset reporting | IRS (attached to 1040) | Same as 1040 | Form 8938 |
     `,
     publishedAt: '2026-03-05',
-    updatedAt: '2026-11-29',
+    updatedAt: '2026-12-21',
     readTime: 10,
     category: 'International',
     sources: [

@@ -60,7 +60,7 @@ export const faqData: FAQCategory[] = [
       },
       {
         question: 'Is US Social Security taxable in Thailand?',
-        answer: 'No. Under Article 20(2) of the US-Thailand tax treaty, Social Security benefits paid by the US are taxable only in the US, even when you bring them into Thailand and whatever your nationality. The US may tax them under its own rules. US government service pensions are also taxable only in the US (Article 21(2)) unless you are a Thai national, but private US pensions and annuities are taxable in Thailand when remitted. US citizens should still consult a specialist in US expat taxation for the US side.',
+        answer: 'No. Under Article 20(2) of the US-Thailand tax treaty, Social Security benefits paid by the US are taxable only in the US, even when you bring them into Thailand and whatever your nationality. The US may tax them under its own rules. US government service pensions are also taxable only in the US (Article 21(2)) unless you are both a Thai national and a Thai resident, but private US pensions and annuities are taxable in Thailand when remitted. US citizens should still consult a specialist in US expat taxation for the US side.',
         relatedArticleSlug: 'foreign-pension-income-thailand-tax',
         sourceId: 'irs-us-thailand-treaty',
       },
