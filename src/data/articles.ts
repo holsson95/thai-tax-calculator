@@ -3119,7 +3119,17 @@ If you own UK rental property, register with HMRC's NRL scheme before leaving. W
 
 ### 3. Review Your National Insurance Position
 
-Once you leave the UK, you stop automatically building State Pension entitlement. You can make **voluntary Class 2 NICs** from abroad at approximately £3.45 per week (2024/25 rate) — one of the best-value investments available to most UK expats. Check your NI record and State Pension forecast at the Government Gateway.
+Once you leave the UK, you stop automatically building State Pension entitlement. The rules for topping this up from abroad **changed on 6 April 2026**, so older advice about cheap Class 2 contributions no longer applies to most people moving now.
+
+**From the 2026 to 2027 tax year onwards (per GOV.UK):**
+
+- **Voluntary Class 2 NICs can no longer be paid for time abroad**, apart from narrow exceptions (certain self-employed people covered by a social security agreement, and volunteer development workers).
+- **Voluntary Class 3 NICs** remain available, but new applications for time abroad after 5 April 2026 need either **10 years living in the UK in a row** or **10 years of qualifying NI contributions** (previously 3 years).
+- The **Class 3 rate for 2026 to 2027 is £18.40 a week** (about £957 for a full year).
+
+**Transition:** if you applied to pay voluntary Class 2 or Class 3 for 2024 to 2025 or 2025 to 2026 on or before 5 April 2026, you may be able to use the previous (3-year) rules, provided you also apply for Class 3 for 2026 to 2027 on or before 5 April 2027. The changes do not stop you paying voluntary contributions for tax years before 2026 to 2027.
+
+Whether Class 3 is worth it depends on your NI record, how many qualifying years you still need and how long you expect to draw the State Pension — this is a decision to check against your own forecast, not a blanket recommendation. Check your NI record and State Pension forecast on GOV.UK, and confirm your eligibility with HMRC before paying.
 
 ---
 
@@ -3144,7 +3154,7 @@ A practical strategy: hold ISA income offshore and transfer capital (original in
 | HMRC departure notification | UK | When leaving | P85 |
     `,
     publishedAt: '2026-03-05',
-    updatedAt: '2026-11-29',
+    updatedAt: '2026-12-21',
     readTime: 9,
     category: 'International',
     sources: [
@@ -3152,6 +3162,9 @@ A practical strategy: hold ISA income offshore and transfer capital (original in
       { label: 'HMRC — Form P85 (Leave the UK)', url: 'https://www.gov.uk/tell-hmrc-change-of-details' },
       { label: 'UK-Thailand Double Tax Agreement', url: 'https://www.gov.uk/government/publications/thailand-tax-treaties' },
       { label: 'HMRC — Non-Resident Landlord Scheme', url: 'https://www.gov.uk/government/publications/non-resident-landord-guidance-notes-for-letting-agents-and-tenants-non-resident-landlords-scheme-guidance-notes/what-the-non-resident-landlords-scheme-is' },
+      { label: 'GOV.UK — Voluntary National Insurance: if you live or work abroad', url: 'https://www.gov.uk/voluntary-national-insurance-contributions/if-you-live-or-work-abroad' },
+      { label: 'GOV.UK — Voluntary National Insurance contributions abroad from 6 April 2026', url: 'https://www.gov.uk/government/publications/voluntary-national-insurance-contributions-for-periods-abroad-from-6-april-2026/voluntary-national-insurance-contributions-abroad-from-6-april-2026' },
+      { label: 'GOV.UK — Voluntary National Insurance rates', url: 'https://www.gov.uk/voluntary-national-insurance-contributions/rates' },
       { label: 'Thai Revenue Department — Personal Income Tax', url: 'https://www.rd.go.th/english/6045.html' },
     ]
   },

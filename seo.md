@@ -293,12 +293,12 @@ H2: What to Do Before You Leave the UK
 1. File form P85 with HMRC
 2. Apply for NT (no tax) PAYE code if receiving UK salary or pension
 3. Register as a non-resident landlord if you own UK rental property
-4. Check your National Insurance record — consider voluntary Class 2 or 3 NICs
+4. Check your National Insurance record — voluntary Class 3 NICs (Class 2 abroad ended from 2026-27)
 
 H2: National Insurance and the UK State Pension
 - You stop paying UK NICs once you leave
 - Gaps in your NI record reduce your State Pension
-- Voluntary NICs from abroad: Class 2 (~£3.45/week in 2024/25) is usually cost-effective
+- Voluntary NICs from abroad: Class 2 no longer available for time abroad from 2026-27 (narrow exceptions); Class 3 is £18.40/week in 2026-27 and new applicants need 10 years' UK residence or contributions (GOV.UK, changes from 6 April 2026)
 - Check your NI record and forecast at the government gateway
 
 H2: ISAs and UK Investments
